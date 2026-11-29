@@ -1,40 +1,41 @@
 export const skillsData = [
   {
-    category: 'Frontend Development',
+    category: 'UI/UX Design',
+    skills: [
+      { name: 'Figma', level: '90%' },
+      { name: 'Canva', level: '90%' },
+      { name: 'UI Design & Design Systems', level: '88%' },
+      { name: 'Wireframing & Prototyping', level: '88%' }
+    ]
+  },
+  {
+    category: 'Frontend',
     skills: [
       { name: 'React', level: '90%' },
       { name: 'React Native', level: '85%' },
-      { name: 'JavaScript (ES6+)', level: '90%' },
-      { name: 'HTML5', level: '95%' },
-      { name: 'CSS3 / Vanilla CSS', level: '90%' }
+      { name: 'JavaScript', level: '90%' },
+      { name: 'HTML5 & CSS3', level: '95%' },
+      { name: 'Responsive & Component Architecture', level: '92%' }
     ]
   },
   {
-    category: 'Data & Analytics',
+    category: 'Backend',
     skills: [
-      { name: 'SQL (Oracle / MySQL)', level: '88%' },
-      { name: 'Power BI', level: '85%' },
-      { name: 'Tableau', level: '80%' },
-      { name: 'Python', level: '75%' },
-      { name: 'Data Modeling (ERD)', level: '90%' }
+      { name: 'Node.js', level: '82%' },
+      { name: 'PHP', level: '82%' },
+      { name: 'Python', level: '80%' },
+      { name: 'SQL / MySQL', level: '88%' },
+      { name: 'Authentication', level: '84%' }
     ]
   },
   {
-    category: 'UI/UX Design',
+    category: 'Tools',
     skills: [
-      { name: 'Figma', level: '85%' },
-      { name: 'Canva', level: '85%' },
-      { name: 'Responsive Layouts', level: '95%' },
-      { name: 'Wireframing & Prototyping', level: '85%' }
-    ]
-  },
-  {
-    category: 'Tools & Workflow',
-    skills: [
-      { name: 'Git & GitHub', level: '90%' },
-      { name: 'VS Code & PyCharm', level: '90%' },
+      { name: 'VS Code & PyCharm', level: '92%' },
+      { name: 'Antigravity', level: '90%' },
+      { name: 'Git', level: '88%' },
       { name: 'Postman', level: '85%' },
-      { name: 'Database Administration', level: '80%' }
+      { name: 'Microsoft Office', level: '90%' }
     ]
   }
 ];

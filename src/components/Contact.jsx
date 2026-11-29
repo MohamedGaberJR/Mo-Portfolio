@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Terminal, ArrowUp } from 'lucide-react';
+import { Mail, Phone, Terminal, ArrowUp } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import './Contact.css';
 
@@ -14,7 +14,7 @@ export default function Contact() {
           <span className="eyebrow">05 // SHUTDOWN TERMINAL</span>
           <h2 className="section-title contact-title">Get In Touch</h2>
           <p className="contact-intro">
-            Whether you want to discuss a Frontend role, review my database design analysis, or speak about a potential project, feel free to ping my registry.
+            Based in Al Shorouk City, Cairo, Egypt. Open to entry-level Full-Stack Developer, UI/UX Designer, and freelance web opportunities — feel free to ping my registry.
           </p>
 
           <div className="contact-links-grid">
@@ -23,6 +23,14 @@ export default function Contact() {
               <div className="contact-link-info">
                 <span className="contact-label">EMAIL REGISTER</span>
                 <span className="contact-value">mohammadgaber06@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="tel:+201094193045" className="contact-link-card">
+              <Phone className="contact-icon" size={24} />
+              <div className="contact-link-info">
+                <span className="contact-label">PHONE LINE</span>
+                <span className="contact-value">+20 109 419 3045</span>
               </div>
             </a>
 

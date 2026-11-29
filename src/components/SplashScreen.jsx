@@ -44,30 +44,38 @@ export default function SplashScreen({ onComplete }) {
     window.addEventListener('resize', handleResize);
 
     const fontSize = 11;
-    const columns = Math.floor(width / 22);
-    const drops = Array(columns).fill(0).map(() => Math.random() * -100);
+    const colSpacing = 30;
+    const columns = Math.floor(width / colSpacing);
+    const drops = Array(columns).fill(0).map(() => Math.random() * -80);
 
     const chars = [
       '0', '1', 'X', 'Y', 'A', 'F', 'FF', '00', '1A', 'C4', 
       'E8', 'D2', '7F', '3C', '0x', 'INIT', 'BOOT', 'CPU', 'REG'
     ];
 
-    const draw = () => {
-      ctx.fillStyle = 'rgba(2, 3, 2, 0.08)'; 
+    let lastTime = 0;
+    const frameInterval = 42;
+
+    const draw = (now = 0) => {
+      animationFrameId = requestAnimationFrame(draw);
+      if (now - lastTime < frameInterval) return;
+      lastTime = now;
+
+      ctx.fillStyle = 'rgba(2, 3, 2, 0.1)';
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `${fontSize}px var(--font-mono)`;
 
       for (let i = 0; i < drops.length; i++) {
         const char = chars[Math.floor(Math.random() * chars.length)];
-        
+
         if (Math.random() > 0.985) {
           ctx.fillStyle = '#8ca63a';
         } else {
-          ctx.fillStyle = 'rgba(91, 107, 44, 0.18)';
+          ctx.fillStyle = 'rgba(91, 107, 44, 0.22)';
         }
 
-        const x = i * 22;
+        const x = i * colSpacing;
         const y = drops[i] * fontSize;
 
         ctx.fillText(char, x, y);
@@ -75,13 +83,11 @@ export default function SplashScreen({ onComplete }) {
         if (y > height && Math.random() > 0.975) {
           drops[i] = 0;
         }
-        drops[i] += 0.8 + Math.random() * 0.4;
+        drops[i] += 1 + Math.random() * 0.5;
       }
-
-      animationFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    animationFrameId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
@@ -148,17 +154,16 @@ export default function SplashScreen({ onComplete }) {
     }
 
     const timers = [
-      window.setTimeout(() => setActiveNodes(1), 180),
-      window.setTimeout(() => setActiveNodes(2), 360),
-      window.setTimeout(() => setActiveNodes(3), 540),
-      window.setTimeout(() => setActiveNodes(4), 700),
-      window.setTimeout(() => setProgress(35), 280),
-      window.setTimeout(() => setProgress(58), 800),
-      window.setTimeout(() => setPhase('logo'), 800),
-      window.setTimeout(() => setProgress(78), 1200),
-      window.setTimeout(() => setPhase('log'), 1400),
-      window.setTimeout(() => setProgress(100), 1900),
-      window.setTimeout(() => finish(), 2200),
+      window.setTimeout(() => setActiveNodes(1), 100),
+      window.setTimeout(() => setActiveNodes(2), 200),
+      window.setTimeout(() => setActiveNodes(3), 300),
+      window.setTimeout(() => setActiveNodes(4), 400),
+      window.setTimeout(() => setProgress(40), 160),
+      window.setTimeout(() => setProgress(70), 480),
+      window.setTimeout(() => setPhase('logo'), 450),
+      window.setTimeout(() => setPhase('log'), 750),
+      window.setTimeout(() => setProgress(100), 1050),
+      window.setTimeout(() => finish(), 1300),
     ];
 
     return () => timers.forEach((timer) => window.clearTimeout(timer));
@@ -300,4 +305,4 @@ export default function SplashScreen({ onComplete }) {
       )}
     </motion.div>
   );
-}
+}

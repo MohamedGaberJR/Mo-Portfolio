@@ -121,9 +121,45 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   margin-bottom: 1.25rem;
   border-bottom: 1px dashed rgba(var(--olive-primary-rgb), 0.15);
   padding-bottom: 0.75rem;
+}
+
+.card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-gallery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--olive-signal);
+  background: rgba(var(--olive-signal-rgb), 0.08);
+  border: 1px solid rgba(var(--olive-signal-rgb), 0.25);
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--border-radius-sm);
+  flex-shrink: 0;
+}
+
+.project-card--interactive {
+  cursor: pointer;
 }
 
 .card-header-icon {
@@ -177,6 +213,31 @@
 
 .role-lbl {
   color: var(--text-muted);
+}
+
+.card-notice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 0.9rem;
+  align-self: flex-start;
+}
+
+.card-notice-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  flex-shrink: 0;
 }
 
 .card-description {
@@ -244,6 +305,29 @@
 .project-card:hover .card-tag {
   border-color: rgba(var(--olive-signal-rgb), 0.4);
   color: var(--text-primary);
+}
+
+.card-cta-row {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(var(--olive-primary-rgb), 0.15);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-cta-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--olive-signal);
+  transition: transform var(--transition-fast);
+}
+
+.project-card:hover .card-cta-text {
+  transform: translateX(2px);
 }
 
 /* Disable card laser pulse on reduced motion */

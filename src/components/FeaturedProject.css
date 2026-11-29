@@ -135,25 +135,13 @@
   position: relative;
 }
 
-/* Subtle screen scan animation */
+/* Subtle static screen gradient */
 .phone-screen::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(var(--olive-signal-rgb), 0.01) 50%, transparent 100%);
-  background-size: 100% 200%;
-  animation: screen-scan 8s linear infinite;
+  background: linear-gradient(180deg, transparent 0%, rgba(var(--olive-signal-rgb), 0.015) 50%, transparent 100%);
   pointer-events: none;
-}
-
-@keyframes screen-scan {
-  0% {
-    background-position: 0 -100%;
-  }
-
-  100% {
-    background-position: 0 100%;
-  }
 }
 
 /* Status bar */

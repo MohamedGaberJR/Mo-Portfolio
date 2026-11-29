@@ -1,0 +1,93 @@
+.route-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: #020302;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+.route-transition-overlay--mg-trade {
+  background-color: #040b18;
+}
+
+.route-transition-overlay--mg-trade .route-transition-center {
+  background: radial-gradient(ellipse at center, rgba(4, 11, 24, 0.94) 35%, rgba(4, 11, 24, 0.5) 75%, transparent 100%);
+}
+
+.route-transition-overlay--mg-trade .rt-center-eyebrow {
+  color: #e5ad32;
+}
+
+.route-transition-overlay--mg-trade .rt-center-title {
+  text-shadow: 0 0 28px rgba(229, 173, 50, 0.35), 0 0 42px rgba(158, 33, 45, 0.45);
+}
+
+.route-transition-overlay--pdpl-game {
+  background-color: #04122b;
+}
+
+.route-transition-overlay--pdpl-game .route-transition-center {
+  background: radial-gradient(ellipse at center, rgba(4, 18, 43, 0.94) 35%, rgba(4, 18, 43, 0.5) 75%, transparent 100%);
+}
+
+.route-transition-overlay--pdpl-game .rt-center-eyebrow {
+  color: #38bdf8;
+}
+
+.route-transition-overlay--pdpl-game .rt-center-title {
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.4), 0 0 44px rgba(26, 102, 232, 0.55);
+}
+
+.route-transition-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.route-transition-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 720px;
+  padding: 2rem 2.5rem;
+  background: radial-gradient(ellipse at center, rgba(2, 3, 2, 0.92) 35%, rgba(2, 3, 2, 0.45) 75%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rt-center-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--olive-signal);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rt-center-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: var(--text-highlight);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 28px rgba(var(--olive-signal-rgb), 0.35);
+  line-height: 1.12;
+}
+
+.rt-center-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

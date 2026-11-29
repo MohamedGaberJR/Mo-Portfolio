@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import './CircuitTrace.css';
 
-function NodeCircle({ pt, idx, smoothProgress, threshold }) {
-  const isCrimsonSection = pt.id === 'data';
-  const isFeatured = idx === 2; // CarKit featured chip node is larger
+function NodeCircle({ pt, smoothProgress, threshold }) {
+  const isCrimsonSection = pt.id === 'experience';
+  const isFeatured = pt.id === 'work'; // CarKit / Work featured chip node is larger
 
   // We want a steep step transition around the threshold
   const inputRange = [threshold - 0.015, threshold];
@@ -34,14 +34,14 @@ function NodeCircle({ pt, idx, smoothProgress, threshold }) {
 
       {/* 2. Active State Overlay (fades in) */}
       <motion.g style={{ opacity: activeOpacity }}>
-        {/* Outer halo blur glow */}
+        {/* Outer soft halo ring (no expensive SVG blur filter) */}
         <circle
           cx={pt.x}
           cy={pt.y}
-          r={isFeatured ? 18 : 14}
+          r={isFeatured ? 19 : 14}
           className="node-glow"
           pointerEvents="none"
-          style={{ filter: 'blur(3px)' }}
+          opacity={0.28}
         />
         {/* Active solder joint */}
         <circle
@@ -62,7 +62,7 @@ function NodeCircle({ pt, idx, smoothProgress, threshold }) {
   );
 }
 
-export default function CircuitTrace({ activeSection }) {
+export default function CircuitTrace() {
   const [points, setPoints] = useState([]);
   const [pathD, setPathD] = useState('');
   const [pointProgresses, setPointProgresses] = useState([]);
@@ -104,24 +104,44 @@ export default function CircuitTrace({ activeSection }) {
     setPoints(newPoints);
   };
 
-  // Run calculation on load, resize, and scroll to ensure alignment
+  // Run calculation on load and resize (RAF-throttled) to keep scroll smooth
   useEffect(() => {
-    // Initial delay to let DOM render and fonts load
-    const timer = setTimeout(() => {
-      calculatePoints();
-    }, 500);
+    let rafId = 0;
+    let lastWidth = window.innerWidth;
+    let lastHeight = document.body.scrollHeight;
 
-    window.addEventListener('resize', calculatePoints);
+    const scheduleCalculate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        calculatePoints();
+      });
+    };
 
-    // Create a ResizeObserver for the body to catch layout shifts
+    const timer = setTimeout(scheduleCalculate, 120);
+
+    const handleResize = () => {
+      if (window.innerWidth !== lastWidth || document.body.scrollHeight !== lastHeight) {
+        lastWidth = window.innerWidth;
+        lastHeight = document.body.scrollHeight;
+        scheduleCalculate();
+      }
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
     const observer = new ResizeObserver(() => {
-      calculatePoints();
+      const nextHeight = document.body.scrollHeight;
+      if (Math.abs(nextHeight - lastHeight) > 4) {
+        lastHeight = nextHeight;
+        scheduleCalculate();
+      }
     });
     observer.observe(document.body);
 
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('resize', calculatePoints);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
       observer.disconnect();
     };
   }, []);
@@ -230,7 +250,6 @@ export default function CircuitTrace({ activeSection }) {
           <NodeCircle
             key={pt.id}
             pt={pt}
-            idx={idx}
             smoothProgress={smoothProgress}
             threshold={pointProgresses[idx] || 0}
           />

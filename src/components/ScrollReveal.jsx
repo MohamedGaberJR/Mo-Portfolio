@@ -2,10 +2,10 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const OFFSETS = {
-  up: { y: 28 },
-  down: { y: -28 },
-  left: { x: -28 },
-  right: { x: 28 },
+  up: { y: 16 },
+  down: { y: -16 },
+  left: { x: -16 },
+  right: { x: 16 },
   none: {},
 };
 
@@ -25,8 +25,8 @@ export default function ScrollReveal({
       className={className}
       initial={prefersReducedMotion ? {} : { opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-60px 0px -60px 0px' }}
-      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: '-30px 0px -30px 0px' }}
+      transition={{ duration: 0.38, delay: Math.min(delay, 0.15), ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </MotionTag>

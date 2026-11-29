@@ -19,12 +19,37 @@
 }
 
 .navbar.scrolled {
-  background-color: rgba(4, 5, 3, 0.92);
-  backdrop-filter: blur(20px) saturate(1.2);
-  border-bottom: 1px solid rgba(var(--olive-signal-rgb), 0.12);
+  background-color: rgba(4, 5, 3, 0.96);
+  border-bottom: 1px solid rgba(var(--olive-signal-rgb), 0.16);
   box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.4),
-    0 1px 0 rgba(var(--olive-signal-rgb), 0.06);
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(var(--olive-signal-rgb), 0.08);
+}
+
+html.theme-mg-trade .navbar {
+  background-color: rgba(4, 11, 24, 0.9);
+  border-bottom: 1px solid rgba(158, 33, 45, 0.45);
+}
+
+html.theme-mg-trade .navbar.scrolled {
+  background-color: rgba(4, 11, 24, 0.97);
+  border-bottom-color: rgba(229, 173, 50, 0.45);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(158, 33, 45, 0.35);
+}
+
+html.theme-pdpl-game .navbar {
+  background-color: rgba(4, 18, 43, 0.9);
+  border-bottom: 1px solid rgba(26, 102, 232, 0.5);
+}
+
+html.theme-pdpl-game .navbar.scrolled {
+  background-color: rgba(4, 18, 43, 0.97);
+  border-bottom-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .nav-container {
@@ -183,10 +208,8 @@
     left: 0;
     right: 0;
     z-index: 1000;
-    background-color: rgba(4, 5, 3, 0.94);
-    backdrop-filter: blur(28px) saturate(1.3);
-    -webkit-backdrop-filter: blur(28px) saturate(1.3);
-    border-top: 1px solid rgba(var(--olive-signal-rgb), 0.1);
+    background-color: rgba(4, 5, 3, 0.97);
+    border-top: 1px solid rgba(var(--olive-signal-rgb), 0.14);
     box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.35);
     justify-content: space-around;
     align-items: stretch;
@@ -301,5 +324,15 @@
 @media (max-width: 767px) {
   .mob-tab.active .mob-tab-icon {
     filter: drop-shadow(0 0 6px var(--olive-signal-glow)) drop-shadow(0 0 12px var(--olive-signal));
+  }
+
+  html.theme-mg-trade .mobile-tab-bar {
+    background-color: rgba(4, 11, 24, 0.96);
+    border-top-color: rgba(158, 33, 45, 0.5);
+  }
+
+  html.theme-pdpl-game .mobile-tab-bar {
+    background-color: rgba(4, 18, 43, 0.96);
+    border-top-color: rgba(56, 189, 248, 0.45);
   }
 }

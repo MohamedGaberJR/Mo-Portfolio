@@ -1,8 +1,8 @@
 import React from 'react';
-import { CheckSquare, ExternalLink, FileText, Smartphone, Star, MapPin, Calendar, Compass, Search, PlusCircle, User, Car, Wrench, Key, Shield } from 'lucide-react';
+import { CheckSquare, ExternalLink, FileText, Smartphone, Star, MapPin, Calendar, Compass, Search, PlusCircle, User, Car, Wrench, Key, Shield, Images } from 'lucide-react';
 import './FeaturedProject.css';
 
-export default function FeaturedProject({ project }) {
+export default function FeaturedProject({ project, onNavigateProject }) {
   if (!project) return null;
 
   return (
@@ -231,16 +231,25 @@ export default function FeaturedProject({ project }) {
           </div>
 
           <div className="project-links">
+            {onNavigateProject && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onNavigateProject(project.id)}
+              >
+                <Images size={14} /> Project Page &amp; Gallery
+              </button>
+            )}
             <a
-              href="https://ankle-slept-59917625.figma.site/"
+              href={project.links?.demo || 'https://ankle-slept-59917625.figma.site/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
             >
               View Landing Page <ExternalLink size={14} />
             </a>
             <a
-              href="/assets/Dark Mode User manual.pdf"
+              href={project.links?.manual || '/assets/Dark Mode User manual.pdf'}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"

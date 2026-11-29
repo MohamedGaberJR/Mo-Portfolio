@@ -36,17 +36,6 @@
     radial-gradient(1px 1px at 5% 55%, rgba(var(--olive-signal-rgb), 0.15), transparent);
   pointer-events: none;
   z-index: 0;
-  animation: float-particles 20s ease-in-out infinite alternate;
-}
-
-@keyframes float-particles {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(-15px);
-  }
 }
 
 .hero-bg-circuit {
@@ -88,21 +77,6 @@
   background-size: 100% 4px, 6px 100%;
   pointer-events: none;
   opacity: 0.8;
-  animation: crt-flicker 0.15s infinite;
-}
-
-@keyframes crt-flicker {
-  0% {
-    opacity: 0.75;
-  }
-
-  50% {
-    opacity: 0.85;
-  }
-
-  100% {
-    opacity: 0.78;
-  }
 }
 
 .terminal-header {
@@ -500,8 +474,7 @@
   padding: 0.5rem 1.25rem;
   border: 1px solid rgba(var(--olive-signal-rgb), 0.15);
   border-radius: 20px;
-  background: rgba(6, 8, 5, 0.5);
-  backdrop-filter: blur(8px);
+  background: rgba(6, 8, 5, 0.75);
   cursor: pointer;
   text-decoration: none;
   z-index: 10;

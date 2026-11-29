@@ -2,18 +2,20 @@ import React, { useState, useEffect } from 'react';
 import ChipLogo from './ChipLogo';
 import './Nav.css';
 
-export default function Nav({ activeSection }) {
+export default function Nav({ activeSection, isProjectView, onNavigateSection, onGoHome }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const next = window.scrollY > 50;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  /* Mobile tabs — About, Work, Data, Skills, Contact */
+  /* Mobile tabs — About, Experience, Work, Skills, Contact */
   const mobileTabs = [
     {
       id: 'about', label: 'About', href: '#about', icon: (
@@ -24,19 +26,18 @@ export default function Nav({ activeSection }) {
       )
     },
     {
-      id: 'work', label: 'Work', href: '#work', icon: (
+      id: 'experience', label: 'Exp', href: '#experience', icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
       )
     },
     {
-      id: 'data', label: 'Data', href: '#data', icon: (
+      id: 'work', label: 'Work', href: '#work', icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
         </svg>
       )
     },
@@ -69,11 +70,18 @@ export default function Nav({ activeSection }) {
   /* Desktop nav — all sections */
   const desktopLinks = [
     { id: 'about', label: 'About', href: '#about' },
+    { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'work', label: 'Work', href: '#work' },
-    { id: 'data', label: 'Data', href: '#data' },
     { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ];
+
+  const handleNavClick = (e, id) => {
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(id);
+    }
+  };
 
   return (
     <>
@@ -86,8 +94,12 @@ export default function Nav({ activeSection }) {
             aria-label="Mohamed Mohamed Gaber Home"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-              history.replaceState(null, '', '/');
+              if (onGoHome) {
+                onGoHome();
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.replaceState(null, '', '/');
+              }
             }}
           >
             <ChipLogo />
@@ -95,21 +107,25 @@ export default function Nav({ activeSection }) {
 
           {/* Desktop inline links */}
           <div className="nav-links-desktop">
-            {desktopLinks.map(item => (
-              <a
-                key={item.id}
-                href={item.href}
-                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {desktopLinks.map(item => {
+              const isActive = isProjectView ? item.id === 'work' : activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`nav-link ${isActive ? 'active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
 
           <div className="nav-actions">
             <a
-              href="/assets/Mohamed Mohamed Gaber.pdf"
-              download="Mohamed Mohamed Gaber.pdf"
+              href="/assets/Mohamed Gaber CV.pdf"
+              download="Mohamed Gaber CV.pdf"
               className="cv-btn"
               title="Download Curriculum Vitae"
             >
@@ -124,11 +140,12 @@ export default function Nav({ activeSection }) {
       {/* Mobile bottom tab bar */}
       <div className="mobile-tab-bar" role="navigation" aria-label="Mobile navigation">
         {mobileTabs.map(item => {
-          const isActive = activeSection === item.id;
+          const isActive = isProjectView ? item.id === 'work' : activeSection === item.id;
           return (
             <a
               key={item.id}
               href={item.href}
+              onClick={(e) => handleNavClick(e, item.id)}
               className={`mob-tab ${isActive ? 'active' : ''}`}
               aria-current={isActive ? 'page' : undefined}
             >

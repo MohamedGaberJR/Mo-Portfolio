@@ -30,7 +30,7 @@
 }
 
 .contact-panel {
-  max-width: 800px;
+  max-width: 960px;
   margin: 0 auto var(--spacing-md) auto;
   text-align: center;
   z-index: 2;
@@ -47,7 +47,7 @@
 .contact-intro {
   color: var(--text-muted);
   font-size: 1.05rem;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto var(--spacing-md) auto;
 }
 
@@ -58,9 +58,15 @@
   text-align: left;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .contact-links-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-links-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
