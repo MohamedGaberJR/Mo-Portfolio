@@ -1049,7 +1049,7 @@
    PROJECT PCB CIRCUIT BACKDROP & MG TRADE THEME
    ========================================== */
 .project-circuit-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
@@ -1059,8 +1059,7 @@
 
 .project-circuit-svg {
   width: 100%;
-  height: 118%;
-  will-change: transform;
+  height: 100%;
 }
 
 .pcb-trace-primary {

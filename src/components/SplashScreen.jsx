@@ -305,4 +305,4 @@ export default function SplashScreen({ onComplete }) {
       )}
     </motion.div>
   );
-}
+}

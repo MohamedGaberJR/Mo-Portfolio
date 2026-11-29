@@ -1,13 +1,4 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-
-const OFFSETS = {
-  up: { y: 16 },
-  down: { y: -16 },
-  left: { x: -16 },
-  right: { x: 16 },
-  none: {},
-};
+import React, { useEffect, useRef, useState } from 'react';
 
 export default function ScrollReveal({
   children,
@@ -16,19 +7,48 @@ export default function ScrollReveal({
   direction = 'up',
   as = 'div',
 }) {
-  const prefersReducedMotion = useReducedMotion();
-  const MotionTag = motion[as] ?? motion.div;
-  const offset = OFFSETS[direction] ?? OFFSETS.up;
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: '-20px 0px -20px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const Tag = as;
+  const dirClass = direction && direction !== 'up' ? `reveal-${direction}` : '';
 
   return (
-    <MotionTag
-      className={className}
-      initial={prefersReducedMotion ? {} : { opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-30px 0px -30px 0px' }}
-      transition={{ duration: 0.38, delay: Math.min(delay, 0.15), ease: [0.16, 1, 0.3, 1] }}
+    <Tag
+      ref={ref}
+      className={`reveal-item ${dirClass} ${visible ? 'reveal-visible' : ''} ${className}`.trim()}
+      style={delay > 0 ? { transitionDelay: `${Math.min(delay, 0.12)}s` } : undefined}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

@@ -21,10 +21,10 @@
   --olive-bright-glow: rgba(var(--olive-bright-rgb), 0.18);
   --border-subtle: rgba(var(--olive-primary-rgb), 0.18);
   --border-active: rgba(var(--olive-signal-rgb), 0.5);
-  --panel-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  --panel-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
-  --panel-glow: 0 0 24px var(--olive-signal-glow);
-  --panel-glow-strong: 0 0 40px var(--olive-signal-glow), 0 0 80px var(--olive-bright-glow);
+  --panel-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --panel-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --panel-glow: 0 0 14px var(--olive-signal-glow);
+  --panel-glow-strong: 0 0 24px var(--olive-signal-glow);
   --glass-bg: rgba(6, 8, 5, 0.88);
   --glass-border: rgba(var(--olive-primary-rgb), 0.22);
 

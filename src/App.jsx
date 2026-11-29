@@ -30,7 +30,6 @@ function App() {
     }
   });
   const [transitionState, setTransitionState] = useState(null);
-  const spotlightRef = useRef(null);
   const transitionTimersRef = useRef([]);
   const pendingScrollYRef = useRef(null);
 
@@ -53,27 +52,6 @@ function App() {
       window.history.scrollRestoration = 'manual';
     }
 
-    let rafId = 0;
-    let latestX = -1000;
-    let latestY = -1000;
-    const isTouchDevice = window.matchMedia('(hover: none)').matches;
-
-    const handleMouseMove = (e) => {
-      latestX = e.clientX;
-      latestY = e.clientY;
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        if (spotlightRef.current) {
-          spotlightRef.current.style.transform = `translate3d(${latestX}px, ${latestY}px, 0)`;
-        }
-      });
-    };
-
-    if (!isTouchDevice) {
-      window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    }
-
     const handlePopState = (e) => {
       pendingScrollYRef.current = typeof e.state?.scrollY === 'number' ? e.state.scrollY : 0;
       setCurrentPath(window.location.pathname);
@@ -81,10 +59,6 @@ function App() {
     window.addEventListener('popstate', handlePopState);
 
     return () => {
-      if (!isTouchDevice) {
-        window.removeEventListener('mousemove', handleMouseMove);
-      }
-      if (rafId) window.cancelAnimationFrame(rafId);
       transitionTimersRef.current.forEach((t) => window.clearTimeout(t));
       window.removeEventListener('popstate', handlePopState);
     };
@@ -278,7 +252,7 @@ function App() {
             />
           ) : (
             <div className="pcb-board-wrapper" style={{ position: 'relative', width: '100%' }}>
-              <CircuitTrace />
+              <CircuitTrace activeSection={activeSection} />
               <Hero />
               <About />
               <Experience onNavigateProject={navigateToProject} />
@@ -288,7 +262,6 @@ function App() {
             </div>
           )}
 
-          <div className="grid-spotlight" ref={spotlightRef} aria-hidden="true" />
           <RouteTransition transitionState={transitionState} />
         </>
       )}

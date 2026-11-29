@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -24,9 +23,6 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeDesktopIdx, setActiveDesktopIdx] = useState(0);
-
-  const { scrollYProgress } = useScroll();
-  const circuitParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
 
   const gallery = project?.gallery || [];
   const photoSlots = project?.photoSlots || [];
@@ -118,13 +114,12 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
 
   return (
     <main className={`project-page ${pageThemeClass}`}>
-      {/* Scroll-Driven PCB Circuit Backdrop */}
+      {/* Native Scroll PCB Circuit Backdrop */}
       <div className="project-circuit-bg" aria-hidden="true">
-        <motion.svg
+        <svg
           viewBox="0 0 1200 1050"
           preserveAspectRatio="xMidYMin slice"
           className="project-circuit-svg"
-          style={{ y: circuitParallaxY }}
         >
           <g fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M 60 40 V 220 L 130 290 V 600 L 80 650 V 1000" className="pcb-trace-primary" />
@@ -142,7 +137,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
             <circle cx="900" cy="190" r="4" className="pcb-node-core" />
             <circle cx="1120" cy="720" r="5" className="pcb-node-ring" />
           </g>
-        </motion.svg>
+        </svg>
       </div>
 
       <div className="container project-page-container">
