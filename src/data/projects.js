@@ -249,7 +249,7 @@ export const projects = [
   {
     id: 'uiux-portfolios',
     title: 'UI/UX & Client Websites',
-    subtitle: 'Abshir Academy, Client Sites, Mobile UI/UX & Canva',
+    subtitle: 'Abshir Academy, Mohamed Ashraf, Mobile UI/UX & Canva',
     category: 'uiux',
     badge: 'FREELANCE // MULTI-PROJECT HUB',
     period: 'Freelance',
@@ -358,10 +358,59 @@ export const projects = [
         photoSlots: []
       },
       {
+        id: 'mohamed-ashraf-portfolio',
+        title: 'Mohamed Ashraf Portfolio',
+        subtitle: 'Data Analyst & ML Portfolio — Sample Build',
+        badge: 'CLIENT 02 // SAMPLE PORTFOLIO',
+        description:
+          'One of the custom portfolio websites made as a sample build — designed and developed for Data Analyst Mohamed Ashraf, pairing dark teal cartographic styling with interactive Power BI case study cards and an Inventory Map skills legend.',
+        note: 'SAMPLE PORTFOLIO SHOWCASE — One of the client portfolios created as a sample build to demonstrate tailored visual storytelling and frontend execution.',
+        tech: ['React', 'Figma', 'Custom Cartography UI', 'Dark / Light Mode', 'Sample Build'],
+        theme: {
+          bgBase: '#0b1010',
+          bgPanel: '#111919',
+          bgElevated: '#172323',
+          primary: '#3f8a88',
+          primaryRgb: '63, 138, 136',
+          signal: '#5ec2c0',
+          signalRgb: '94, 194, 192',
+          bright: '#e5b95c',
+          brightRgb: '229, 185, 92',
+          textPrimary: '#e6ecec',
+          textHighlight: '#f7fafa',
+          textMuted: '#8ea3a2',
+          glassBg: 'rgba(11, 16, 16, 0.92)'
+        },
+        gallery: [
+          {
+            src: '/assets/MA/1.png',
+            title: 'Compass Hero & Profile Overview',
+            caption: 'Cartography-inspired hero section for Data Analyst & ML Engineer Mohamed Ashraf featuring a circular coordinate compass portrait, theme switcher, and CV/Discoveries CTAs.',
+            tag: 'DESKTOP // HERO & COMPASS',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/MA/2.png',
+            title: 'Discoveries — Customer Churn Case Study',
+            caption: 'Split-pane Dig Sites showcase highlighting the Power BI Customer Churn & Analytics Dashboard with custom KPI tiles (7,000+ clients, -15% loss), trend chart, and field-journal breakdown.',
+            tag: 'DESKTOP // CASE STUDIES',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/MA/3.png',
+            title: 'Terrain & Gear — Inventory Map Legend',
+            caption: 'Categorized skills matrix (Charting Tools, Data Terrain, Modeling Gear, Fieldcraft) with interactive tool selection, proficiency bar, and field operation record.',
+            tag: 'DESKTOP // SKILLS LEGEND',
+            orientation: 'desktop'
+          }
+        ],
+        photoSlots: []
+      },
+      {
         id: 'client-websites',
-        title: 'Client Portfolio Websites',
-        subtitle: 'Custom Responsive Web Builds',
-        badge: 'CLIENT 02 // SLOTS READY',
+        title: 'More Client Websites',
+        subtitle: 'Additional Responsive Web Builds',
+        badge: 'CLIENT 03 // SLOTS READY',
         description:
           'Dedicated module for additional individual client websites — designed in Figma and deployed with responsive desktop and mobile layouts.',
         tech: ['Figma', 'Responsive Web', 'HTML5 / CSS3', 'React'],
@@ -392,7 +441,7 @@ export const projects = [
         id: 'mobile-app-ui',
         title: 'Mobile App UI/UX Concepts',
         subtitle: 'Figma Wireframes & Interactive Prototypes',
-        badge: 'CLIENT 03 // SLOTS READY',
+        badge: 'CLIENT 04 // SLOTS READY',
         description:
           'End-to-end mobile application interfaces, design systems, and interactive user flows crafted in Figma.',
         tech: ['Figma', 'Mobile UI/UX', 'Design Systems', 'Prototyping'],
@@ -423,7 +472,7 @@ export const projects = [
         id: 'canva-branding',
         title: 'Canva Brochures & Brand Assets',
         subtitle: 'Print & Digital Promotional Collateral',
-        badge: 'CLIENT 04 // SLOTS READY',
+        badge: 'CLIENT 05 // SLOTS READY',
         description:
           'Brochures, flyers, and brand marketing materials designed in Canva for client launches and campaigns.',
         tech: ['Canva', 'Brochures', 'Brand Identity', 'Print & Digital'],

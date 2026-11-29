@@ -535,6 +535,13 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                         )}
                       </div>
 
+                      {showcase.note && (
+                        <div className="showcase-module-note" role="note">
+                          <span className="showcase-note-dot" aria-hidden="true" />
+                          <span>{showcase.note}</span>
+                        </div>
+                      )}
+
                       {showcase.tech?.length > 0 && (
                         <div className="showcase-module-tech">
                           {showcase.tech.map((tag) => (
