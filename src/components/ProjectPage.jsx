@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
   FileText,
   Globe,
   Image as ImageIcon,
+  Layers,
   Maximize2,
   Monitor,
   Smartphone,
@@ -18,33 +19,97 @@ import {
 import { projects } from '../data/projects';
 import './ProjectPage.css';
 
+const THEME_VAR_MAP = {
+  bgBase: '--bg-base',
+  bgPanel: '--bg-panel',
+  bgElevated: '--bg-elevated',
+  primary: '--olive-primary',
+  primaryRgb: '--olive-primary-rgb',
+  signal: '--olive-signal',
+  signalRgb: '--olive-signal-rgb',
+  bright: '--olive-bright',
+  brightRgb: '--olive-bright-rgb',
+  textPrimary: '--text-primary',
+  textHighlight: '--text-highlight',
+  textMuted: '--text-muted',
+  glassBg: '--glass-bg'
+};
+
+const DYNAMIC_THEME_PROPS = [
+  ...Object.values(THEME_VAR_MAP),
+  '--olive-signal-glow',
+  '--olive-bright-glow',
+  '--border-subtle',
+  '--border-active',
+  '--glass-border',
+  '--gradient-section-divider'
+];
+
 export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
   const projectIndex = projects.findIndex((p) => p.id === projectId);
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [activeDesktopIdx, setActiveDesktopIdx] = useState(0);
+  const [desktopIndices, setDesktopIndices] = useState({});
+  const [activeShowcaseId, setActiveShowcaseId] = useState('all');
+  const [scrolledShowcaseId, setScrolledShowcaseId] = useState(null);
+  const showcaseRefs = useRef({});
 
-  const gallery = project?.gallery || [];
-  const photoSlots = project?.photoSlots || [];
+  const isMultiShowcase = Array.isArray(project?.showcases) && project.showcases.length > 0;
 
-  const desktopItems = gallery
-    .map((item, idx) => ({ item, galleryIndex: idx, isSlot: false }))
-    .filter(({ item }) => item.orientation !== 'mobile');
+  const { showcases, allGalleryItems } = useMemo(() => {
+    if (!project) return { showcases: [], allGalleryItems: [] };
 
-  const mobileItems = gallery
-    .map((item, idx) => ({ item, galleryIndex: idx, isSlot: false }))
-    .filter(({ item }) => item.orientation === 'mobile');
+    const rawShowcases = isMultiShowcase
+      ? project.showcases
+      : [
+          {
+            id: project.id,
+            title: project.title,
+            gallery: project.gallery || [],
+            photoSlots: project.photoSlots || []
+          }
+        ];
 
-  const desktopSlots = photoSlots
-    .filter((slot) => slot.type !== 'mobile')
-    .map((slot) => ({ item: slot, isSlot: true }));
+    const flatGallery = [];
+    const normalized = rawShowcases.map((showcase) => {
+      const showcaseGallery = (showcase.gallery || []).map((item) => {
+        const globalIndex = flatGallery.length;
+        flatGallery.push({
+          ...item,
+          showcaseId: isMultiShowcase ? showcase.id : null,
+          showcaseTitle: isMultiShowcase ? showcase.title : null
+        });
+        return { item, galleryIndex: globalIndex, isSlot: false };
+      });
 
-  const mobileSlots = photoSlots
-    .filter((slot) => slot.type === 'mobile')
-    .map((slot) => ({ item: slot, isSlot: true }));
+      const desktopItems = showcaseGallery.filter(({ item }) => item.orientation !== 'mobile');
+      const mobileItems = showcaseGallery.filter(({ item }) => item.orientation === 'mobile');
 
-  const browserSlides = desktopItems.length > 0 ? desktopItems : desktopSlots;
-  const mobileSlides = mobileItems.length > 0 ? mobileItems : mobileSlots;
+      const slots = showcase.photoSlots || [];
+      const desktopSlots = slots
+        .filter((slot) => slot.type !== 'mobile')
+        .map((slot) => ({ item: slot, isSlot: true }));
+      const mobileSlots = slots
+        .filter((slot) => slot.type === 'mobile')
+        .map((slot) => ({ item: slot, isSlot: true }));
+
+      return {
+        ...showcase,
+        photoCount: showcaseGallery.length,
+        slotCount: slots.length,
+        browserSlides: desktopItems.length > 0 ? desktopItems : desktopSlots,
+        mobileSlides: mobileItems.length > 0 ? mobileItems : mobileSlots,
+        hasRealMobile: mobileItems.length > 0
+      };
+    });
+
+    return { showcases: normalized, allGalleryItems: flatGallery };
+  }, [project, isMultiShowcase]);
+
+  const visibleShowcases =
+    isMultiShowcase && activeShowcaseId !== 'all'
+      ? showcases.filter((s) => s.id === activeShowcaseId)
+      : showcases;
 
   const prevProject =
     projectIndex > 0 ? projects[projectIndex - 1] : projects[projects.length - 1];
@@ -55,20 +120,127 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
 
   useEffect(() => {
     setLightboxIndex(null);
-    setActiveDesktopIdx(0);
+    setDesktopIndices({});
+    setActiveShowcaseId('all');
+    setScrolledShowcaseId(null);
   }, [projectId]);
+
+  useEffect(() => {
+    if (!isMultiShowcase) {
+      setScrolledShowcaseId(null);
+      return undefined;
+    }
+    if (activeShowcaseId !== 'all') {
+      setScrolledShowcaseId(activeShowcaseId);
+      return undefined;
+    }
+
+    let rafId = 0;
+    const updateThemeFromScroll = () => {
+      rafId = 0;
+      const anchorY = window.innerHeight * 0.42;
+      const orderedElements = showcases
+        .map((s) => ({ id: s.id, el: showcaseRefs.current[s.id] }))
+        .filter((entry) => Boolean(entry.el));
+
+      if (orderedElements.length === 0) {
+        setScrolledShowcaseId(null);
+        return;
+      }
+
+      const firstRect = orderedElements[0].el.getBoundingClientRect();
+      if (firstRect.top > window.innerHeight * 0.72) {
+        setScrolledShowcaseId(null);
+        return;
+      }
+
+      let bestId = orderedElements[0].id;
+      let bestDist = Infinity;
+
+      for (const { id, el } of orderedElements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom >= anchorY) {
+          bestId = id;
+          bestDist = 0;
+          break;
+        }
+        const dist = anchorY < rect.top ? rect.top - anchorY : anchorY - rect.bottom;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestId = id;
+        }
+      }
+
+      setScrolledShowcaseId((prev) => (prev === bestId ? prev : bestId));
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateThemeFromScroll);
+      }
+    };
+
+    updateThemeFromScroll();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [isMultiShowcase, activeShowcaseId, showcases]);
+
+  const activeLightboxItem = lightboxIndex !== null ? allGalleryItems[lightboxIndex] : null;
+  const resolvedThemeShowcaseId = isMultiShowcase
+    ? activeLightboxItem?.showcaseId ||
+      (activeShowcaseId !== 'all' ? activeShowcaseId : scrolledShowcaseId)
+    : null;
+  const activeTheme =
+    (resolvedThemeShowcaseId &&
+      showcases.find((s) => s.id === resolvedThemeShowcaseId)?.theme) ||
+    null;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!activeTheme) {
+      root.classList.remove('theme-dynamic-showcase');
+      DYNAMIC_THEME_PROPS.forEach((prop) => root.style.removeProperty(prop));
+      return undefined;
+    }
+
+    root.classList.add('theme-dynamic-showcase');
+    Object.entries(THEME_VAR_MAP).forEach(([key, cssVar]) => {
+      if (activeTheme[key]) {
+        root.style.setProperty(cssVar, activeTheme[key]);
+      }
+    });
+    root.style.setProperty('--olive-signal-glow', `rgba(${activeTheme.signalRgb}, 0.28)`);
+    root.style.setProperty('--olive-bright-glow', `rgba(${activeTheme.brightRgb}, 0.18)`);
+    root.style.setProperty('--border-subtle', `rgba(${activeTheme.primaryRgb}, 0.28)`);
+    root.style.setProperty('--border-active', `rgba(${activeTheme.signalRgb}, 0.55)`);
+    root.style.setProperty('--glass-border', `rgba(${activeTheme.primaryRgb}, 0.3)`);
+    root.style.setProperty(
+      '--gradient-section-divider',
+      `linear-gradient(90deg, transparent, ${activeTheme.primary}, ${activeTheme.signal}, ${activeTheme.primary}, transparent)`
+    );
+
+    return () => {
+      root.classList.remove('theme-dynamic-showcase');
+      DYNAMIC_THEME_PROPS.forEach((prop) => root.style.removeProperty(prop));
+    };
+  }, [activeTheme]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   const showPrevImage = useCallback(() => {
-    if (gallery.length <= 1) return;
-    setLightboxIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
-  }, [gallery.length]);
+    if (allGalleryItems.length <= 1) return;
+    setLightboxIndex((prev) => (prev === 0 ? allGalleryItems.length - 1 : prev - 1));
+  }, [allGalleryItems.length]);
 
   const showNextImage = useCallback(() => {
-    if (gallery.length <= 1) return;
-    setLightboxIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
-  }, [gallery.length]);
+    if (allGalleryItems.length <= 1) return;
+    setLightboxIndex((prev) => (prev === allGalleryItems.length - 1 ? 0 : prev + 1));
+  }, [allGalleryItems.length]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -80,6 +252,15 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIndex, closeLightbox, showPrevImage, showNextImage]);
+
+  const setShowcaseDesktopIdx = useCallback((showcaseId, nextOrUpdater, slideCount) => {
+    setDesktopIndices((prev) => {
+      const current = prev[showcaseId] || 0;
+      const next =
+        typeof nextOrUpdater === 'function' ? nextOrUpdater(current, slideCount) : nextOrUpdater;
+      return { ...prev, [showcaseId]: next };
+    });
+  }, []);
 
   if (!project) {
     return (
@@ -102,15 +283,14 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
     );
   }
 
-  const activeLightboxItem = lightboxIndex !== null ? gallery[lightboxIndex] : null;
-  const activeBrowserSlide = browserSlides[activeDesktopIdx] || browserSlides[0] || null;
-
   const pageThemeClass =
     project.id === 'mg-trade'
       ? 'project-page--mg-trade'
       : project.id === 'pdpl-game'
         ? 'project-page--pdpl-game'
-        : '';
+        : isMultiShowcase
+          ? 'project-page--dynamic-theme'
+          : '';
 
   return (
     <main className={`project-page ${pageThemeClass}`}>
@@ -227,11 +407,15 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
         <section className="project-gallery-section">
           <div className="project-section-head">
             <span className="eyebrow">01 // VISUAL INTERFACE &amp; GALLERY</span>
-            <h2 className="project-section-title">Project Screenshots</h2>
+            <h2 className="project-section-title">
+              {isMultiShowcase ? 'Client & Design Showcases' : 'Project Screenshots'}
+            </h2>
             <p className="project-section-desc">
-              {gallery.length > 0
-                ? 'Switch between full-resolution views or click any device screen to inspect in lightbox mode.'
-                : 'Structured desktop and mobile showcase frames ready for your project captures.'}
+              {isMultiShowcase
+                ? 'Browse individual client websites, mobile UI/UX concepts, and Canva design packs — filter by module below or click any screen to expand.'
+                : allGalleryItems.length > 0
+                  ? 'Switch between full-resolution views or click any device screen to inspect in lightbox mode.'
+                  : 'Structured desktop and mobile showcase frames ready for your project captures.'}
             </p>
             {project.notice && (
               <div className="gallery-demo-strip" role="note">
@@ -243,217 +427,359 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
             )}
           </div>
 
-          {/* Desktop / Main Browser Showcase */}
-          {activeBrowserSlide && (
-            <div className="browser-showcase pcb-corners">
-              <span className="pcb-corner pcb-corner-tl" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-tr" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-bl" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-br" aria-hidden="true" />
+          {isMultiShowcase && showcases.length > 1 && (
+            <div className="showcase-switcher" role="tablist" aria-label="Filter client showcases">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeShowcaseId === 'all'}
+                className={`showcase-tab-btn ${activeShowcaseId === 'all' ? 'active' : ''}`}
+                onClick={() => setActiveShowcaseId('all')}
+              >
+                <Layers size={13} />
+                <span>ALL MODULES ({showcases.length})</span>
+              </button>
 
-              <div className="browser-topbar">
-                <div className="browser-dots" aria-hidden="true">
-                  <span className="b-dot b-dot-red" />
-                  <span className="b-dot b-dot-amber" />
-                  <span className="b-dot b-dot-green" />
-                </div>
-                <div className="browser-address">
-                  <Globe size={12} />
-                  <span>
-                    {project.id}.preview // {activeBrowserSlide.item.tag || 'VIEW'} ({activeDesktopIdx + 1}/{browserSlides.length})
-                  </span>
-                </div>
-                {!activeBrowserSlide.isSlot ? (
-                  <button
-                    type="button"
-                    className="browser-expand-btn"
-                    onClick={() => setLightboxIndex(activeBrowserSlide.galleryIndex)}
-                  >
-                    <Maximize2 size={13} />
-                    <span>FULLSCREEN</span>
-                  </button>
-                ) : (
-                  <span className="browser-slot-badge">SLOT READY</span>
-                )}
-              </div>
-
-              {!activeBrowserSlide.isSlot ? (
-                <div
-                  className="browser-viewport"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setLightboxIndex(activeBrowserSlide.galleryIndex)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setLightboxIndex(activeBrowserSlide.galleryIndex);
-                    }
-                  }}
+              {showcases.map((showcase, idx) => (
+                <button
+                  key={showcase.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeShowcaseId === showcase.id}
+                  className={`showcase-tab-btn ${activeShowcaseId === showcase.id ? 'active' : ''}`}
+                  onClick={() => setActiveShowcaseId(showcase.id)}
                 >
-                  <img
-                    src={activeBrowserSlide.item.src}
-                    alt={activeBrowserSlide.item.title}
-                    className="browser-img"
-                    decoding="async"
-                  />
-                  <div className="browser-hover-hint">
-                    <Maximize2 size={16} />
-                    <span>CLICK TO EXPAND</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="browser-slot-stage">
-                  <div className="slot-stage-icon">
-                    <Monitor size={28} />
-                  </div>
-                  <span className="slot-stage-tag">{activeBrowserSlide.item.tag || 'DESKTOP VIEW'}</span>
-                  <h3 className="slot-stage-title">{activeBrowserSlide.item.label}</h3>
-                  <p className="slot-stage-hint">{activeBrowserSlide.item.hint}</p>
-                </div>
-              )}
-
-              <div className="browser-caption-bar">
-                <div className="browser-caption-text">
-                  <h3>{activeBrowserSlide.isSlot ? activeBrowserSlide.item.label : activeBrowserSlide.item.title}</h3>
-                  <p>
-                    {activeBrowserSlide.isSlot
-                      ? activeBrowserSlide.item.hint
-                      : activeBrowserSlide.item.caption}
-                  </p>
-                </div>
-
-                {browserSlides.length > 1 && (
-                  <div className="browser-arrows">
-                    <button
-                      type="button"
-                      className="browser-arrow-btn"
-                      aria-label="Previous desktop view"
-                      onClick={() =>
-                        setActiveDesktopIdx((prev) =>
-                          prev === 0 ? browserSlides.length - 1 : prev - 1
-                        )
-                      }
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      className="browser-arrow-btn"
-                      aria-label="Next desktop view"
-                      onClick={() =>
-                        setActiveDesktopIdx((prev) =>
-                          prev === browserSlides.length - 1 ? 0 : prev + 1
-                        )
-                      }
-                    >
-                      <ChevronRight size={16} />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {browserSlides.length > 1 && (
-                <div className="browser-thumbs-strip" role="tablist" aria-label="Desktop views">
-                  {browserSlides.map(({ item, isSlot }, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === activeDesktopIdx}
-                      className={`browser-thumb-btn ${idx === activeDesktopIdx ? 'active' : ''}`}
-                      onClick={() => setActiveDesktopIdx(idx)}
-                    >
-                      <div className="browser-thumb-index">
-                        {isSlot ? <ImageIcon size={13} /> : <Monitor size={13} />}
-                        <span>0{idx + 1}</span>
-                      </div>
-                      <div className="browser-thumb-meta">
-                        <span className="browser-thumb-title">{isSlot ? item.label : item.title}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
+                  <span className="showcase-tab-num">0{idx + 1}</span>
+                  <span>{showcase.title}</span>
+                  <span
+                    className={`showcase-tab-count ${showcase.photoCount > 0 ? 'is-live' : 'is-ready'}`}
+                  >
+                    {showcase.photoCount > 0 ? `${showcase.photoCount}` : 'READY'}
+                  </span>
+                </button>
+              ))}
             </div>
           )}
 
-          {/* Unified Mobile Showcase Box */}
-          {mobileSlides.length > 0 && (
-            <div className="mobile-showcase-box pcb-corners">
-              <span className="pcb-corner pcb-corner-tl" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-tr" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-bl" aria-hidden="true" />
-              <span className="pcb-corner pcb-corner-br" aria-hidden="true" />
+          <div className={isMultiShowcase ? 'showcases-stack' : ''}>
+            {visibleShowcases.map((showcase) => {
+              const originalIndex = showcases.findIndex((s) => s.id === showcase.id);
+              const { browserSlides, mobileSlides, hasRealMobile } = showcase;
+              const activeDesktopIdx = desktopIndices[showcase.id] || 0;
+              const activeBrowserSlide = browserSlides[activeDesktopIdx] || browserSlides[0] || null;
+              const mobileGridClass =
+                mobileSlides.length === 4
+                  ? 'mobile-triptych-stage--quad'
+                  : mobileSlides.length === 2
+                    ? 'mobile-triptych-stage--duo'
+                    : '';
 
-              <div className="mobile-showcase-header">
-                <div className="mobile-header-title">
-                  <Smartphone size={15} className="mobile-header-icon" />
-                  <span>MOBILE RESPONSIVE SUITE // {mobileSlides.length} VIEWS</span>
-                </div>
-                <span className="mobile-header-hint">
-                  {mobileItems.length > 0 ? 'CLICK ANY DEVICE TO EXPAND' : 'MOBILE SCREEN SLOTS READY'}
-                </span>
-              </div>
+              const isThemeActive = isMultiShowcase && resolvedThemeShowcaseId === showcase.id;
 
-              <div className="mobile-triptych-stage">
-                {mobileSlides.map(({ item, galleryIndex, isSlot }, mIdx) => {
-                  const isCenter = mobileSlides.length === 3 && mIdx === 1;
-                  return (
-                    <div
-                      key={mIdx}
-                      className={`showcase-phone-item ${isCenter ? 'is-center' : ''} ${isSlot ? 'is-slot' : ''}`}
-                      role={!isSlot ? 'button' : undefined}
-                      tabIndex={!isSlot ? 0 : undefined}
-                      onClick={!isSlot ? () => setLightboxIndex(galleryIndex) : undefined}
-                      onKeyDown={
-                        !isSlot
-                          ? (e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                setLightboxIndex(galleryIndex);
-                              }
-                            }
-                          : undefined
-                      }
-                    >
-                      <div className="showcase-phone-bezel">
-                        <div className="showcase-phone-notch" aria-hidden="true">
-                          <span className="notch-lens" />
-                        </div>
-                        <div className="showcase-phone-screen">
-                          {!isSlot ? (
-                            <>
-                              <img
-                                src={item.src}
-                                alt={item.title}
-                                className="showcase-phone-img"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                              <div className="showcase-phone-overlay">
-                                <Maximize2 size={16} />
-                                <span>ZOOM</span>
-                              </div>
-                            </>
-                          ) : (
-                            <div className="showcase-phone-placeholder">
-                              <ImageIcon size={22} className="placeholder-icon" />
-                              <span className="placeholder-title">{item.label}</span>
-                              <span className="placeholder-hint">{item.hint}</span>
-                            </div>
+              return (
+                <div
+                  key={showcase.id}
+                  ref={(el) => {
+                    if (el) showcaseRefs.current[showcase.id] = el;
+                    else delete showcaseRefs.current[showcase.id];
+                  }}
+                  className={
+                    isMultiShowcase
+                      ? `showcase-module ${isThemeActive ? 'is-theme-active' : ''}`
+                      : ''
+                  }
+                >
+                  {isMultiShowcase && (
+                    <div className="showcase-module-header pcb-corners">
+                      <span className="pcb-corner pcb-corner-tl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-tr" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-bl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-br" aria-hidden="true" />
+
+                      <div className="showcase-module-top">
+                        <div className="showcase-module-meta">
+                          <span className="showcase-module-index">MODULE 0{originalIndex + 1}</span>
+                          {showcase.badge && (
+                            <span className="showcase-module-badge">{showcase.badge}</span>
                           )}
                         </div>
+                        <span
+                          className={`showcase-status-pill ${showcase.photoCount > 0 ? 'is-live' : ''}`}
+                        >
+                          {showcase.photoCount > 0
+                            ? `${showcase.photoCount} PHOTO${showcase.photoCount > 1 ? 'S' : ''} LIVE`
+                            : `${showcase.slotCount} SLOTS READY`}
+                        </span>
                       </div>
-                      <div className="showcase-phone-label">
-                        <span className="phone-tag">{item.tag || `MOBILE 0${mIdx + 1}`}</span>
-                        <span className="phone-title">{isSlot ? item.label : item.title}</span>
+
+                      <div className="showcase-module-body">
+                        <div>
+                          <h3 className="showcase-module-title">{showcase.title}</h3>
+                          {showcase.subtitle && (
+                            <p className="showcase-module-subtitle">{showcase.subtitle}</p>
+                          )}
+                          {showcase.description && (
+                            <p className="showcase-module-desc">{showcase.description}</p>
+                          )}
+                        </div>
+
+                        {showcase.links?.demo && (
+                          <a
+                            href={showcase.links.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary showcase-module-link"
+                          >
+                            {showcase.links.demoLabel || 'Live Site'} <ExternalLink size={13} />
+                          </a>
+                        )}
+                      </div>
+
+                      {showcase.tech?.length > 0 && (
+                        <div className="showcase-module-tech">
+                          {showcase.tech.map((tag) => (
+                            <span key={tag} className="project-tech-chip">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Desktop / Main Browser Showcase */}
+                  {activeBrowserSlide && (
+                    <div className="browser-showcase pcb-corners">
+                      <span className="pcb-corner pcb-corner-tl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-tr" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-bl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-br" aria-hidden="true" />
+
+                      <div className="browser-topbar">
+                        <div className="browser-dots" aria-hidden="true">
+                          <span className="b-dot b-dot-red" />
+                          <span className="b-dot b-dot-amber" />
+                          <span className="b-dot b-dot-green" />
+                        </div>
+                        <div className="browser-address">
+                          <Globe size={12} />
+                          <span>
+                            {showcase.id}.preview // {activeBrowserSlide.item.tag || 'VIEW'} ({activeDesktopIdx + 1}/{browserSlides.length})
+                          </span>
+                        </div>
+                        {!activeBrowserSlide.isSlot ? (
+                          <button
+                            type="button"
+                            className="browser-expand-btn"
+                            onClick={() => setLightboxIndex(activeBrowserSlide.galleryIndex)}
+                          >
+                            <Maximize2 size={13} />
+                            <span>FULLSCREEN</span>
+                          </button>
+                        ) : (
+                          <span className="browser-slot-badge">SLOT READY</span>
+                        )}
+                      </div>
+
+                      {!activeBrowserSlide.isSlot ? (
+                        <div
+                          className="browser-viewport"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setLightboxIndex(activeBrowserSlide.galleryIndex)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setLightboxIndex(activeBrowserSlide.galleryIndex);
+                            }
+                          }}
+                        >
+                          <img
+                            src={activeBrowserSlide.item.src}
+                            alt={activeBrowserSlide.item.title}
+                            className="browser-img"
+                            decoding="async"
+                          />
+                          <div className="browser-hover-hint">
+                            <Maximize2 size={16} />
+                            <span>CLICK TO EXPAND</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="browser-slot-stage">
+                          <div className="slot-stage-icon">
+                            <Monitor size={28} />
+                          </div>
+                          <span className="slot-stage-tag">
+                            {activeBrowserSlide.item.tag || 'DESKTOP VIEW'}
+                          </span>
+                          <h3 className="slot-stage-title">{activeBrowserSlide.item.label}</h3>
+                          <p className="slot-stage-hint">{activeBrowserSlide.item.hint}</p>
+                        </div>
+                      )}
+
+                      <div className="browser-caption-bar">
+                        <div className="browser-caption-text">
+                          <h3>
+                            {activeBrowserSlide.isSlot
+                              ? activeBrowserSlide.item.label
+                              : activeBrowserSlide.item.title}
+                          </h3>
+                          <p>
+                            {activeBrowserSlide.isSlot
+                              ? activeBrowserSlide.item.hint
+                              : activeBrowserSlide.item.caption}
+                          </p>
+                        </div>
+
+                        {browserSlides.length > 1 && (
+                          <div className="browser-arrows">
+                            <button
+                              type="button"
+                              className="browser-arrow-btn"
+                              aria-label="Previous desktop view"
+                              onClick={() =>
+                                setShowcaseDesktopIdx(
+                                  showcase.id,
+                                  (prev, count) => (prev === 0 ? count - 1 : prev - 1),
+                                  browserSlides.length
+                                )
+                              }
+                            >
+                              <ChevronLeft size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              className="browser-arrow-btn"
+                              aria-label="Next desktop view"
+                              onClick={() =>
+                                setShowcaseDesktopIdx(
+                                  showcase.id,
+                                  (prev, count) => (prev === count - 1 ? 0 : prev + 1),
+                                  browserSlides.length
+                                )
+                              }
+                            >
+                              <ChevronRight size={16} />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {browserSlides.length > 1 && (
+                        <div className="browser-thumbs-strip" role="tablist" aria-label="Desktop views">
+                          {browserSlides.map(({ item, isSlot }, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              role="tab"
+                              aria-selected={idx === activeDesktopIdx}
+                              className={`browser-thumb-btn ${idx === activeDesktopIdx ? 'active' : ''}`}
+                              onClick={() =>
+                                setShowcaseDesktopIdx(showcase.id, idx, browserSlides.length)
+                              }
+                            >
+                              <div className="browser-thumb-index">
+                                {isSlot ? <ImageIcon size={13} /> : <Monitor size={13} />}
+                                <span>0{idx + 1}</span>
+                              </div>
+                              <div className="browser-thumb-meta">
+                                <span className="browser-thumb-title">
+                                  {isSlot ? item.label : item.title}
+                                </span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Unified Mobile Showcase Box */}
+                  {mobileSlides.length > 0 && (
+                    <div className="mobile-showcase-box pcb-corners">
+                      <span className="pcb-corner pcb-corner-tl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-tr" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-bl" aria-hidden="true" />
+                      <span className="pcb-corner pcb-corner-br" aria-hidden="true" />
+
+                      <div className="mobile-showcase-header">
+                        <div className="mobile-header-title">
+                          <Smartphone size={15} className="mobile-header-icon" />
+                          <span>MOBILE RESPONSIVE SUITE // {mobileSlides.length} VIEWS</span>
+                        </div>
+                        <span className="mobile-header-hint">
+                          {hasRealMobile ? 'CLICK ANY DEVICE TO EXPAND' : 'MOBILE SCREEN SLOTS READY'}
+                        </span>
+                      </div>
+
+                      <div className={`mobile-triptych-stage ${mobileGridClass}`}>
+                        {mobileSlides.map(({ item, galleryIndex, isSlot }, mIdx) => {
+                          const isCenter = mobileSlides.length === 3 && mIdx === 1;
+                          return (
+                            <div
+                              key={mIdx}
+                              className={`showcase-phone-item ${isCenter ? 'is-center' : ''} ${isSlot ? 'is-slot' : ''}`}
+                              role={!isSlot ? 'button' : undefined}
+                              tabIndex={!isSlot ? 0 : undefined}
+                              onClick={!isSlot ? () => setLightboxIndex(galleryIndex) : undefined}
+                              onKeyDown={
+                                !isSlot
+                                  ? (e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setLightboxIndex(galleryIndex);
+                                      }
+                                    }
+                                  : undefined
+                              }
+                            >
+                              <div className="showcase-phone-bezel">
+                                <div className="showcase-phone-notch" aria-hidden="true">
+                                  <span className="notch-lens" />
+                                </div>
+                                <div className="showcase-phone-screen">
+                                  {!isSlot ? (
+                                    <>
+                                      <img
+                                        src={item.src}
+                                        alt={item.title}
+                                        className="showcase-phone-img"
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
+                                      <div className="showcase-phone-overlay">
+                                        <Maximize2 size={16} />
+                                        <span>ZOOM</span>
+                                      </div>
+                                    </>
+                                  ) : (
+                                    <div className="showcase-phone-placeholder">
+                                      <ImageIcon size={22} className="placeholder-icon" />
+                                      <span className="placeholder-title">{item.label}</span>
+                                      <span className="placeholder-hint">{item.hint}</span>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="showcase-phone-label">
+                                <span className="phone-tag">
+                                  {item.tag || `MOBILE 0${mIdx + 1}`}
+                                </span>
+                                <span className="phone-title">
+                                  {isSlot ? item.label : item.title}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         {/* Engineering Deliverables */}
@@ -520,7 +846,8 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
           <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-topbar">
               <span className="lightbox-counter">
-                IMAGE {lightboxIndex + 1} / {gallery.length}
+                IMAGE {lightboxIndex + 1} / {allGalleryItems.length}
+                {activeLightboxItem.showcaseTitle ? ` // ${activeLightboxItem.showcaseTitle.toUpperCase()}` : ''}
                 {activeLightboxItem.tag ? ` // ${activeLightboxItem.tag}` : ''}
               </span>
               <button
@@ -534,7 +861,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
             </div>
 
             <div className="lightbox-stage">
-              {gallery.length > 1 && (
+              {allGalleryItems.length > 1 && (
                 <button
                   type="button"
                   className="lightbox-nav lightbox-prev"
@@ -551,7 +878,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                 className="lightbox-img"
               />
 
-              {gallery.length > 1 && (
+              {allGalleryItems.length > 1 && (
                 <button
                   type="button"
                   className="lightbox-nav lightbox-next"

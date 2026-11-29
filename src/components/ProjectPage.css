@@ -564,6 +564,191 @@
     gap: 1.5rem;
     padding: 2.75rem 2rem 2.25rem;
   }
+
+  .mobile-triptych-stage--duo {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    justify-content: center;
+  }
+
+  .mobile-triptych-stage--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-triptych-stage--quad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================
+   MULTI-PROJECT SHOWCASE SWITCHER & MODULES
+   ========================================== */
+.showcase-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.showcase-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-sm);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.showcase-tab-btn:hover {
+  border-color: var(--olive-primary);
+  color: var(--text-highlight);
+}
+
+.showcase-tab-btn.active {
+  color: var(--olive-signal);
+  background: rgba(var(--olive-signal-rgb), 0.1);
+  border-color: var(--olive-signal);
+  box-shadow: 0 0 14px rgba(var(--olive-signal-rgb), 0.14);
+}
+
+.showcase-tab-num {
+  color: var(--olive-signal);
+  opacity: 0.85;
+}
+
+.showcase-tab-count {
+  font-size: 0.6rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.showcase-tab-count.is-live {
+  color: var(--olive-signal);
+  border-color: rgba(var(--olive-signal-rgb), 0.35);
+  background: rgba(var(--olive-signal-rgb), 0.1);
+}
+
+.showcases-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.showcase-module {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-module-header {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--olive-signal);
+  border-radius: var(--border-radius-md);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--panel-shadow);
+}
+
+.showcase-module-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.showcase-module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.showcase-module-index {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--bg-base);
+  background: var(--olive-signal);
+  padding: 0.18rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+}
+
+.showcase-module-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.showcase-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-subtle);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--border-radius-sm);
+}
+
+.showcase-status-pill.is-live {
+  color: var(--olive-signal);
+  border-style: solid;
+  border-color: rgba(var(--olive-signal-rgb), 0.4);
+  background: rgba(var(--olive-signal-rgb), 0.1);
+}
+
+.showcase-module-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.showcase-module-title {
+  font-size: 1.35rem;
+  color: var(--text-highlight);
+  margin-bottom: 0.2rem;
+}
+
+.showcase-module-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--olive-signal);
+  margin-bottom: 0.5rem;
+}
+
+.showcase-module-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 780px;
+}
+
+.showcase-module-link {
+  flex-shrink: 0;
+}
+
+.showcase-module-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-subtle);
 }
 
 .showcase-phone-item {
@@ -1276,5 +1461,64 @@
 .project-page--pdpl-game .showcase-phone-item.is-center .showcase-phone-bezel {
   border-color: rgba(255, 255, 255, 0.78);
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+/* ==========================================
+   DYNAMIC SCROLL-REACTIVE SHOWCASE THEME
+   ========================================== */
+html.theme-dynamic-showcase body {
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
+}
+
+.project-page--dynamic-theme .project-hero-card,
+.project-page--dynamic-theme .showcase-module-header,
+.project-page--dynamic-theme .browser-showcase,
+.project-page--dynamic-theme .browser-topbar,
+.project-page--dynamic-theme .browser-viewport,
+.project-page--dynamic-theme .browser-slot-stage,
+.project-page--dynamic-theme .mobile-showcase-box,
+.project-page--dynamic-theme .mobile-showcase-header,
+.project-page--dynamic-theme .showcase-phone-bezel,
+.project-page--dynamic-theme .deliverables-panel,
+.project-page--dynamic-theme .pager-card,
+.project-page--dynamic-theme .lightbox-dialog,
+.project-page--dynamic-theme .lightbox-topbar {
+  transition:
+    background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-page--dynamic-theme .pcb-trace-primary,
+.project-page--dynamic-theme .pcb-trace-signal,
+.project-page--dynamic-theme .pcb-node-ring,
+.project-page--dynamic-theme .pcb-node-core {
+  transition: stroke 0.55s cubic-bezier(0.16, 1, 0.3, 1), fill 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-page--dynamic-theme .project-badge,
+.project-page--dynamic-theme .project-hero-subtitle,
+.project-page--dynamic-theme .showcase-module-index,
+.project-page--dynamic-theme .showcase-module-subtitle,
+.project-page--dynamic-theme .showcase-status-pill,
+.project-page--dynamic-theme .showcase-tab-btn,
+.project-page--dynamic-theme .phone-tag,
+.project-page--dynamic-theme .eyebrow {
+  transition:
+    color 0.45s ease,
+    background-color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.showcase-module.is-theme-active .showcase-module-header {
+  border-color: var(--border-active);
+  box-shadow: var(--panel-shadow), var(--panel-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-dynamic-showcase body,
+  .project-page--dynamic-theme * {
+    transition-duration: 0.01ms !important;
+  }
 }
 

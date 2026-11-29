@@ -31,8 +31,15 @@ export default function ProjectCard({ project, onNavigateProject }) {
     }
   };
 
-  const photoCount = project.gallery?.length || 0;
-  const slotCount = project.photoSlots?.length || 0;
+  const showcases = project.showcases || [];
+  const photoCount =
+    showcases.length > 0
+      ? showcases.reduce((sum, s) => sum + (s.gallery?.length || 0), 0)
+      : project.gallery?.length || 0;
+  const slotCount =
+    showcases.length > 0
+      ? showcases.reduce((sum, s) => sum + (s.photoSlots?.length || 0), 0)
+      : project.photoSlots?.length || 0;
 
   return (
     <article

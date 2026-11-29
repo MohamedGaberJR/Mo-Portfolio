@@ -52,6 +52,13 @@ html.theme-pdpl-game .navbar.scrolled {
     0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+html.theme-dynamic-showcase .navbar,
+html.theme-dynamic-showcase .navbar.scrolled {
+  background-color: var(--glass-bg);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
 .nav-container {
   width: 100%;
   max-width: var(--container-max-width);

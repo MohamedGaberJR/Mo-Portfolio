@@ -249,31 +249,205 @@ export const projects = [
   {
     id: 'uiux-portfolios',
     title: 'UI/UX & Client Websites',
-    subtitle: 'Abshir Academy, Mobile UI/UX & Canva Design',
+    subtitle: 'Abshir Academy, Client Sites, Mobile UI/UX & Canva',
     category: 'uiux',
-    badge: 'FREELANCE // DESIGN & WEB',
+    badge: 'FREELANCE // MULTI-PROJECT HUB',
     period: 'Freelance',
     description:
-      'Designed UI/UX for mobile applications in Figma, created and deployed responsive portfolio websites for Abshir Academy and individual clients, and produced print/digital brochures in Canva.',
+      'A multi-project showcase covering responsive client websites (starting with Abshir Academy), Figma mobile app UI/UX prototypes, and Canva promotional brochures.',
     overview:
-      'Every client engagement follows a design-first workflow: wireframing and high-fidelity prototyping in Figma to validate layout hierarchy and mobile responsiveness before writing clean frontend code and deploying the live site. Also includes marketing brochures and brand assets designed in Canva.',
+      'Every client engagement follows a design-first workflow: wireframing and high-fidelity prototyping in Figma to validate layout hierarchy and mobile responsiveness before writing clean frontend code and deploying live. This hub is structured into independent project modules so each client build, mobile UI concept, and Canva brand pack has its own dedicated desktop and mobile gallery.',
     role: 'Freelance Web Developer & UI/UX Designer',
     featured: false,
-    tech: ['Figma', 'Canva', 'Wireframing', 'Prototyping', 'Design Systems', 'Responsive Web'],
+    tech: ['Figma', 'Canva', 'React', 'Wireframing', 'Prototyping', 'Responsive Web'],
     bullets: [
       'Designed UI/UX for mobile applications using Figma.',
       'Designed and built portfolio websites for Abshir Academy and individual clients.',
       'Designed each site in Figma first, then built responsive layouts that work cleanly on mobile and desktop before deploying live.',
       'Designed brochures and promotional materials using Canva.'
     ],
-    gallery: [],
-    photoSlots: [
-      { type: 'desktop', label: 'Abshir Academy Website', tag: 'DESKTOP // ABSHIR ACADEMY', hint: 'Desktop showcase of the Abshir Academy portfolio site' },
-      { type: 'desktop', label: 'Client Portfolio Websites', tag: 'DESKTOP // CLIENT BUILDS', hint: 'Responsive client portfolio web builds' },
-      { type: 'desktop', label: 'Canva Brochures & Brand Assets', tag: 'DESIGN // CANVA', hint: 'Exported brochures and marketing layouts' },
-      { type: 'mobile', label: 'Abshir Academy Mobile', tag: 'MOBILE // WEB', hint: 'Responsive mobile layout for Abshir Academy' },
-      { type: 'mobile', label: 'Mobile App UI Concept 1', tag: 'MOBILE // FIGMA UI', hint: 'Mobile app UI/UX designed in Figma' },
-      { type: 'mobile', label: 'Mobile App UI Concept 2', tag: 'MOBILE // FIGMA PROTOTYPE', hint: 'Interactive mobile screens in Figma' }
+    showcases: [
+      {
+        id: 'abshir-academy',
+        title: 'Abshir Academy',
+        subtitle: 'Bilingual Quran & Islamic Education Website',
+        badge: 'CLIENT 01 // LIVE GALLERY',
+        description:
+          'Responsive bilingual (EN / AR) website featuring light/dark themes, Noorani Qaida & Tajweed program cards, parent testimonials, interactive FAQs, and WhatsApp trial booking.',
+        tech: ['Figma', 'React', 'Bilingual EN/AR', 'Dark / Light Mode', 'WhatsApp CTA'],
+        theme: {
+          bgBase: '#08100c',
+          bgPanel: '#0e1913',
+          bgElevated: '#15241c',
+          primary: '#649a79',
+          primaryRgb: '100, 154, 121',
+          signal: '#e2b64e',
+          signalRgb: '226, 182, 78',
+          bright: '#84c29b',
+          brightRgb: '132, 194, 155',
+          textPrimary: '#eef2ec',
+          textHighlight: '#fbfcfa',
+          textMuted: '#98ad9f',
+          glassBg: 'rgba(8, 16, 12, 0.92)'
+        },
+        gallery: [
+          {
+            src: '/assets/Abshir/1.png',
+            title: 'Abshir Academy Light-Mode Splash Screen',
+            caption: 'Minimalist branded launch screen in light mode featuring the Arabic calligraphy emblem, geometric rosette motifs, and ornamental border.',
+            tag: 'DESKTOP // ABSHIR SPLASH',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/Abshir/2.png',
+            title: 'Abshir Academy Dark-Mode Hero & Bilingual Bar',
+            caption: 'Landing view for Quran, Islamic Stories, and Character Building for Kids with English/Arabic toggle, light/dark switch, WhatsApp trial CTA, and key trust metrics.',
+            tag: 'DESKTOP // ABSHIR HERO',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/Abshir/3.png',
+            title: 'Our Strengths — Value Proposition Grid',
+            caption: 'Three-column feature cards highlighting Safe & Caring Teachers, Small Class Sizes, and Flexible Scheduling for families.',
+            tag: 'DESKTOP // ABSHIR STRENGTHS',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/Abshir/4.png',
+            title: 'Parent Reviews & Testimonials',
+            caption: 'Structured parent feedback showcase featuring 5-star review cards across Prophets stories, Tajweed recitation, and Akhlaq lessons.',
+            tag: 'DESKTOP // ABSHIR REVIEWS',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/Abshir/5.png',
+            title: 'Interactive FAQ Accordion',
+            caption: 'Expandable inquiries section answering parent questions on age groups (4–16), Noorani Qaida, Tajweed, online/in-person options, and trial booking.',
+            tag: 'DESKTOP // ABSHIR FAQ',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/Abshir/M1.jpeg',
+            title: 'Mobile Branded Splash Screen',
+            caption: 'Dark-mode mobile launch screen displaying the Abshir Academy emblem and geometric accents.',
+            tag: 'MOBILE // ABSHIR SPLASH',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/Abshir/M2.jpeg',
+            title: 'Mobile Hero & Trial Booking CTA',
+            caption: 'Responsive mobile hero with collapsible navigation, bilingual toggle, WhatsApp Free Trial CTA, and floating WhatsApp shortcut.',
+            tag: 'MOBILE // ABSHIR HERO',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/Abshir/M3.jpeg',
+            title: 'Mobile Core Programs Card',
+            caption: 'Mobile course card for Arabic Reading (Noorani Qaida) detailing target age (4–7), delivery mode, and 30-minute class format.',
+            tag: 'MOBILE // ABSHIR PROGRAMS',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/Abshir/M4.jpeg',
+            title: 'Mobile Seat Booking & Online Access',
+            caption: 'Conversion-focused mobile CTA section for immediate WhatsApp free trial registration and 100% online global availability.',
+            tag: 'MOBILE // ABSHIR BOOKING',
+            orientation: 'mobile'
+          }
+        ],
+        photoSlots: []
+      },
+      {
+        id: 'client-websites',
+        title: 'Client Portfolio Websites',
+        subtitle: 'Custom Responsive Web Builds',
+        badge: 'CLIENT 02 // SLOTS READY',
+        description:
+          'Dedicated module for additional individual client websites — designed in Figma and deployed with responsive desktop and mobile layouts.',
+        tech: ['Figma', 'Responsive Web', 'HTML5 / CSS3', 'React'],
+        theme: {
+          bgBase: '#050c12',
+          bgPanel: '#091520',
+          bgElevated: '#0f2131',
+          primary: '#1d7a96',
+          primaryRgb: '29, 122, 150',
+          signal: '#38bdf8',
+          signalRgb: '56, 189, 248',
+          bright: '#7dd3fc',
+          brightRgb: '125, 211, 252',
+          textPrimary: '#e6f3fa',
+          textHighlight: '#f8fcff',
+          textMuted: '#89aec4',
+          glassBg: 'rgba(5, 12, 18, 0.92)'
+        },
+        gallery: [],
+        photoSlots: [
+          { type: 'desktop', label: 'Client Website — Desktop View 1', tag: 'DESKTOP // CLIENT WEB', hint: 'Add desktop screenshots to /public/assets/ and link them here' },
+          { type: 'desktop', label: 'Client Website — Desktop View 2', tag: 'DESKTOP // CLIENT WEB', hint: 'Add additional desktop sections or pages' },
+          { type: 'mobile', label: 'Client Mobile View 1', tag: 'MOBILE // CLIENT WEB', hint: 'Add responsive mobile captures' },
+          { type: 'mobile', label: 'Client Mobile View 2', tag: 'MOBILE // CLIENT WEB', hint: 'Add mobile navigation or section captures' }
+        ]
+      },
+      {
+        id: 'mobile-app-ui',
+        title: 'Mobile App UI/UX Concepts',
+        subtitle: 'Figma Wireframes & Interactive Prototypes',
+        badge: 'CLIENT 03 // SLOTS READY',
+        description:
+          'End-to-end mobile application interfaces, design systems, and interactive user flows crafted in Figma.',
+        tech: ['Figma', 'Mobile UI/UX', 'Design Systems', 'Prototyping'],
+        theme: {
+          bgBase: '#090612',
+          bgPanel: '#110b22',
+          bgElevated: '#1a1233',
+          primary: '#6d3fc4',
+          primaryRgb: '109, 63, 196',
+          signal: '#c084fc',
+          signalRgb: '192, 132, 252',
+          bright: '#e879f9',
+          brightRgb: '232, 121, 249',
+          textPrimary: '#f1ecfa',
+          textHighlight: '#fbf9ff',
+          textMuted: '#a694c4',
+          glassBg: 'rgba(9, 6, 18, 0.92)'
+        },
+        gallery: [],
+        photoSlots: [
+          { type: 'desktop', label: 'Figma Design System & Flow Overview', tag: 'FIGMA // COMPONENT SHEET', hint: 'Add Figma canvas or flow overview exports' },
+          { type: 'mobile', label: 'Mobile App Screen 01', tag: 'MOBILE // FIGMA UI', hint: 'Add onboarding or home screen' },
+          { type: 'mobile', label: 'Mobile App Screen 02', tag: 'MOBILE // FIGMA UI', hint: 'Add core workflow screen' },
+          { type: 'mobile', label: 'Mobile App Screen 03', tag: 'MOBILE // FIGMA PROTOTYPE', hint: 'Add interactive detail or profile screen' }
+        ]
+      },
+      {
+        id: 'canva-branding',
+        title: 'Canva Brochures & Brand Assets',
+        subtitle: 'Print & Digital Promotional Collateral',
+        badge: 'CLIENT 04 // SLOTS READY',
+        description:
+          'Brochures, flyers, and brand marketing materials designed in Canva for client launches and campaigns.',
+        tech: ['Canva', 'Brochures', 'Brand Identity', 'Print & Digital'],
+        theme: {
+          bgBase: '#120906',
+          bgPanel: '#1c0f0a',
+          bgElevated: '#28160f',
+          primary: '#b84a27',
+          primaryRgb: '184, 74, 39',
+          signal: '#fb923c',
+          signalRgb: '251, 146, 60',
+          bright: '#fdba74',
+          brightRgb: '253, 186, 116',
+          textPrimary: '#f7ede8',
+          textHighlight: '#fffaf7',
+          textMuted: '#be9f91',
+          glassBg: 'rgba(18, 9, 6, 0.92)'
+        },
+        gallery: [],
+        photoSlots: [
+          { type: 'desktop', label: 'Brochure Spread & Cover Layout', tag: 'DESIGN // CANVA BROCHURE', hint: 'Add exported brochure pages or mockups' },
+          { type: 'desktop', label: 'Promotional Flyers & Social Assets', tag: 'DESIGN // CANVA CAMPAIGN', hint: 'Add promotional graphics or brand collateral' }
+        ]
+      }
     ]
   }
 ];
