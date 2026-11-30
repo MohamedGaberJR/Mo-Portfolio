@@ -6,6 +6,60 @@ import './Hero.css';
 export default function Hero() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const avatarRef = useRef(null);
+  const slideRafRef = useRef(0);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    return () => {
+      if (slideRafRef.current) window.cancelAnimationFrame(slideRafRef.current);
+    };
+  }, []);
+
+  const handleSlowSlideTo = (e, sectionId, duration = 1400) => {
+    e.preventDefault();
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
+    if (prefersReducedMotion) {
+      window.scrollTo({ top: targetY, behavior: 'auto' });
+      return;
+    }
+
+    if (slideRafRef.current) window.cancelAnimationFrame(slideRafRef.current);
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const startTime = performance.now();
+
+    const stopSlide = () => {
+      if (slideRafRef.current) {
+        window.cancelAnimationFrame(slideRafRef.current);
+        slideRafRef.current = 0;
+      }
+      window.removeEventListener('wheel', stopSlide);
+      window.removeEventListener('touchstart', stopSlide);
+    };
+
+    window.addEventListener('wheel', stopSlide, { passive: true, once: true });
+    window.addEventListener('touchstart', stopSlide, { passive: true, once: true });
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo({ top: startY + distance * eased, behavior: 'auto' });
+
+      if (t < 1) {
+        slideRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        stopSlide();
+      }
+    };
+
+    slideRafRef.current = window.requestAnimationFrame(step);
+  };
 
   const handleMouseMove = (e) => {
     if (prefersReducedMotion) return;
@@ -29,11 +83,6 @@ export default function Hero() {
     el.style.setProperty('--tilt-x', '0deg');
     el.style.setProperty('--tilt-y', '0deg');
   };
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-  }, []);
 
   return (
     <header id="hero" className="hero-section">
@@ -70,7 +119,13 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <a href="#work" className="btn btn-primary">View Work</a>
+              <a
+                href="#work"
+                className="btn btn-primary"
+                onClick={(e) => handleSlowSlideTo(e, 'work', 1750)}
+              >
+                View Work
+              </a>
               <a href="/assets/Mohamed Gaber CV.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
             </div>
           </div>
@@ -100,7 +155,8 @@ export default function Hero() {
       <motion.a
         href="#about"
         className="scroll-indicator"
-        aria-label="Scroll down"
+        aria-label="Scroll down to About section"
+        onClick={(e) => handleSlowSlideTo(e, 'about', 1400)}
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.55 }}
         whileHover={{ opacity: 1 }}
