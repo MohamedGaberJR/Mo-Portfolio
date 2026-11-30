@@ -72,13 +72,13 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
     const rawShowcases = isMultiShowcase
       ? project.showcases
       : [
-          {
-            id: project.id,
-            title: project.title,
-            gallery: project.gallery || [],
-            photoSlots: project.photoSlots || []
-          }
-        ];
+        {
+          id: project.id,
+          title: project.title,
+          gallery: project.gallery || [],
+          photoSlots: project.photoSlots || []
+        }
+      ];
 
     const flatGallery = [];
     const mapGalleryItems = (items, showcase) =>
@@ -142,14 +142,19 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
       ? showcases.filter((s) => s.id === activeShowcaseId)
       : showcases;
 
+  const pagerProjects = useMemo(
+    () => navigableProjects.filter((p) => !p.hideFromWork),
+    [navigableProjects]
+  );
+  const pagerIndex = pagerProjects.findIndex((p) => p.id === projectId);
   const prevProject =
-    projectIndex > 0
-      ? navigableProjects[projectIndex - 1]
-      : navigableProjects[navigableProjects.length - 1];
+  pagerIndex > 0
+    ? pagerProjects[pagerIndex - 1]
+    : pagerProjects[pagerProjects.length - 1];
   const nextProject =
-    projectIndex >= 0 && projectIndex < navigableProjects.length - 1
-      ? navigableProjects[projectIndex + 1]
-      : navigableProjects[0];
+  pagerIndex >= 0 && pagerIndex < pagerProjects.length - 1
+    ? pagerProjects[pagerIndex + 1]
+    : pagerProjects[0];
 
   useEffect(() => {
     setLightboxIndex(null);
@@ -227,7 +232,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
   const activeLightboxItem = lightboxIndex !== null ? allGalleryItems[lightboxIndex] : null;
   const resolvedThemeShowcaseId = isMultiShowcase
     ? activeLightboxItem?.showcaseId ||
-      (activeShowcaseId !== 'all' ? activeShowcaseId : scrolledShowcaseId)
+    (activeShowcaseId !== 'all' ? activeShowcaseId : scrolledShowcaseId)
     : null;
   const activeTheme =
     (resolvedThemeShowcaseId &&
@@ -324,9 +329,11 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
         ? 'project-page--mg-trade'
         : project.id === 'pdpl-game'
           ? 'project-page--pdpl-game'
-          : isMultiShowcase
-            ? 'project-page--dynamic-theme'
-            : '';
+          : project.id === 'cib-certificate'
+    ? 'project-page--cib-certificate'
+    : isMultiShowcase
+      ? 'project-page--dynamic-theme'
+      : '';
 
   return (
     <main className={`project-page ${pageThemeClass}`}>
@@ -392,7 +399,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
           <div className="project-breadcrumb">
             <span>ROOT</span>
             <span className="crumb-sep">//</span>
-            <span>PROJECTS</span>
+            <span>{project.breadcrumbGroup || 'PROJECTS'}</span>
             <span className="crumb-sep">//</span>
             <span className="crumb-active">{project.id.toUpperCase()}</span>
           </div>
@@ -414,7 +421,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
           <p className="project-hero-subtitle">{project.subtitle}</p>
 
           <div className="project-hero-role">
-            <span className="role-lbl">ROLE:</span>
+            <span className="role-lbl">{project.roleLabel || 'ROLE'}:</span>
             <span className="role-val">{project.role}</span>
           </div>
 
@@ -710,14 +717,14 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
               const hasRealMobile = activeRole ? activeRole.hasRealMobile : showcase.hasRealMobile;
               const mobileBoxStyle = activeRole?.boxTheme
                 ? {
-                    '--role-box-bg': activeRole.boxTheme.boxBg,
-                    '--role-header-bg': activeRole.boxTheme.headerBg,
-                    '--role-accent': activeRole.boxTheme.accent,
-                    '--role-accent-rgb': activeRole.boxTheme.accentRgb,
-                    '--role-border': activeRole.boxTheme.borderColor,
-                    '--role-bezel-bg': activeRole.boxTheme.bezelBg,
-                    '--role-tag-color': activeRole.boxTheme.tagColor
-                  }
+                  '--role-box-bg': activeRole.boxTheme.boxBg,
+                  '--role-header-bg': activeRole.boxTheme.headerBg,
+                  '--role-accent': activeRole.boxTheme.accent,
+                  '--role-accent-rgb': activeRole.boxTheme.accentRgb,
+                  '--role-border': activeRole.boxTheme.borderColor,
+                  '--role-bezel-bg': activeRole.boxTheme.bezelBg,
+                  '--role-tag-color': activeRole.boxTheme.tagColor
+                }
                 : undefined;
 
               const activeDesktopIdx = desktopIndices[showcase.id] || 0;
@@ -1022,11 +1029,11 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                               onKeyDown={
                                 !isSlot
                                   ? (e) => {
-                                      if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        setLightboxIndex(galleryIndex);
-                                      }
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      setLightboxIndex(galleryIndex);
                                     }
+                                  }
                                   : undefined
                               }
                             >
@@ -1082,7 +1089,9 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
         <section className="project-details-section">
           <div className="project-section-head">
             <span className="eyebrow">02 // SYSTEM BREAKDOWN</span>
-            <h2 className="project-section-title">Key Contributions &amp; Deliverables</h2>
+            <h2 className="project-section-title">
+              {project.breakdownTitle || 'Key Contributions & Deliverables'}
+            </h2>
           </div>
 
           <div className="deliverables-panel pcb-corners">
@@ -1172,31 +1181,33 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
         )}
 
         {/* Next / Previous Project Navigation */}
-        <nav className="project-pager" aria-label="Project navigation">
-          <button
-            type="button"
-            className="pager-card"
-            onClick={() => onNavigateProject(prevProject.id)}
-          >
-            <span className="pager-dir">
-              <ArrowLeft size={13} /> PREVIOUS MODULE
-            </span>
-            <span className="pager-title">{prevProject.title}</span>
-            <span className="pager-sub">{prevProject.subtitle}</span>
-          </button>
+          {!project.hideFromWork && (
+          <nav className="project-pager" aria-label="Project navigation">
+            <button
+              type="button"
+              className="pager-card"
+              onClick={() => onNavigateProject(prevProject.id)}
+            >
+              <span className="pager-dir">
+                <ArrowLeft size={13} /> PREVIOUS MODULE
+              </span>
+              <span className="pager-title">{prevProject.title}</span>
+              <span className="pager-sub">{prevProject.subtitle}</span>
+            </button>
 
-          <button
-            type="button"
-            className="pager-card pager-card-next"
-            onClick={() => onNavigateProject(nextProject.id)}
-          >
-            <span className="pager-dir">
-              NEXT MODULE <ArrowRight size={13} />
-            </span>
-            <span className="pager-title">{nextProject.title}</span>
-            <span className="pager-sub">{nextProject.subtitle}</span>
-          </button>
-        </nav>
+            <button
+              type="button"
+              className="pager-card pager-card-next"
+              onClick={() => onNavigateProject(nextProject.id)}
+            >
+              <span className="pager-dir">
+                NEXT MODULE <ArrowRight size={13} />
+              </span>
+              <span className="pager-title">{nextProject.title}</span>
+              <span className="pager-sub">{nextProject.subtitle}</span>
+            </button>
+          </nav>
+        )}
       </div>
 
       {/* Lightbox Modal */}

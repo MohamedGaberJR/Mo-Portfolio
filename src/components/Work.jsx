@@ -16,7 +16,7 @@ export default function Work({ onNavigateProject }) {
   const [activeFilter, setActiveFilter] = useState('all');
 
   const featuredProject = projects.find((p) => p.featured);
-  const otherProjects = projects.filter((p) => !p.featured);
+  const otherProjects = projects.filter((p) => !p.featured && !p.hideFromWork);
   const filteredProjects =
     activeFilter === 'all'
       ? otherProjects

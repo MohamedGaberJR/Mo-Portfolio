@@ -701,5 +701,51 @@ export const projects = [
     ],
     gallery: [],
     photoSlots: []
+  },
+  {
+    id: 'cib-certificate',
+    title: 'CIB Summer Internship Certificate',
+    subtitle: 'Commercial International Bank (CIB) — “The Green Leap” Program',
+    category: 'training',
+    badge: 'CERTIFIED // BANKING & CYBERSECURITY',
+    period: 'August 2025',
+    hideFromWork: true,
+    breadcrumbGroup: 'CERTIFICATES',
+    roleLabel: 'PROGRAM',
+    role: 'CIB Summer Program — “The Green Leap”',
+    featured: false,
+    description:
+      'Official Certificate of Attendance awarded by Commercial International Bank (CIB Egypt) for completing the August 2025 Summer Internship Program (“The Green Leap”), covering sustainability, ESG, cybersecurity, and workplace inclusion.',
+    overview:
+      'Presented to Mohamed Mohamed Gaber Abd El-Latif in August 2025 in recognition of completing CIB’s “The Green Leap” Summer Internship Program (ISO 29993:2017 BSI-certified). The curriculum brought together global training partners including IFC (World Bank Group), Euromoney Learning, SAS, Frankfurt School of Finance & Management, LinkedIn Learning, Udemy Business, Proparco, X University, ESG & Data for Good, EMC, JBS Training, Holberton School, and JETS.',
+    tech: [
+      'CIB Egypt',
+      'The Green Leap',
+      'Sustainability & ESG',
+      'Cybersecurity',
+      'IFC · SAS · Frankfurt School',
+      'ISO 29993:2017'
+    ],
+    galleryTitle: 'Official Certificate of Attendance',
+    galleryDescription:
+      'High-resolution Certificate of Attendance issued by Commercial International Bank (CIB) in August 2025 — click to inspect fullscreen.',
+    breakdownTitle: 'Program Highlights & Training Partners',
+    bullets: [
+      'Awarded Certificate of Attendance for participating in and completing CIB Summer Program — “The Green Leap” (August 2025).',
+      'Covered core tracks across sustainability, ESG & Data for Good, cybersecurity awareness, and gender equality in the workplace.',
+      'Completed modules delivered alongside international partners: IFC (World Bank Group), Euromoney Learning, SAS, Frankfurt School of Finance & Management, LinkedIn Learning, Udemy Business, Proparco, and Holberton School.',
+      'Program accredited under ISO 29993:2017 (BSI) and endorsed by CIB’s Chief Human Resources Officer.'
+    ],
+    gallery: [
+      {
+        src: '/assets/CIB/CIB.png',
+        title: 'CIB Summer Internship — Certificate of Attendance (Aug 2025)',
+        caption:
+          'Official Certificate of Attendance presented to Mohamed Mohamed Gaber Abd El-Latif for completing CIB Summer Program “The Green Leap”, featuring global partner endorsements and ISO 29993:2017 certification.',
+        tag: 'CERTIFICATE // CIB EGYPT · AUG 2025',
+        orientation: 'desktop'
+      }
+    ],
+    photoSlots: []
   }
 ];

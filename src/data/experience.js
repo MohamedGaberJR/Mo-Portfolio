@@ -56,7 +56,8 @@ export const experienceData = [
     company: 'CIB — Commercial International Bank Egypt',
     period: 'Aug 2025',
     type: 'TRAINING // BANKING & CYBERSECURITY',
-    projectId: null,
+    projectId: 'cib-certificate',
+    projectLinkLabel: 'View Certificate & Details',
     summary:
       'Completed a structured banking internship covering sustainability, cybersecurity, and workplace inclusion with global training partners.',
     highlights: [

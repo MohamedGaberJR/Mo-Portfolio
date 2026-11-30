@@ -67,7 +67,7 @@ export default function Experience({ onNavigateProject }) {
                       onClick={() => onNavigateProject(exp.projectId)}
                     >
                       <Briefcase size={13} />
-                      <span>Inspect Project &amp; Photos</span>
+                      <span>{exp.projectLinkLabel || 'Inspect Project & Photos'}</span>
                       <ArrowUpRight size={14} />
                     </button>
                   )}

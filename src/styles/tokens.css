@@ -2,17 +2,28 @@
 
 :root {
   /* Color Palette */
-  --bg-base: #020302;          /* Page background — deepest pitch black with olive undertone */
-  --bg-panel: #070907;         /* Card / panel surface — darker and more premium */
-  --bg-elevated: #0c0e0a;     /* Elevated panels — subtle lift from base */
-  --olive-primary: #5b6b2c;    /* Primary brand olive — slightly muted for a darker feel */
-  --olive-signal: #8ca63a;     /* Active olive-lime — slightly brighter for contrast */
-  --olive-bright: #a8c24c;     /* Emphasis olive — used for gradients and glows */
-  --text-primary: #eae7da;     /* Main body text — warm off-white */
-  --text-highlight: #f5f2e8;   /* Emphasis text — warmer white for key headings */
-  --text-muted: #81886f;       /* Secondary text — slightly deeper for balance */
-  --crimson-accent: #df232c;   /* Rare accent — premium crimson for data/analytics moments */
-  --crimson-bright: #ff4d56;   /* Bright crimson — for gradients */
+  --bg-base: #020302;
+  /* Page background — deepest pitch black with olive undertone */
+  --bg-panel: #070907;
+  /* Card / panel surface — darker and more premium */
+  --bg-elevated: #0c0e0a;
+  /* Elevated panels — subtle lift from base */
+  --olive-primary: #5b6b2c;
+  /* Primary brand olive — slightly muted for a darker feel */
+  --olive-signal: #8ca63a;
+  /* Active olive-lime — slightly brighter for contrast */
+  --olive-bright: #a8c24c;
+  /* Emphasis olive — used for gradients and glows */
+  --text-primary: #eae7da;
+  /* Main body text — warm off-white */
+  --text-highlight: #f5f2e8;
+  /* Emphasis text — warmer white for key headings */
+  --text-muted: #81886f;
+  /* Secondary text — slightly deeper for balance */
+  --crimson-accent: #df232c;
+  /* Rare accent — premium crimson for data/analytics moments */
+  --crimson-bright: #ff4d56;
+  /* Bright crimson — for gradients */
   --crimson-accent-glow: rgba(223, 35, 44, 0.3);
   --olive-primary-rgb: 91, 107, 44;
   --olive-signal-rgb: 140, 166, 58;
@@ -163,4 +174,27 @@ html.theme-carkit {
   --glass-bg: rgba(11, 2, 23, 0.92);
   --glass-border: rgba(205, 66, 168, 0.35);
   --gradient-section-divider: linear-gradient(90deg, transparent, #8c2b77, #cd42a8, #e8ddf7, #cd42a8, #8c2b77, transparent);
+}
+
+/* CIB Certificate Brand Theme: Deep Royal Navy + Champagne Gold + Ivory */
+html.theme-cib-certificate {
+  --bg-base: #041129;
+  --bg-panel: #081c40;
+  --bg-elevated: #0d2757;
+  --text-primary: #edf2f8;
+  --text-highlight: #ffffff;
+  --text-muted: #9eb3d6;
+  --olive-primary: #1a4b9c;
+  --olive-signal: #d4af64;
+  --olive-bright: #f0d799;
+  --olive-primary-rgb: 26, 75, 156;
+  --olive-signal-rgb: 212, 175, 100;
+  --olive-bright-rgb: 240, 215, 153;
+  --olive-signal-glow: rgba(212, 175, 100, 0.32);
+  --olive-bright-glow: rgba(240, 215, 153, 0.2);
+  --border-subtle: rgba(212, 175, 100, 0.28);
+  --border-active: rgba(212, 175, 100, 0.68);
+  --glass-bg: rgba(4, 17, 41, 0.92);
+  --glass-border: rgba(212, 175, 100, 0.34);
+  --gradient-section-divider: linear-gradient(90deg, transparent, #1a4b9c, #d4af64, #f0d799, #d4af64, #1a4b9c, transparent);
 }

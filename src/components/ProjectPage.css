@@ -1555,6 +1555,56 @@
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.78), 0 0 28px rgba(205, 66, 168, 0.28);
 }
 
+/* CIB Certificate Brand Accent Refinements (Deep Royal Navy + Champagne Gold + Ivory) */
+.project-page--cib-certificate .project-circuit-bg {
+  opacity: 0.68;
+}
+
+.project-page--cib-certificate .pcb-trace-primary {
+  stroke: #1a4b9c;
+  opacity: 0.6;
+}
+
+.project-page--cib-certificate .pcb-trace-signal {
+  stroke: #d4af64;
+  opacity: 0.32;
+}
+
+.project-page--cib-certificate .pcb-trace-active {
+  stroke: #f0d799;
+  opacity: 0.9;
+}
+
+.project-page--cib-certificate .pcb-node-ring {
+  stroke: #1a4b9c;
+}
+
+.project-page--cib-certificate .pcb-node-core {
+  fill: #d4af64;
+}
+
+.project-page--cib-certificate .project-badge {
+  color: #f0d799;
+  background: linear-gradient(135deg, rgba(26, 75, 156, 0.4), rgba(212, 175, 100, 0.16));
+  border-color: rgba(212, 175, 100, 0.55);
+}
+
+.project-page--cib-certificate .project-hero-card {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(212, 175, 100, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(26, 75, 156, 0.22), transparent 55%),
+    var(--bg-panel);
+}
+
+.project-page--cib-certificate .browser-topbar {
+  background: linear-gradient(90deg, rgba(26, 75, 156, 0.35), rgba(8, 28, 64, 0.94), rgba(212, 175, 100, 0.14));
+}
+
+.project-page--cib-certificate .browser-viewport,
+.project-page--cib-certificate .lightbox-stage {
+  background: #041129;
+}
+
 /* CarKit Drift Background Marks & Hero Concept Stage */
 .carkit-bg-skid {
   stroke: #cd42a8;

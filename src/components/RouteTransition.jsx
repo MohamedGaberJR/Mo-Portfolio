@@ -14,34 +14,43 @@ function MatrixRainCanvas({ theme }) {
     const isCarkit = theme === 'carkit';
     const isMgTrade = theme === 'mg-trade';
     const isPdpl = theme === 'pdpl-game';
+    const isCib = theme === 'cib-certificate';
     const bgFade = isCarkit
       ? 'rgba(11, 2, 23, 0.14)'
       : isMgTrade
         ? 'rgba(4, 11, 24, 0.14)'
         : isPdpl
           ? 'rgba(4, 18, 43, 0.14)'
-          : 'rgba(2, 3, 2, 0.12)';
+          : isCib
+      ? 'rgba(4, 17, 41, 0.14)'
+      : 'rgba(2, 3, 2, 0.12)';
     const brightColor = isCarkit
       ? '#cd42a8'
       : isMgTrade
         ? '#f7c95c'
         : isPdpl
           ? '#7dd3fc'
-          : '#a8c24c';
+          : isCib
+      ? '#f0d799'
+      : '#a8c24c';
     const midColor = isCarkit
       ? 'rgba(205, 66, 168, 0.52)'
       : isMgTrade
         ? 'rgba(229, 173, 50, 0.48)'
         : isPdpl
           ? 'rgba(56, 189, 248, 0.52)'
-          : 'rgba(140, 166, 58, 0.42)';
+          : isCib
+      ? 'rgba(212, 175, 100, 0.5)'
+      : 'rgba(140, 166, 58, 0.42)';
     const accentColor = isCarkit
       ? 'rgba(140, 43, 119, 0.6)'
       : isMgTrade
         ? 'rgba(184, 40, 53, 0.55)'
         : isPdpl
           ? 'rgba(26, 102, 232, 0.65)'
-          : midColor;
+          : isCib
+      ? 'rgba(26, 75, 156, 0.62)'
+      : midColor;
 
     let animationFrameId;
     let width = (canvas.width = window.innerWidth);
@@ -82,7 +91,7 @@ function MatrixRainCanvas({ theme }) {
         const roll = Math.random();
         if (roll > 0.92) {
           ctx.fillStyle = brightColor;
-        } else if ((isCarkit || isMgTrade || isPdpl) && roll < 0.25) {
+        } else if ((isCarkit || isMgTrade || isPdpl || isCib) && roll < 0.25) {
           ctx.fillStyle = accentColor;
         } else {
           ctx.fillStyle = midColor;
@@ -115,13 +124,16 @@ export default function RouteTransition({ transitionState }) {
   const isCarkit = transitionState?.theme === 'carkit';
   const isMgTrade = transitionState?.theme === 'mg-trade';
   const isPdpl = transitionState?.theme === 'pdpl-game';
+  const isCib = transitionState?.theme === 'cib-certificate';
   const themeClass = isCarkit
     ? 'route-transition-overlay--carkit'
     : isMgTrade
       ? 'route-transition-overlay--mg-trade'
       : isPdpl
         ? 'route-transition-overlay--pdpl-game'
-        : '';
+        : isCib
+    ? 'route-transition-overlay--cib-certificate'
+    : '';
 
   return (
     <AnimatePresence>

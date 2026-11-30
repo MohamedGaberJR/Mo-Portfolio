@@ -37,15 +37,18 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game');
+    root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game', 'theme-cib-certificate');
     if (projectId === 'carkit') {
       root.classList.add('theme-carkit');
     } else if (projectId === 'mg-trade') {
       root.classList.add('theme-mg-trade');
     } else if (projectId === 'pdpl-game') {
       root.classList.add('theme-pdpl-game');
+    } else if (projectId === 'cib-certificate') {
+      root.classList.add('theme-cib-certificate');
     }
-    return () => root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game');
+    return () =>
+      root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game', 'theme-cib-certificate');
   }, [projectId]);
 
   useEffect(() => {
@@ -152,7 +155,10 @@ function App() {
         eyebrow: 'BUS_SWITCH // LOADING MODULE',
         label: proj ? proj.title : id.toUpperCase(),
         sublabel: proj ? `MOUNTING ${proj.badge || 'PROJECT GALLERY'}` : 'MOUNTING GALLERY...',
-        theme: id === 'carkit' || id === 'mg-trade' || id === 'pdpl-game' ? id : null
+        theme:
+          id === 'carkit' || id === 'mg-trade' || id === 'pdpl-game' || id === 'cib-certificate'
+            ? id
+            : null
       },
       () => {
         window.history.replaceState({ ...(window.history.state || {}), scrollY: savedY }, '');
@@ -163,114 +169,121 @@ function App() {
     );
   }, [runRouteTransition]);
 
-  const navigateHome = useCallback((scrollToWork = false) => {
-    if (window.location.pathname !== '/') {
-      runRouteTransition(
-        {
-          eyebrow: 'BUS_SWITCH // RETURNING HOME',
-          label: 'Portfolio Board',
-          sublabel: scrollToWork ? 'RESTORING PROJECTS SECTION' : 'RESTORING MAIN INTERFACE'
-        },
-        () => {
-          window.history.pushState({}, '', '/');
-          setCurrentPath('/');
-          if (scrollToWork) {
+    const navigateHome = useCallback((scrollTarget = false) => {
+      const targetSectionId = scrollTarget === true ? 'work' : scrollTarget || null;
+
+      if (window.location.pathname !== '/') {
+        runRouteTransition(
+          {
+            eyebrow: 'BUS_SWITCH // RETURNING HOME',
+            label: 'Portfolio Board',
+          sublabel:
+              targetSectionId === 'experience'
+                ? 'RESTORING EXPERIENCE SECTION'
+                : targetSectionId
+                  ? 'RESTORING PROJECTS SECTION'
+                  : 'RESTORING MAIN INTERFACE'
+          },
+          () => {
+            window.history.pushState({}, '', '/');
+            setCurrentPath('/');
+              if (targetSectionId) {
+                setTimeout(() => {
+                  const el = document.getElementById(targetSectionId);
+                  if (el) el.scrollIntoView({ behavior: 'auto' });
+                }, 30);
+              } else {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              }
+            }
+      );
+      } else if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, [runRouteTransition]);
+
+    const navigateToSection = useCallback((sectionId) => {
+      if (window.location.pathname !== '/') {
+        runRouteTransition(
+          {
+            eyebrow: 'BUS_SWITCH // ROUTING TO SECTION',
+            label: sectionId.toUpperCase(),
+            sublabel: 'LOADING MAIN BOARD'
+          },
+          () => {
+            window.history.pushState({}, '', `/#${sectionId}`);
+            setCurrentPath('/');
             setTimeout(() => {
-              const el = document.getElementById('work');
+              const el = document.getElementById(sectionId);
               if (el) el.scrollIntoView({ behavior: 'auto' });
             }, 30);
-          } else {
-            window.scrollTo({ top: 0, behavior: 'auto' });
           }
-        }
-      );
-    } else if (scrollToWork) {
-      const el = document.getElementById('work');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [runRouteTransition]);
+        );
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, [runRouteTransition]);
 
-  const navigateToSection = useCallback((sectionId) => {
-    if (window.location.pathname !== '/') {
-      runRouteTransition(
-        {
-          eyebrow: 'BUS_SWITCH // ROUTING TO SECTION',
-          label: sectionId.toUpperCase(),
-          sublabel: 'LOADING MAIN BOARD'
-        },
-        () => {
-          window.history.pushState({}, '', `/#${sectionId}`);
-          setCurrentPath('/');
-          setTimeout(() => {
-            const el = document.getElementById(sectionId);
-            if (el) el.scrollIntoView({ behavior: 'auto' });
-          }, 30);
-        }
-      );
-    } else {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [runRouteTransition]);
+    const handleSplashComplete = () => {
+      try {
+        window.sessionStorage.setItem('mmg_booted', '1');
+      } catch {
+        // ignore storage errors
+      }
+      setShowSplash(false);
+      window.scrollTo(0, 0);
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    };
 
-  const handleSplashComplete = () => {
-    try {
-      window.sessionStorage.setItem('mmg_booted', '1');
-    } catch {
-      // ignore storage errors
-    }
-    setShowSplash(false);
-    window.scrollTo(0, 0);
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-  };
-
-  return (
-    <>
-      <AnimatePresence>
-        {showSplash && (
-          <SplashScreen
-            key="splash"
-            onComplete={handleSplashComplete}
-          />
-        )}
-      </AnimatePresence>
-
-      {!showSplash && (
-        <>
-          <Nav
-            activeSection={activeSection}
-            isProjectView={Boolean(projectId)}
-            onNavigateSection={navigateToSection}
-            onGoHome={() => navigateHome(false)}
-          />
-
-          {projectId ? (
-            <ProjectPage
-              projectId={projectId}
-              onBack={() => navigateHome(true)}
-              onNavigateProject={navigateToProject}
+    return (
+      <>
+        <AnimatePresence>
+          {showSplash && (
+            <SplashScreen
+              key="splash"
+              onComplete={handleSplashComplete}
             />
-          ) : (
-            <div className="pcb-board-wrapper" style={{ position: 'relative', width: '100%' }}>
-              <CircuitTrace activeSection={activeSection} />
-              <Hero />
-              <About />
-              <Experience onNavigateProject={navigateToProject} />
-              <Work onNavigateProject={navigateToProject} />
-              <SkillsGrid />
-              <Contact />
-            </div>
           )}
+        </AnimatePresence>
 
-          <RouteTransition transitionState={transitionState} />
-        </>
-      )}
-    </>
-  );
-}
+        {!showSplash && (
+          <>
+            <Nav
+              activeSection={activeSection}
+              isProjectView={Boolean(projectId)}
+              onNavigateSection={navigateToSection}
+              onGoHome={() => navigateHome(false)}
+            />
+
+            {projectId ? (
+              <ProjectPage
+                projectId={projectId}
+                onBack={() => navigateHome(projectId === 'cib-certificate' ? 'experience' : 'work')}
+                onNavigateProject={navigateToProject}
+              />
+            ) : (
+              <div className="pcb-board-wrapper" style={{ position: 'relative', width: '100%' }}>
+                <CircuitTrace activeSection={activeSection} />
+                <Hero />
+                <About onNavigateProject={navigateToProject} />
+                <Experience onNavigateProject={navigateToProject} />
+                <Work onNavigateProject={navigateToProject} />
+                <SkillsGrid />
+                <Contact />
+              </div>
+            )}
+
+            <RouteTransition transitionState={transitionState} />
+          </>
+        )}
+      </>
+    );
+  }
 
 export default App;

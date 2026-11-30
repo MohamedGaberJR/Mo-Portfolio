@@ -99,6 +99,23 @@
   flex-shrink: 0;
 }
 
+.credential-pill--interactive {
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.credential-pill--interactive:hover {
+  border-color: var(--olive-signal);
+  background: rgba(var(--olive-signal-rgb), 0.14);
+  box-shadow: 0 0 14px rgba(var(--olive-signal-rgb), 0.18);
+  transform: translateY(-1px);
+}
+
+.credential-arrow {
+  color: var(--olive-signal);
+  flex-shrink: 0;
+}
+
 .about-specs {
   width: 100%;
   z-index: 2;

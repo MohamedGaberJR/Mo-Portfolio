@@ -62,6 +62,23 @@
   color: #ad96ca;
 }
 
+.route-transition-overlay--cib-certificate {
+  background-color: #041129;
+}
+
+.route-transition-overlay--cib-certificate .rt-center-eyebrow {
+  color: #d4af64;
+}
+
+.route-transition-overlay--cib-certificate .rt-center-title {
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(4, 17, 41, 0.95), 0 0 24px rgba(212, 175, 100, 0.3);
+}
+
+.route-transition-overlay--cib-certificate .rt-center-sub {
+  color: #9eb3d6;
+}
+
 .rt-carkit-drift-layer {
   position: absolute;
   inset: 0;
