@@ -125,9 +125,10 @@ export default function Nav({ activeSection, isProjectView, onNavigateSection, o
           <div className="nav-actions">
             <a
               href="/assets/Mohamed Gaber CV.pdf"
-              download="Mohamed Gaber CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="cv-btn"
-              title="Download Curriculum Vitae"
+              title="Open Curriculum Vitae (PDF)"
             >
               <span className="pad-ring"></span>
               <span className="pad-solder"></span>

@@ -71,7 +71,7 @@ export default function Hero() {
 
             <div className="hero-actions">
               <a href="#work" className="btn btn-primary">View Work</a>
-              <a href="/assets/Mohamed Gaber CV.pdf" download="Mohamed Gaber CV.pdf" className="btn btn-secondary">Get Resume</a>
+              <a href="/assets/Mohamed Gaber CV.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
             </div>
           </div>
 

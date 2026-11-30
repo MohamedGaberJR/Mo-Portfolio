@@ -24,9 +24,10 @@ body {
   overflow-x: clip;
   background-color: var(--bg-base);
   background-image:
-    linear-gradient(rgba(var(--olive-primary-rgb), 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--olive-primary-rgb), 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(var(--olive-signal-rgb), 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 92% 28%, rgba(var(--olive-primary-rgb), 0.1), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 8% 72%, rgba(var(--olive-signal-rgb), 0.06), transparent 65%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

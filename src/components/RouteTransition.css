@@ -89,11 +89,31 @@
 }
 
 .rt-drift-sign {
-  filter: drop-shadow(0 0 12px rgba(205, 66, 168, 0.45));
+  filter: drop-shadow(0 0 14px rgba(205, 66, 168, 0.5));
 }
 
 .rt-drift-chevrons {
-  filter: drop-shadow(0 0 10px rgba(205, 66, 168, 0.35));
+  filter: drop-shadow(0 0 12px rgba(205, 66, 168, 0.4));
+}
+
+.rt-chev-bar {
+  stroke: #e8ddf7;
+  stroke-width: 2.6;
+  animation: rt-chev-chase 0.9s ease-in-out infinite;
+}
+
+.rt-chev-bar--2 {
+  stroke: #cd42a8;
+  animation-delay: 0.18s;
+}
+
+.rt-chev-bar--3 {
+  animation-delay: 0.36s;
+}
+
+@keyframes rt-chev-chase {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
 }
 
 .rt-carkit-chevrons {
@@ -106,7 +126,18 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   color: #cd42a8;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(205, 66, 168, 0.35);
+  border-radius: 999px;
+  background: rgba(205, 66, 168, 0.08);
   animation: rt-drift-pulse 1.1s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-chev-bar,
+  .rt-carkit-chevrons {
+    animation: none;
+  }
 }
 
 @keyframes rt-drift-pulse {

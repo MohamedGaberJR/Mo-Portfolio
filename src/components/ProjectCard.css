@@ -205,16 +205,35 @@
   margin-bottom: 1rem;
 }
 
+.card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
 .card-role {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-primary);
-  margin-bottom: 1rem;
   background: linear-gradient(135deg, rgba(var(--olive-primary-rgb), 0.1), rgba(var(--olive-primary-rgb), 0.04));
   padding: 0.25rem 0.5rem;
   border-radius: var(--border-radius-sm);
   display: inline-block;
-  align-self: flex-start;
+}
+
+.card-period-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--olive-signal);
+  background: rgba(var(--olive-signal-rgb), 0.08);
+  border: 1px solid rgba(var(--olive-signal-rgb), 0.25);
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--border-radius-sm);
 }
 
 .role-lbl {

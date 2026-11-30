@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ArrowUpRight,
+  Calendar,
   Database,
   FileText,
   Gamepad2,
@@ -95,8 +96,16 @@ export default function ProjectCard({ project, onNavigateProject }) {
         <h3 className="card-title">{project.title}</h3>
         <h4 className="card-subtitle">{project.subtitle}</h4>
 
-        <div className="card-role">
-          <span className="role-lbl">ROLE:</span> {project.role}
+        <div className="card-meta-row">
+          <div className="card-role">
+            <span className="role-lbl">ROLE:</span> {project.role}
+          </div>
+          {project.period && (
+            <div className="card-period-pill">
+              <Calendar size={11} />
+              <span>{project.period}</span>
+            </div>
+          )}
         </div>
 
         {project.noticeTag && (

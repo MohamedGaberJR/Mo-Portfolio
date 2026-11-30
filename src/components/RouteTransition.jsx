@@ -162,85 +162,154 @@ export default function RouteTransition({ transitionState }) {
               <defs>
                 <linearGradient id="rt-ck-skid" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#CD42A8" stopOpacity="0.65" />
-                  <stop offset="100%" stopColor="#E8DDF7" stopOpacity="0.85" />
+                  <stop offset="40%" stopColor="#CD42A8" stopOpacity="0.8" />
+                  <stop offset="85%" stopColor="#E8DDF7" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
                 </linearGradient>
+                <radialGradient id="rt-ck-smoke" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0.32" />
+                  <stop offset="65%" stopColor="#E8DDF7" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#0B0217" stopOpacity="0" />
+                </radialGradient>
               </defs>
 
-              {/* Sweeping twin drift skid marks */}
+              {/* Ambient tire-smoke glow along corners */}
+              <circle cx="205" cy="365" r="120" fill="url(#rt-ck-smoke)" />
+              <circle cx="995" cy="340" r="120" fill="url(#rt-ck-smoke)" />
+
+              {/* Sweeping twin drift skid marks + tread tracks */}
               <motion.path
                 d="M -40 620 C 160 540, 260 390, 185 240 C 130 130, 220 40, 320 -20"
                 fill="none"
                 stroke="url(#rt-ck-skid)"
-                strokeWidth="4"
+                strokeWidth="5"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.55 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ pathLength: 1, opacity: 0.65 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               />
               <motion.path
-                d="M -18 640 C 185 560, 285 408, 210 258 C 155 148, 245 58, 345 -2"
+                d="M -14 642 C 188 562, 288 410, 212 260 C 157 150, 247 60, 347 0"
                 fill="none"
                 stroke="url(#rt-ck-skid)"
-                strokeWidth="3"
+                strokeWidth="3.5"
                 strokeLinecap="round"
-                strokeDasharray="16 10"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.42 }}
-                transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ pathLength: 1, opacity: 0.45 }}
+                transition={{ duration: 0.9, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              />
+              <motion.path
+                d="M -27 631 C 174 551, 274 400, 198 250 C 143 140, 233 50, 333 -10"
+                fill="none"
+                stroke="rgba(232, 221, 247, 0.45)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="5 14"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.5 }}
+                transition={{ duration: 0.95, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               />
 
               <motion.path
                 d="M 1240 640 C 1030 560, 940 410, 1015 260 C 1070 150, 980 60, 880 0"
                 fill="none"
                 stroke="url(#rt-ck-skid)"
-                strokeWidth="4"
+                strokeWidth="5"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.55 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ pathLength: 1, opacity: 0.65 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               />
               <motion.path
-                d="M 1218 660 C 1005 580, 915 428, 990 278 C 1045 168, 955 78, 855 18"
+                d="M 1214 662 C 1002 582, 912 430, 988 280 C 1043 170, 953 80, 853 20"
                 fill="none"
                 stroke="url(#rt-ck-skid)"
-                strokeWidth="3"
+                strokeWidth="3.5"
                 strokeLinecap="round"
-                strokeDasharray="16 10"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.42 }}
-                transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ pathLength: 1, opacity: 0.45 }}
+                transition={{ duration: 0.9, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              />
+              <motion.path
+                d="M 1227 651 C 1016 571, 926 420, 1001 270 C 1056 160, 966 70, 866 10"
+                fill="none"
+                stroke="rgba(232, 221, 247, 0.45)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="5 14"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.5 }}
+                transition={{ duration: 0.95, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               />
 
-              {/* Left diamond drift warning road sign */}
-              <g transform="translate(150, 320)" className="rt-drift-sign">
-                <rect
-                  x="0"
-                  y="0"
-                  width="36"
-                  height="36"
-                  rx="4"
-                  transform="rotate(45 18 18)"
-                  fill="rgba(11, 2, 23, 0.8)"
-                  stroke="#CD42A8"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M11 26 C15 22, 11 19, 16 16 M25 26 C21 22, 25 19, 20 16"
-                  fill="none"
-                  stroke="#E8DDF7"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path d="M11 13 L15 10.5 L21 11 L24 13.5 L23 15.5 L11 15.5 Z" fill="#CD42A8" />
+              {/* Apex rumble curbs on inner curves */}
+              <g className="rt-drift-curbs" strokeLinecap="round">
+                <path d="M 232 392 L 245 384 M 224 358 L 238 350 M 212 324 L 226 317" stroke="#CD42A8" strokeWidth="4.5" opacity="0.65" />
+                <path d="M 228 375 L 242 367 M 218 341 L 232 334" stroke="#E8DDF7" strokeWidth="4" opacity="0.5" />
+
+                <path d="M 968 398 L 955 390 M 976 364 L 962 356 M 988 330 L 974 323" stroke="#CD42A8" strokeWidth="4.5" opacity="0.65" />
+                <path d="M 972 381 L 958 373 M 982 347 L 968 340" stroke="#E8DDF7" strokeWidth="4" opacity="0.5" />
               </g>
 
-              {/* Right chevron turn signs */}
+              {/* Left diamond drift warning road sign */}
+              <g transform="translate(88, 290)" className="rt-drift-sign">
+                <rect
+                  x="10"
+                  y="10"
+                  width="64"
+                  height="64"
+                  rx="8"
+                  transform="rotate(45 42 42)"
+                  fill="rgba(11, 2, 23, 0.88)"
+                  stroke="#CD42A8"
+                  strokeWidth="2.2"
+                />
+                <rect
+                  x="16"
+                  y="16"
+                  width="52"
+                  height="52"
+                  rx="5"
+                  transform="rotate(45 42 42)"
+                  fill="none"
+                  stroke="rgba(232, 221, 247, 0.28)"
+                  strokeWidth="1.1"
+                />
+                <g transform="translate(22, 21) rotate(-8 20 12)">
+                  <path
+                    d="M 4 15 Q 6 9.5, 13 8.5 L 21 5.5 Q 28 5.5, 32.5 9 L 37 11 Q 40 12, 39.5 15.5 L 4 15.5 Z"
+                    fill="#CD42A8"
+                  />
+                  <path d="M 16 9 L 21.5 6.5 L 27.5 6.8 L 31 9 Z" fill="#0B0217" />
+                  <circle cx="11.5" cy="15.8" r="2.8" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.2" />
+                  <circle cx="31.5" cy="15.8" r="2.8" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.2" />
+                </g>
+                <path
+                  d="M 29 62 C 36 55, 28 48, 39 42 M 53 62 C 46 55, 54 48, 43 42"
+                  fill="none"
+                  stroke="#E8DDF7"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                />
+              </g>
+
+              {/* Right framed chevron turn signs with sequential chase */}
               <g className="rt-drift-chevrons" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="990" y="324" width="52" height="32" rx="5" fill="rgba(11, 2, 23, 0.8)" stroke="#CD42A8" strokeWidth="1.8" />
-                <path d="M1004 332 L1014 340 L1004 348 M1020 332 L1030 340 L1020 348" stroke="#E8DDF7" strokeWidth="2.2" />
-                <rect x="1054" y="344" width="52" height="32" rx="5" fill="rgba(11, 2, 23, 0.8)" stroke="#CD42A8" strokeWidth="1.8" />
-                <path d="M1068 352 L1078 360 L1068 368 M1084 352 L1094 360 L1084 368" stroke="#E8DDF7" strokeWidth="2.2" />
+                <g transform="translate(996, 294)">
+                  <rect x="0" y="0" width="76" height="40" rx="6" fill="rgba(11, 2, 23, 0.88)" stroke="#CD42A8" strokeWidth="2" />
+                  <path d="M 16 10 L 28 20 L 16 30" className="rt-chev-bar rt-chev-bar--1" />
+                  <path d="M 32 10 L 44 20 L 32 30" className="rt-chev-bar rt-chev-bar--2" />
+                  <path d="M 48 10 L 60 20 L 48 30" className="rt-chev-bar rt-chev-bar--3" />
+                  <line x1="38" y1="40" x2="38" y2="68" stroke="rgba(232, 221, 247, 0.3)" strokeWidth="1.6" />
+                </g>
+
+                <g transform="translate(1048, 356)">
+                  <rect x="0" y="0" width="76" height="40" rx="6" fill="rgba(11, 2, 23, 0.88)" stroke="#CD42A8" strokeWidth="2" />
+                  <path d="M 16 10 L 28 20 L 16 30" className="rt-chev-bar rt-chev-bar--1" />
+                  <path d="M 32 10 L 44 20 L 32 30" className="rt-chev-bar rt-chev-bar--2" />
+                  <path d="M 48 10 L 60 20 L 48 30" className="rt-chev-bar rt-chev-bar--3" />
+                  <line x1="38" y1="40" x2="38" y2="68" stroke="rgba(232, 221, 247, 0.3)" strokeWidth="1.6" />
+                </g>
               </g>
             </svg>
           )}

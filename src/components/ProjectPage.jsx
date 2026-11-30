@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Calendar,
   CheckSquare,
   ChevronLeft,
   ChevronRight,
@@ -363,26 +364,125 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
           </g>
           {project.id === 'carkit' && (
             <g className="carkit-bg-drift" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              {/* Sweeping background tire drift arcs */}
+              <defs>
+                <linearGradient id="ck-bg-skid-l" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
+                  <stop offset="35%" stopColor="#CD42A8" stopOpacity="0.65" />
+                  <stop offset="75%" stopColor="#E8DDF7" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="ck-bg-skid-r" x1="100%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
+                  <stop offset="35%" stopColor="#CD42A8" stopOpacity="0.65" />
+                  <stop offset="75%" stopColor="#E8DDF7" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
+                </linearGradient>
+                <radialGradient id="ck-bg-smoke" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0.24" />
+                  <stop offset="60%" stopColor="#E8DDF7" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#0B0217" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              {/* Soft tire-smoke aura pockets along outer slip apexes */}
+              <circle cx="148" cy="485" r="88" fill="url(#ck-bg-smoke)" />
+              <circle cx="1055" cy="540" r="95" fill="url(#ck-bg-smoke)" />
+
+              {/* Left sweeping dual-tire drift lines + inner tread marks */}
               <path
-                d="M 18 760 C 120 690, 210 560, 145 430 C 100 340, 175 230, 260 175"
+                d="M -20 820 C 110 735, 215 585, 140 435 C 88 332, 168 205, 275 135"
+                stroke="url(#ck-bg-skid-l)"
                 className="carkit-bg-skid"
               />
               <path
-                d="M 38 776 C 142 706, 232 574, 167 444 C 122 354, 197 244, 282 189"
+                d="M 4 838 C 134 753, 239 603, 164 453 C 112 350, 192 223, 299 153"
+                stroke="url(#ck-bg-skid-l)"
                 className="carkit-bg-skid carkit-bg-skid--alt"
               />
               <path
-                d="M 1180 860 C 1065 780, 995 640, 1055 510 C 1100 415, 1020 315, 935 250"
+                d="M -8 829 C 122 744, 227 594, 152 444 C 100 341, 180 214, 287 144"
+                className="carkit-bg-tread"
+              />
+
+              {/* Right sweeping dual-tire drift lines + inner tread marks */}
+              <path
+                d="M 1220 910 C 1085 815, 990 660, 1062 505 C 1114 395, 1028 275, 920 200"
+                stroke="url(#ck-bg-skid-r)"
                 className="carkit-bg-skid"
               />
               <path
-                d="M 1160 876 C 1045 796, 975 656, 1035 526 C 1080 431, 1000 331, 915 266"
+                d="M 1196 928 C 1061 833, 966 678, 1038 523 C 1090 413, 1004 293, 896 218"
+                stroke="url(#ck-bg-skid-r)"
                 className="carkit-bg-skid carkit-bg-skid--alt"
               />
-              {/* Corner drift chevron road signs */}
-              <path d="M 150 515 L 166 530 L 150 545 M 168 515 L 184 530 L 168 545" className="carkit-bg-chevron" />
-              <path d="M 1052 575 L 1036 590 L 1052 605 M 1034 575 L 1018 590 L 1034 605" className="carkit-bg-chevron" />
+              <path
+                d="M 1208 919 C 1073 824, 978 669, 1050 514 C 1102 404, 1016 284, 908 209"
+                className="carkit-bg-tread"
+              />
+
+              {/* Apex rumble curbs on left & right bends */}
+              <g className="carkit-bg-curbs">
+                <path d="M 184 522 L 196 512 M 176 492 L 188 482 M 164 462 L 176 452 M 148 432 L 161 424" className="carkit-bg-curb" />
+                <path d="M 180 507 L 192 497 M 170 477 L 182 467 M 156 447 L 169 438" className="carkit-bg-curb carkit-bg-curb--light" />
+
+                <path d="M 1018 598 L 1005 588 M 1028 566 L 1015 556 M 1040 534 L 1027 525 M 1054 502 L 1041 495" className="carkit-bg-curb" />
+                <path d="M 1023 582 L 1010 572 M 1034 550 L 1021 540 M 1047 518 L 1034 510" className="carkit-bg-curb carkit-bg-curb--light" />
+              </g>
+
+              {/* Left detailed diamond Drift Warning Sign */}
+              <g transform="translate(46, 268)" className="carkit-bg-sign">
+                <rect
+                  x="8"
+                  y="8"
+                  width="54"
+                  height="54"
+                  rx="7"
+                  transform="rotate(45 35 35)"
+                  fill="rgba(11, 2, 23, 0.72)"
+                  stroke="#CD42A8"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="13"
+                  y="13"
+                  width="44"
+                  height="44"
+                  rx="4"
+                  transform="rotate(45 35 35)"
+                  stroke="rgba(232, 221, 247, 0.25)"
+                  strokeWidth="1"
+                />
+                {/* Sleek coupe silhouette angled into drift */}
+                <g transform="translate(17, 17) rotate(-8 18 10)">
+                  <path
+                    d="M 4 13 Q 6 8.5, 12 7.5 L 18 5.2 Q 24 5.2, 28 8 L 32 9.5 Q 34.5 10.5, 34 13.5 L 4 13.5 Z"
+                    fill="#CD42A8"
+                    opacity="0.88"
+                  />
+                  <path d="M 14 7.8 L 18.5 5.9 L 23.5 6 L 26.5 8 Z" fill="#0B0217" />
+                  <circle cx="10.5" cy="13.8" r="2.4" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.1" />
+                  <circle cx="27.5" cy="13.8" r="2.4" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.1" />
+                </g>
+                {/* Intertwined S-curved drift skid marks */}
+                <path d="M 24 52 C 30 46, 23 40, 32 35 M 44 52 C 38 46, 45 40, 36 35" stroke="#E8DDF7" strokeWidth="1.8" opacity="0.82" />
+              </g>
+
+              {/* Right framed apex chevron corner boards */}
+              <g transform="translate(1078, 250)" className="carkit-bg-sign">
+                <rect x="0" y="0" width="66" height="36" rx="5" fill="rgba(11, 2, 23, 0.72)" stroke="#CD42A8" strokeWidth="1.6" />
+                <path d="M 14 9 L 25 18 L 14 27" className="carkit-bg-chevron carkit-bg-chevron--1" />
+                <path d="M 28 9 L 39 18 L 28 27" className="carkit-bg-chevron carkit-bg-chevron--2" />
+                <path d="M 42 9 L 53 18 L 42 27" className="carkit-bg-chevron carkit-bg-chevron--3" />
+                <line x1="33" y1="36" x2="33" y2="62" stroke="rgba(232, 221, 247, 0.25)" strokeWidth="1.5" />
+              </g>
+
+              <g transform="translate(1042, 650)" className="carkit-bg-sign">
+                <rect x="0" y="0" width="62" height="34" rx="5" fill="rgba(11, 2, 23, 0.72)" stroke="#CD42A8" strokeWidth="1.5" />
+                <path d="M 47 9 L 37 17 L 47 25" className="carkit-bg-chevron carkit-bg-chevron--1" />
+                <path d="M 33 9 L 23 17 L 33 25" className="carkit-bg-chevron carkit-bg-chevron--2" />
+                <path d="M 19 9 L 9 17 L 19 25" className="carkit-bg-chevron carkit-bg-chevron--3" />
+                <line x1="31" y1="34" x2="31" y2="56" stroke="rgba(232, 221, 247, 0.25)" strokeWidth="1.5" />
+              </g>
             </g>
           )}
         </motion.svg>
@@ -427,6 +527,29 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
 
           <p className="project-hero-overview">{project.overview || project.description}</p>
 
+          {project.projectIdea && (
+            <div className="project-idea-block">
+              <div className="project-idea-pillars">
+                {project.projectIdea.pillars.map((pillar) => (
+                  <div key={pillar.index} className="idea-pillar-card">
+                    <span className="idea-pillar-index">{pillar.index} // PILLAR</span>
+                    <h3 className="idea-pillar-title">{pillar.title}</h3>
+                    <p className="idea-pillar-summary">{pillar.summary}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="project-idea-matrix">
+                {project.projectIdea.summaryPoints.map((point) => (
+                  <div key={point.label} className="idea-matrix-row">
+                    <span className="idea-matrix-label">{point.label}</span>
+                    <p className="idea-matrix-text">{point.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {project.notice && (
             <div className="project-notice-banner" role="note">
               <AlertTriangle size={18} className="notice-icon" />
@@ -467,173 +590,6 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                   {project.links.manualLabel || 'Documentation'} <FileText size={14} />
                 </a>
               )}
-            </div>
-          )}
-
-          {project.id === 'carkit' && (
-            <div className="carkit-drift-stage" aria-hidden="true">
-              <div className="carkit-drift-hud">
-                <div className="carkit-drift-sign-badge">
-                  <svg width="24" height="24" viewBox="0 0 32 32" className="drift-warning-sign">
-                    <rect
-                      x="16"
-                      y="2"
-                      width="19.8"
-                      height="19.8"
-                      rx="2.5"
-                      transform="rotate(45 16 2)"
-                      fill="rgba(205, 66, 168, 0.14)"
-                      stroke="#CD42A8"
-                      strokeWidth="1.6"
-                    />
-                    <path
-                      d="M11 21 C14 18.5, 11 16, 15 14 M21 21 C18 18.5, 21 16, 17 14"
-                      fill="none"
-                      stroke="#E8DDF7"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M11 11.5 L14.5 9.5 L19 10 L21.5 11.8 L21 13.8 L11 13.8 Z"
-                      fill="#CD42A8"
-                    />
-                  </svg>
-                  <span>DRIFT ZONE // AUTOMOTIVE APP CONCEPT</span>
-                </div>
-
-                <div className="carkit-chevrons-pill">
-                  <span className="chevron-glyph">&gt;&gt;&gt;</span>
-                  <span>APEX TURN · DARK UI</span>
-                </div>
-              </div>
-
-              <div className="carkit-drift-canvas">
-                <svg viewBox="0 0 760 220" className="carkit-drift-svg" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <linearGradient id="ck-skid-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
-                      <stop offset="45%" stopColor="#CD42A8" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#E8DDF7" stopOpacity="0.95" />
-                    </linearGradient>
-                    <linearGradient id="ck-beam-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#E8DDF7" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
-                    </linearGradient>
-                    <linearGradient id="ck-car-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#CD42A8" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="#0B0217" stopOpacity="0.85" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Track asphalt curve & apex curb markers */}
-                  <path
-                    d="M 20 198 Q 320 170 740 184"
-                    fill="none"
-                    stroke="rgba(232, 221, 247, 0.14)"
-                    strokeWidth="1.5"
-                    strokeDasharray="10 10"
-                  />
-
-                  {/* Corner chevron road sign posts along curve */}
-                  <g className="carkit-road-signs">
-                    <rect x="612" y="42" width="38" height="24" rx="4" fill="#130526" stroke="#CD42A8" strokeWidth="1.3" />
-                    <path d="M622 48 L630 54 L622 60 M634 48 L642 54 L634 60" fill="none" stroke="#E8DDF7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="631" y1="66" x2="631" y2="108" stroke="rgba(232, 221, 247, 0.35)" strokeWidth="1.5" />
-
-                    <rect x="668" y="54" width="38" height="24" rx="4" fill="#130526" stroke="#CD42A8" strokeWidth="1.3" />
-                    <path d="M678 60 L686 66 L678 72 M690 60 L698 66 L690 72" fill="none" stroke="#E8DDF7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="687" y1="78" x2="687" y2="116" stroke="rgba(232, 221, 247, 0.35)" strokeWidth="1.5" />
-                  </g>
-
-                  {/* Twin sweeping drift skid marks */}
-                  <path
-                    d="M 40 195 C 150 205, 250 178, 332 146"
-                    fill="none"
-                    stroke="url(#ck-skid-grad)"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    className="ck-skid-line"
-                  />
-                  <path
-                    d="M 58 206 C 170 214, 272 188, 355 154"
-                    fill="none"
-                    stroke="url(#ck-skid-grad)"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    className="ck-skid-line ck-skid-line--delayed"
-                  />
-
-                  {/* Drift tire smoke wisps */}
-                  <g className="ck-smoke-group" fill="none" stroke="#E8DDF7" strokeLinecap="round">
-                    <path d="M 272 152 Q 252 138 232 146 Q 212 154 195 140" strokeWidth="2" opacity="0.32" />
-                    <path d="M 294 162 Q 268 172 246 164 Q 222 158 204 170" strokeWidth="1.6" opacity="0.22" />
-                    <circle cx="264" cy="148" r="10" fill="rgba(205, 66, 168, 0.14)" stroke="none" />
-                    <circle cx="242" cy="156" r="14" fill="rgba(232, 221, 247, 0.08)" stroke="none" />
-                  </g>
-
-                  {/* Angled drifting coupe car */}
-                  <g transform="translate(310, 74) rotate(-6)" className="ck-drift-car">
-                    {/* Ground neon underglow */}
-                    <ellipse cx="145" cy="78" rx="125" ry="12" fill="rgba(205, 66, 168, 0.22)" />
-
-                    {/* Headlight beam */}
-                    <polygon points="274,42 368,18 368,62" fill="url(#ck-beam-grad)" />
-
-                    {/* Tail-light drift streak */}
-                    <line x1="-58" y1="42" x2="12" y2="42" stroke="#CD42A8" strokeWidth="2.5" opacity="0.7" />
-                    <line x1="-38" y1="48" x2="14" y2="48" stroke="#E8DDF7" strokeWidth="1.4" opacity="0.45" />
-
-                    {/* Rear spoiler */}
-                    <path d="M 10 26 L 26 26 L 32 34 L 16 34 Z" fill="#CD42A8" />
-
-                    {/* Car body silhouette */}
-                    <path
-                      d="M 18 52 Q 22 36, 48 32 L 94 28 Q 124 8, 168 10 L 218 28 Q 262 32, 276 46 L 278 62 Q 268 68, 250 68 L 42 68 Q 22 68, 18 52 Z"
-                      fill="url(#ck-car-fill)"
-                      stroke="#CD42A8"
-                      strokeWidth="2.2"
-                      strokeLinejoin="round"
-                    />
-
-                    {/* Cabin / glass */}
-                    <path
-                      d="M 104 28 Q 128 14, 165 15 L 204 29 Z"
-                      fill="rgba(232, 221, 247, 0.14)"
-                      stroke="#E8DDF7"
-                      strokeWidth="1.2"
-                      strokeLinejoin="round"
-                    />
-
-                    {/* Side speed accent line */}
-                    <path d="M 58 49 L 228 46" stroke="#E8DDF7" strokeWidth="1.3" opacity="0.65" />
-
-                    {/* Headlight & Tail light */}
-                    <ellipse cx="272" cy="46" rx="5" ry="3" fill="#E8DDF7" />
-                    <ellipse cx="22" cy="43" rx="4.5" ry="2.2" fill="#ff3b82" />
-
-                    {/* Rear Wheel */}
-                    <g transform="translate(68, 66)">
-                      <circle r="17" fill="#0B0217" stroke="#CD42A8" strokeWidth="2.2" />
-                      <circle r="9" fill="none" stroke="#E8DDF7" strokeWidth="1.3" strokeDasharray="4 3" className="ck-wheel-spin" />
-                      <circle r="3" fill="#CD42A8" />
-                    </g>
-
-                    {/* Front Wheel */}
-                    <g transform="translate(226, 66)">
-                      <circle r="17" fill="#0B0217" stroke="#CD42A8" strokeWidth="2.2" />
-                      <circle r="9" fill="none" stroke="#E8DDF7" strokeWidth="1.3" strokeDasharray="4 3" className="ck-wheel-spin" />
-                      <circle r="3" fill="#CD42A8" />
-                    </g>
-                  </g>
-                </svg>
-
-                <div className="carkit-idea-chips">
-                  <span className="idea-chip">BUY &amp; SELL CARS</span>
-                  <span className="idea-chip">AUTO SERVICES &amp; REPAIR</span>
-                  <span className="idea-chip">RENTALS &amp; INSURANCE</span>
-                  <span className="idea-chip">APPLIED ADMIN PORTAL</span>
-                </div>
-              </div>
             </div>
           )}
         </section>
@@ -763,6 +719,12 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                           <span className="showcase-module-index">MODULE 0{originalIndex + 1}</span>
                           {showcase.badge && (
                             <span className="showcase-module-badge">{showcase.badge}</span>
+                          )}
+                          {showcase.period && (
+                            <span className="showcase-module-period">
+                              <Calendar size={11} />
+                              <span>{showcase.period}</span>
+                            </span>
                           )}
                         </div>
                         <span

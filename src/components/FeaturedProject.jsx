@@ -220,7 +220,15 @@ export default function FeaturedProject({ project, onNavigateProject }) {
 
         {/* Project details card */}
         <div className="featured-info">
-          <span className="eyebrow-featured">FEATURED SYSTEM CHIP</span>
+          <div className="featured-header-row">
+            <span className="eyebrow-featured">FEATURED SYSTEM CHIP</span>
+            {project.period && (
+              <span className="featured-period-pill">
+                <Calendar size={12} />
+                <span>{project.period}</span>
+              </span>
+            )}
+          </div>
           <h3 className="project-title">{project.title}</h3>
           <h4 className="project-subtitle">{project.subtitle}</h4>
 

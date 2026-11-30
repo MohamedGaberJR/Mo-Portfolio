@@ -2,17 +2,50 @@ export const projects = [
   {
     id: 'carkit',
     title: 'CarKit',
-    subtitle: 'Cross-Platform Automotive Services App & Applied Admin Web',
+    subtitle: 'Automotive Services Mobile App & Applied Admin Web',
     category: 'full-stack',
     badge: 'GRADUATION PROJECT // 4-PERSON TEAM',
-    period: '2025 – 2026',
+    period: 'Aug 2025 – Jun 2026',
     description:
-      'A cross-platform React Native mobile application and web platform with an applied admin panel for car-related services — made with a dedicated group of 4 people through months of hard work, late nights, and shared commitment.',
+      'Egyptian automotive platform uniting authentic spare parts, on-demand car services, and upgrades — made with a group of 4 people through hard work.',
     overview:
-      'CarKit unifies fragmented automotive commerce and car-related services into one consistent platform. Built from scratch by a group of 4 people pouring genuine hard work into every step, the journey spans: (1) Mobile App UI/UX designed in Figma, (2) a Website featuring a real, applied Admin Panel (not static UI/UX), (3) the implemented React Native Mobile App across Customer, Provider, and Vendor roles, and (4) complete System Analysis, UML, and User Manual documentation.',
-    role: 'Frontend Developer, UI/UX & System Analyst (4-Person Team)',
+      'Researched for Egypt’s automotive sector to solve counterfeit parts, price manipulation, and scattered services — uniting Spare Parts, On-Demand Services, and Upgrades in one trusted platform.',
+    projectIdea: {
+      pillars: [
+        {
+          index: '01',
+          title: 'Spare Parts',
+          summary: 'Authentic components at transparent, real-time prices.'
+        },
+        {
+          index: '02',
+          title: 'Car Services',
+          summary: 'Trusted roadside rescue, tire/oil/battery help & scheduled care.'
+        },
+        {
+          index: '03',
+          title: 'Upgrades & Accessories',
+          summary: 'Curated customization, audio, interior & performance add-ons.'
+        }
+      ],
+      summaryPoints: [
+        {
+          label: 'PROBLEM',
+          text: 'Counterfeit parts, unclear pricing, limited verified mechanics, and fragmented upgrade vendors across urban & rural Egypt.'
+        },
+        {
+          label: 'SOLUTION',
+          text: 'Unified web & mobile app with secure payments, live tracking, vehicle recommendations, vendor/provider dashboards & cloud QA.'
+        },
+        {
+          label: 'OBJECTIVES',
+          text: 'Build user trust through fair pricing, expand nationwide access, and give providers tools to scale.'
+        }
+      ]
+    },
+    role: 'Frontend, UI/UX & System Analyst (4-Person Team)',
     featured: true,
-    tech: ['React Native', 'JavaScript', 'Figma', 'Applied Admin Panel', 'Authentication', 'System Analysis'],
+    tech: ['React Native', 'JavaScript', 'Figma', 'Applied Admin Panel', 'Auth & DB', 'System Analysis'],
     links: {
       demo: 'https://ankle-slept-59917625.figma.site/',
       demoLabel: 'View Landing Page',
@@ -21,57 +54,56 @@ export const projects = [
     },
     galleryTitle: 'UI/UX, Applied Admin Web & Real App',
     galleryDescription:
-      'Made with a group consisting of 4 people with hard work, persistence, and shared passion — structured from the Mobile App UI/UX, to the Website & Applied Admin Panel (implemented, not UI/UX), to the Real Mobile App screens.',
+      'Made with a group consisting of 4 people with hard work — from UI/UX, to the Applied Admin Web, to the real app.',
     bullets: [
-      'Built from scratch alongside a dedicated 4-person team through countless hours of hard work across system analysis, UI/UX, web admin panel, mobile app, and documentation.',
-      'Designed the mobile app UI/UX and reusable component system in Figma before frontend implementation.',
-      'Delivered the CarKit website with a real, applied Admin Panel (not static UI/UX) for managing platform operations.',
-      'Developed the cross-platform React Native mobile app frontend and supported backend database and user authentication.',
-      'Turned shared team ideas into working features, tested UI and functionality end-to-end, and refined every detail together.'
+      'Built by a dedicated 4-person team through real hard work.',
+      'Designed 50+ mobile UI/UX pages in Figma and applied even more in the real app.',
+      'Delivered the website with an applied Admin Panel (not UI/UX).',
+      'Developed the React Native app frontend, auth, and database sync.'
     ],
     showcases: [
       {
         id: 'carkit-mobile-uiux',
         title: 'Mobile App UI/UX',
-        subtitle: 'Figma Wireframes, Design System & Mobile Prototypes',
-        badge: '01 // MOBILE UI/UX · 4-PERSON TEAM',
+        subtitle: '50+ Figma Screens & Design System',
+        badge: '01 // MOBILE UI/UX · 50+ PAGES',
         description:
-          'First stage of the CarKit project: mobile application UI/UX flows, component systems, and multi-role prototypes crafted in Figma by our 4-person team with care and hard work.',
-        note: 'MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Every screen and component here reflects long nights of designing, iterating, and building together.',
-        tech: ['Figma', 'Mobile UI/UX', 'Design System', 'Prototyping', '4-Person Team Effort'],
+          'We designed more than 50 UI/UX pages in Figma covering Customer, Provider, and Vendor journeys, then implemented and applied even more pages than that in the original React Native app.',
+        note: '50+ UI/UX pages designed — and even more applied in the original app. Made with a group of 4 people with hard work.',
+        tech: ['Figma', '50+ UI/UX Pages', 'Design System', 'Prototyping'],
         gallery: [
           {
             src: '/assets/CK/UI/UIUX.png',
-            title: 'Prototype Flow & Multi-Role System Sheet',
-            caption: 'Full Figma prototype overview covering Customer, Vendor, Service Provider, and Admin flows prepared by the CarKit group.',
-            tag: 'DESKTOP // FIGMA PROTOTYPE SHEET',
+            title: 'Full Prototype Sheet',
+            caption: 'Multi-role Figma system flow.',
+            tag: 'DESKTOP // FIGMA',
             orientation: 'desktop'
           },
           {
             src: '/assets/CK/UI/UI1.png',
-            title: 'Orders Management UI/UX',
-            caption: 'Figma mobile screen for order tracking with status filters (All, New, Shipped, Delivered) and order summary cards.',
-            tag: 'UI/UX // ORDERS SCREEN',
+            title: 'Orders UI/UX',
+            caption: 'Order status filters & tracking.',
+            tag: 'UI/UX // ORDERS',
             orientation: 'mobile'
           },
           {
             src: '/assets/CK/UI/UI2.png',
-            title: 'Spare Part Details UI/UX',
-            caption: 'Product detail prototype for automotive parts (Performance Ceramic Brake Pad Kit) with seller rating and Add to Cart CTA.',
-            tag: 'UI/UX // PRODUCT DETAILS',
+            title: 'Product Details UI/UX',
+            caption: 'Parts view & Add to Cart.',
+            tag: 'UI/UX // DETAILS',
             orientation: 'mobile'
           },
           {
             src: '/assets/CK/UI/UI3.png',
-            title: 'Analytics Dashboard UI/UX',
-            caption: 'Seller & provider analytics interface featuring revenue cards, order KPIs, and 30-day sales trend visualization.',
+            title: 'Analytics UI/UX',
+            caption: 'Revenue KPIs & sales trends.',
             tag: 'UI/UX // ANALYTICS',
             orientation: 'mobile'
           },
           {
             src: '/assets/CK/UI/UI4.png',
-            title: 'Payment Gateway UI/UX',
-            caption: 'Checkout prototype supporting Credit/Debit Cards, Fawry, and Vodafone Cash tailored for the Egyptian market.',
+            title: 'Checkout UI/UX',
+            caption: 'Cards, Fawry & Vodafone Cash.',
             tag: 'UI/UX // CHECKOUT',
             orientation: 'mobile'
           }
@@ -81,36 +113,35 @@ export const projects = [
       {
         id: 'carkit-website-admin',
         title: 'Website & Applied Admin Panel',
-        subtitle: 'Implemented Web Portal & Applied Admin Panel (Not UI/UX)',
-        badge: '02 // APPLIED ADMIN WEB · 4-PERSON TEAM',
+        subtitle: 'Implemented Web Portal (Not UI/UX)',
+        badge: '02 // APPLIED ADMIN',
         statusLabel: 'APPLIED · 4-PERSON TEAM',
         description:
-          'The CarKit website includes a real, applied Admin Panel — not a UI/UX mockup, but an implemented, working administrative system built by our 4-person team through real hard work to manage users, listings, services, and operations.',
-        note: 'APPLIED ADMIN PANEL (NOT UI/UX) · MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Built from the ground up with real persistence and dedication.',
+          'The website runs a real, applied Admin Panel — built and implemented by our 4-person team, not a UI/UX mockup.',
+        note: 'Applied Admin Panel (Not UI/UX) · Made with a 4-person team through hard work.',
         links: {
           demo: 'https://ankle-slept-59917625.figma.site/',
           demoLabel: 'View Landing Page'
         },
-        tech: ['Applied Admin Panel', 'Live Web Portal', 'Backend Connected', 'User & Listing CRUD', '4-Person Team Effort'],
+        tech: ['Applied Admin Panel', 'Web Portal', 'Live CRUD'],
         gallery: [],
         photoSlots: []
       },
       {
         id: 'carkit-real-app',
-        title: 'Real Mobile App Screenshots',
-        subtitle: 'Implemented Cross-Platform React Native Build',
-        badge: '03 // REAL APP PICS · 4-PERSON TEAM',
-        description:
-          'Real screenshots captured from the implemented React Native mobile application — engineered, wired to live authentication and databases, and tested through months of hard work by our 4-person group.',
-        note: 'MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Real implemented app screens across Customer, Provider, and Vendor roles.',
-        tech: ['React Native', 'JavaScript', 'Authentication', 'Database Sync', '4-Person Team Effort'],
+        title: 'Real Mobile App',
+        subtitle: 'Implemented React Native Build',
+        badge: '03 // REAL APP',
+        description: 'Live React Native screenshots built and tested by our 4-person group.',
+        note: 'Made with a group of 4 people with hard work — real app across all 3 roles.',
+        tech: ['React Native', 'JavaScript', 'Auth & DB'],
         gallery: [],
         photoSlots: [],
         roleViews: [
           {
             id: 'customer',
             label: 'Customer Pages',
-            subtitle: 'Magenta & Purple Customer Experience',
+            subtitle: 'Customer App Views',
             badge: 'CUSTOMER // REAL APP',
             boxTheme: {
               boxBg:
@@ -126,29 +157,29 @@ export const projects = [
             gallery: [
               {
                 src: '/assets/CK/Pro/Customer/IMG_3755.PNG',
-                title: 'Customer Home & 24/7 Emergency Rescue',
-                caption: 'Real React Native home screen with 24/7 Roadside Rescue alert banner, flash-sale carousel, and Featured Services.',
+                title: 'Home & 24/7 Rescue',
+                caption: 'Emergency rescue & featured services.',
                 tag: 'CUSTOMER // HOME',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Customer/IMG_3756.PNG',
-                title: 'Shop Parts & Vehicle Quick-Add',
-                caption: 'Automotive parts storefront with Add Vehicle shortcut, vendor listings, and automatic free-shipping banner.',
-                tag: 'CUSTOMER // SHOP PARTS',
+                title: 'Shop Parts',
+                caption: 'Parts catalog & quick vehicle add.',
+                tag: 'CUSTOMER // SHOP',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Customer/IMG_3757.PNG',
-                title: 'Search & Category Filter',
-                caption: 'Personalize Search flow filtering across All, Products, and Services with live product cards.',
+                title: 'Search & Filter',
+                caption: 'Products & services search.',
                 tag: 'CUSTOMER // SEARCH',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Customer/IMG_3758.PNG',
-                title: 'My Cart & Checkout Summary',
-                caption: 'Live shopping cart with quantity steppers, item removal, total calculation (3,100 EGP), and Checkout action.',
+                title: 'Cart & Checkout',
+                caption: 'Live cart & EGP order summary.',
                 tag: 'CUSTOMER // CART',
                 orientation: 'mobile'
               }
@@ -157,7 +188,7 @@ export const projects = [
           {
             id: 'provider',
             label: 'Provider Pages',
-            subtitle: 'Emerald & Mint Service Provider Suite',
+            subtitle: 'Service Provider Views',
             badge: 'PROVIDER // REAL APP',
             boxTheme: {
               boxBg:
@@ -173,30 +204,30 @@ export const projects = [
             gallery: [
               {
                 src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.49 AM.jpeg',
-                title: 'Provider Dashboard & Growth KPIs',
-                caption: 'Real provider hub tracking daily bookings, total customers, revenue, Promote Your Services, Analytics, and Manage Team.',
+                title: 'Provider Dashboard',
+                caption: 'Bookings, customers & growth KPIs.',
                 tag: 'PROVIDER // DASHBOARD',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (1).jpeg',
-                title: 'Services Catalog Management',
-                caption: 'Service catalog controls with total/enabled/disabled counts, search, sort filters, and instant enable/disable toggles.',
+                title: 'Services Catalog',
+                caption: 'Manage & toggle service listings.',
                 tag: 'PROVIDER // SERVICES',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (2).jpeg',
-                title: 'Service Bookings & Status Tracker',
-                caption: 'Bookings list filtering Pending, Confirmed, and In Progress jobs with scheduled time slots and customer totals.',
+                title: 'Service Bookings',
+                caption: 'Pending & active job statuses.',
                 tag: 'PROVIDER // BOOKINGS',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (3).jpeg',
-                title: 'Emergency Team Assignment',
-                caption: 'Live emergency technician roster with Add Employee action, online status badge, and assigned service counts.',
-                tag: 'PROVIDER // EMERGENCY TEAM',
+                title: 'Emergency Team',
+                caption: 'Roadside technician roster.',
+                tag: 'PROVIDER // TEAM',
                 orientation: 'mobile'
               }
             ]
@@ -204,7 +235,7 @@ export const projects = [
           {
             id: 'vendor',
             label: 'Vendor Pages',
-            subtitle: 'Royal Navy & Sky Blue Vendor Storefront',
+            subtitle: 'Vendor Storefront Views',
             badge: 'VENDOR // REAL APP',
             boxTheme: {
               boxBg:
@@ -220,29 +251,29 @@ export const projects = [
             gallery: [
               {
                 src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.40 PM.jpeg',
-                title: 'Vendor Dashboard & Revenue Hub',
-                caption: 'Real vendor overview displaying product count, active orders, 11,230 EGP revenue, low-stock alerts, and quick actions.',
+                title: 'Vendor Dashboard',
+                caption: 'Products, orders & revenue hub.',
                 tag: 'VENDOR // DASHBOARD',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.40 PM (1).jpeg',
-                title: 'Inventory & Stock Stepper',
-                caption: 'Product inventory management with stock health counters, status chips, and inline stock quantity steppers.',
+                title: 'Inventory Control',
+                caption: 'Stock health & quantity steppers.',
                 tag: 'VENDOR // INVENTORY',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.41 PM (1).jpeg',
-                title: 'Vendor Orders & Fulfillment',
-                caption: 'Order management feed filtering Pending, Processing, and Shipped orders with customer details and EGP totals.',
+                title: 'Vendor Orders',
+                caption: 'Order status & fulfillment feed.',
                 tag: 'VENDOR // ORDERS',
                 orientation: 'mobile'
               },
               {
                 src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.41 PM (2).jpeg',
-                title: 'Vendor Sales Analytics',
-                caption: 'Detailed vendor analytics with Weekly/Monthly/Yearly toggles, revenue growth, avg order value, and sales trend curve.',
+                title: 'Sales Analytics',
+                caption: 'Revenue trends & avg order value.',
                 tag: 'VENDOR // ANALYTICS',
                 orientation: 'mobile'
               }
@@ -252,50 +283,47 @@ export const projects = [
       }
     ],
     documentation: {
-      eyebrow: '03 // DOCUMENTATION & TEAM DELIVERABLES',
-      title: 'Project Documentation & Team Artifacts',
-      description:
-        'System analysis, architecture diagrams, user manual, and engineering documentation showing everything our 4-person group built together with hard work.',
+      eyebrow: '03 // DOCUMENTATION',
+      title: 'Team Documentation',
+      description: 'Docs and artifacts built together by our 4-person team.',
       groupNote:
-        'MADE WITH A GROUP CONSISTING OF 4 PEOPLE WITH HARD WORK — Every diagram, system plan, user manual, and line of code here carries the late nights, patience, and shared determination our 4-person team poured into bringing CarKit to life.',
+        'Made with a group consisting of 4 people with hard work — every doc, diagram, and feature reflects our shared effort.',
       files: [
         {
           title: 'CarKit User Manual (PDF)',
-          tag: 'DOCUMENTATION // PDF',
+          tag: 'DOC // PDF',
           credit: '4-Person Team · Hard Work',
-          description:
-            'Comprehensive user manual documenting app screens, user flows, and features built by our 4-person group.',
+          description: 'Full app screens & user guide.',
           href: '/assets/CK/User manual.pdf',
           actionLabel: 'Open User Manual'
         },
         {
           title: 'CarKit Web Landing Page',
-          tag: 'WEB PORTAL // LIVE',
+          tag: 'WEB // LIVE',
           credit: '4-Person Team · Hard Work',
-          description:
-            'Public product landing page showcasing the CarKit automotive services platform.',
+          description: 'Live product landing portal.',
           href: 'https://ankle-slept-59917625.figma.site/',
           actionLabel: 'Visit Landing Page'
         }
       ],
       slots: [
         {
-          tag: 'DOC // SYSTEM ANALYSIS',
+          tag: 'DOC // ANALYSIS',
           credit: '4-Person Team · Hard Work',
-          title: 'System Analysis & SRS Plan',
-          hint: 'Problem definition, functional/non-functional requirements, and feasibility study crafted through teamwork and hard work by our 4-person group.'
+          title: 'System Analysis & SRS',
+          hint: 'Requirements & feasibility study.'
         },
         {
           tag: 'DOC // UML & ERD',
           credit: '4-Person Team · Hard Work',
-          title: 'UML Diagrams & Database ERD',
-          hint: 'Use Case, Sequence, Activity, Class Diagrams, and Database ERD designed together by our 4-person group.'
+          title: 'UML & Database ERD',
+          hint: 'Use case, sequence & ERD diagrams.'
         },
         {
-          tag: 'DOC // ENGINEERING & QA',
+          tag: 'DOC // QA & API',
           credit: '4-Person Team · Hard Work',
-          title: 'Backend Auth, API & Testing Docs',
-          hint: 'API workflows, authentication setup, and QA testing reports completed through shared effort by our 4-person team.'
+          title: 'Auth, API & QA Docs',
+          hint: 'Backend workflows & test reports.'
         }
       ]
     }
@@ -311,7 +339,7 @@ export const projects = [
       title: 'ACTIVE DEVELOPMENT // SYNTHETIC DEMO DATA ONLY',
       body: 'This project is still in progress and major architectural and feature expansions are actively underway. All employee names, emails, scores, division metrics, and compliance figures shown in the demo screenshots are 100% synthetic placeholder data created solely to demonstrate the interface — no real user or company data is displayed.'
     },
-    period: 'GB Corp · In Progress',
+    period: 'In Progress · Since Nov 2026',
     description:
       'A web-based awareness game in active development for GB Corp employees, turning a 12-topic personal data protection (PDPL) campaign into interactive timed challenges and an admin compliance portal. All shown records use synthetic demo data while major updates are underway.',
     overview:
@@ -391,7 +419,7 @@ export const projects = [
     subtitle: 'Bilingual Company Portfolio & Export Platform',
     category: 'full-stack',
     badge: 'PRODUCTION // IN-COMPANY',
-    period: 'Oct 2024 – Nov 2026',
+    period: 'Dec 2025',
     description:
       'Built a production bilingual (EN / AR RTL) company portfolio website for M.G Trade that attracted thousands of visitors, featuring dark/light themes, an interactive global export network, and a 6-stage Farm-to-Port operations showcase.',
     overview:
@@ -457,7 +485,7 @@ export const projects = [
     subtitle: 'Abshir Academy, Mohamed Ashraf & 10+ Client Builds',
     category: 'uiux',
     badge: 'FREELANCE // CLIENT WEBSITES',
-    period: 'Freelance',
+    period: 'Jan – Mar 2026',
     description:
       'A curated showcase of custom responsive client websites — featuring Abshir Academy and selected highlights from 10+ bespoke client portfolios designed in Figma and built from scratch.',
     overview:
@@ -476,6 +504,7 @@ export const projects = [
         title: 'Abshir Academy',
         subtitle: 'Bilingual Quran & Islamic Education Website',
         badge: 'CLIENT 01 // LIVE GALLERY',
+        period: 'March 2026',
         description:
           'Responsive bilingual (EN / AR) website featuring light/dark themes, Noorani Qaida & Tajweed program cards, parent testimonials, interactive FAQs, and WhatsApp trial booking.',
         tech: ['Figma', 'React', 'Bilingual EN/AR', 'Dark / Light Mode', 'WhatsApp CTA'],
@@ -566,6 +595,7 @@ export const projects = [
         title: 'Mohamed Ashraf Portfolio',
         subtitle: 'Data Analyst & Machine Learning Cartography Portfolio',
         badge: 'CLIENT 02 // 10+ PORTFOLIOS BUILT',
+        period: 'January 2026',
         description:
           'Featured build from 10+ custom portfolio websites designed and developed for clients across different industries — crafted for Data Analyst Mohamed Ashraf with dark teal cartographic styling, interactive Power BI case study cards, and an Inventory Map skills legend.',
         note: '10+ CLIENT PORTFOLIOS DELIVERED — One of more than 10 custom portfolio websites designed and built for individual clients.',
@@ -615,6 +645,7 @@ export const projects = [
         title: 'Senior Sales & Brand Ambassador Portfolio',
         subtitle: 'Luxury Retail & Brand Identity Personal Portfolio',
         badge: 'CLIENT 03 // 10+ PORTFOLIOS BUILT',
+        period: 'March 2026',
         description:
           'Bespoke dark-mode portfolio built for a Senior Sales Specialist & Brand Ambassador — featuring a starlit animated splash intro, personal note & contact cards, KPI metrics (28%+ sales growth, 500+ VIP clients), featured projects, certifications, and PDF export.',
         note: 'PRIVACY NOTICE — Personal data in this portfolio is hidden for personal reasons (one of 10+ client portfolios delivered).',
@@ -667,7 +698,7 @@ export const projects = [
     subtitle: 'PHP Full-Stack Storefront & Admin System',
     category: 'full-stack',
     badge: 'MADE AT UNI // FULL-STACK',
-    period: 'University Project',
+    period: 'Apr 2025',
     hasPage: false,
     description:
       'A full-stack e-commerce website made at university, featuring a customer-facing storefront and a dedicated admin panel for inventory and store management using PHP, HTML5, CSS3, and JavaScript.',
@@ -688,7 +719,7 @@ export const projects = [
     subtitle: 'Business Material Exchange System (University Project)',
     category: 'systems',
     badge: 'MADE AT UNI // SYSTEM ANALYSIS',
-    period: 'University Project',
+    period: 'Dec 2024',
     hasPage: false,
     description:
       'Co-developed at university the complete system analysis and architectural design for an online B2B platform giving small businesses access to resources, expert advice, and networking tools.',
