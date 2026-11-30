@@ -1,14 +1,72 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import './CircuitTrace.css';
 
-const SECTION_ORDER = ['hero', 'about', 'experience', 'work', 'skills', 'contact'];
+function NodeCircle({ pt, smoothProgress, threshold }) {
+  const isCrimsonSection = pt.id === 'experience';
+  const isFeatured = pt.id === 'work';
 
-export default function CircuitTrace({ activeSection = 'hero' }) {
+  const inputRange = [threshold - 0.015, threshold];
+  const activeOpacity = useTransform(smoothProgress, inputRange, [0, 1], { clamp: true });
+  const scale = useTransform(smoothProgress, inputRange, [1, 1.05], { clamp: true });
+
+  return (
+    <motion.g
+      className={`node-group ${isCrimsonSection ? 'crimson' : ''}`}
+      style={{ scale }}
+    >
+      {/* 1. Inactive State Base */}
+      <circle
+        cx={pt.x}
+        cy={pt.y}
+        r={isFeatured ? 14 : 10}
+        className="node-ring inactive"
+      />
+      <circle
+        cx={pt.x}
+        cy={pt.y}
+        r={isFeatured ? 8 : 5}
+        className="node-core inactive"
+      />
+
+      {/* 2. Active State Overlay (fades in as trace reaches node) */}
+      <motion.g style={{ opacity: activeOpacity }}>
+        <circle
+          cx={pt.x}
+          cy={pt.y}
+          r={isFeatured ? 19 : 14}
+          className="node-glow"
+          pointerEvents="none"
+          opacity={0.28}
+        />
+        <circle
+          cx={pt.x}
+          cy={pt.y}
+          r={isFeatured ? 14 : 10}
+          className="node-ring active"
+        />
+        <circle
+          cx={pt.x}
+          cy={pt.y}
+          r={isFeatured ? 8 : 5}
+          className="node-core active"
+        />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+export default function CircuitTrace() {
   const [points, setPoints] = useState([]);
-  const [pathD, setPathD] = useState('');
   const containerRef = useRef(null);
 
-  const activeIdx = Math.max(0, SECTION_ORDER.indexOf(activeSection));
+  const { scrollYProgress } = useScroll();
+  const scaledProgress = useTransform(scrollYProgress, [0, 0.95], [0, 1]);
+  const smoothProgress = useSpring(scaledProgress, {
+    damping: 30,
+    stiffness: 80,
+    restDelta: 0.001
+  });
 
   const calculatePoints = () => {
     if (!containerRef.current) return;
@@ -53,17 +111,31 @@ export default function CircuitTrace({ activeSection = 'hero' }) {
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
+    const observer = new ResizeObserver(() => {
+      const nextHeight = document.body.scrollHeight;
+      if (Math.abs(nextHeight - lastHeight) > 4) {
+        lastHeight = nextHeight;
+        scheduleCalculate();
+      }
+    });
+    observer.observe(document.body);
+
     return () => {
       clearTimeout(timer);
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      observer.disconnect();
     };
   }, []);
 
-  useEffect(() => {
-    if (points.length === 0) return;
+  const { pathD, pointProgresses } = useMemo(() => {
+    if (points.length === 0) {
+      return { pathD: '', pointProgresses: [] };
+    }
 
     let pathStr = `M ${points[0].x} ${points[0].y}`;
+    const segmentLengths = [];
+    let totalLength = 0;
 
     for (let i = 0; i < points.length - 1; i++) {
       const p1 = points[i];
@@ -71,8 +143,10 @@ export default function CircuitTrace({ activeSection = 'hero' }) {
       const dx = p2.x - p1.x;
       const dy = p2.y - p1.y;
 
+      let len = 0;
       if (Math.abs(dx) < 8) {
         pathStr += ` L ${p2.x} ${p2.y}`;
+        len = Math.max(0, dy);
       } else {
         const maxOffset = Math.abs(dx);
         const verticalSegment = dy - maxOffset;
@@ -81,48 +155,50 @@ export default function CircuitTrace({ activeSection = 'hero' }) {
           const vOffset1 = p1.y + verticalSegment / 2;
           const vOffset2 = vOffset1 + maxOffset;
           pathStr += ` L ${p1.x} ${vOffset1} L ${p2.x} ${vOffset2} L ${p2.x} ${p2.y}`;
+          len = verticalSegment + maxOffset * Math.sqrt(2);
         } else {
           pathStr += ` L ${p2.x} ${p2.y}`;
+          len = Math.sqrt(dx * dx + dy * dy);
         }
       }
+
+      segmentLengths.push(len);
+      totalLength += len;
     }
 
-    setPathD(pathStr);
+    const progresses = [0];
+    let currentLength = 0;
+    for (let i = 0; i < segmentLengths.length; i++) {
+      currentLength += segmentLengths[i];
+      progresses.push(totalLength > 0 ? currentLength / totalLength : 0);
+    }
+
+    return { pathD: pathStr, pointProgresses: progresses };
   }, [points]);
 
   return (
     <div className="circuit-trace-container" ref={containerRef} aria-hidden="true">
       <svg className="circuit-trace-svg" width="100%" height="100%">
         {points.length > 1 && pathD && (
-          <path d={pathD} className="trace-line-bg" fill="none" />
+          <>
+            <path d={pathD} className="trace-line-bg" fill="none" />
+            <motion.path
+              d={pathD}
+              className="trace-line-active"
+              fill="none"
+              style={{ pathLength: smoothProgress }}
+            />
+          </>
         )}
 
-        {points.map((pt) => {
-          const isCrimsonSection = pt.id === 'experience';
-          const isFeatured = pt.id === 'work';
-          const ptIdx = SECTION_ORDER.indexOf(pt.id);
-          const isActive = ptIdx >= 0 && ptIdx <= activeIdx;
-
-          return (
-            <g
-              key={pt.id}
-              className={`node-group ${isCrimsonSection ? 'crimson' : ''} ${isActive ? 'is-active' : ''}`}
-            >
-              <circle
-                cx={pt.x}
-                cy={pt.y}
-                r={isFeatured ? 14 : 10}
-                className={`node-ring ${isActive ? 'active' : 'inactive'}`}
-              />
-              <circle
-                cx={pt.x}
-                cy={pt.y}
-                r={isFeatured ? 8 : 5}
-                className={`node-core ${isActive ? 'active' : 'inactive'}`}
-              />
-            </g>
-          );
-        })}
+        {points.map((pt, idx) => (
+          <NodeCircle
+            key={pt.id}
+            pt={pt}
+            smoothProgress={smoothProgress}
+            threshold={pointProgresses[idx] || 0}
+          />
+        ))}
       </svg>
     </div>
   );

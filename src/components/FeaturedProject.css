@@ -29,6 +29,17 @@
 
 .phone-wrapper {
   position: relative;
+  /* CarKit Brand Palette scoped to the phone mockup (#0B0217 + #CD42A8 + #E8DDF7) */
+  --olive-primary: #8c2b77;
+  --olive-signal: #cd42a8;
+  --olive-bright: #e8ddf7;
+  --olive-primary-rgb: 140, 43, 119;
+  --olive-signal-rgb: 205, 66, 168;
+  --olive-bright-rgb: 232, 221, 247;
+  --olive-signal-glow: rgba(205, 66, 168, 0.35);
+  --text-primary: #e8ddf7;
+  --text-highlight: #f7f1fc;
+  --text-muted: #ad96ca;
 }
 
 /* Ambient glow behind the phone — enhanced */
@@ -40,8 +51,8 @@
   width: 380px;
   height: 540px;
   background:
-    radial-gradient(ellipse 60% 50%, rgba(var(--olive-signal-rgb), 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 60% 30%, rgba(var(--olive-bright-rgb), 0.04) 0%, transparent 60%);
+    radial-gradient(ellipse 60% 50%, rgba(var(--olive-signal-rgb), 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 60% 30%, rgba(var(--olive-bright-rgb), 0.06) 0%, transparent 60%);
   pointer-events: none;
   z-index: 0;
   animation: ambient-breathe 6s ease-in-out infinite alternate;
@@ -62,22 +73,26 @@
   position: relative;
   width: 300px;
   max-width: 100%;
-  background: linear-gradient(160deg, #171a13, #090b07, #060705);
+  background: linear-gradient(160deg, #21083d, #0b0217, #070110);
   border-radius: 46px;
   padding: 10px;
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(var(--olive-primary-rgb), 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    0 14px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(var(--olive-primary-rgb), 0.28),
+    inset 0 1px 0 rgba(232, 221, 247, 0.08);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
   z-index: 2;
 }
 
+.phone-mockup--interactive {
+  cursor: pointer;
+}
+
 .phone-mockup:hover {
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.65),
-    0 0 24px rgba(var(--olive-signal-rgb), 0.12),
-    0 0 0 1px rgba(var(--olive-signal-rgb), 0.35);
+    0 20px 44px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(var(--olive-signal-rgb), 0.22),
+    0 0 0 1px rgba(var(--olive-signal-rgb), 0.45);
   transform: translateY(-6px) scale(1.015);
 }
 
@@ -89,7 +104,7 @@
   transform: translateX(-50%);
   width: 90px;
   height: 28px;
-  background-color: #000;
+  background-color: #06010d;
   border-radius: 16px;
   z-index: 30;
   display: flex;
@@ -102,29 +117,29 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #1a2412, #060806);
-  border: 1.5px solid rgba(var(--olive-primary-rgb), 0.25);
-  box-shadow: 0 0 4px rgba(var(--olive-signal-rgb), 0.15);
+  background: radial-gradient(circle at 40% 40%, #2d0c52, #0b0217);
+  border: 1.5px solid rgba(var(--olive-primary-rgb), 0.35);
+  box-shadow: 0 0 4px rgba(var(--olive-signal-rgb), 0.25);
 }
 
 .phone-bezel {
   position: relative;
   width: 100%;
-  background-color: #000;
-  border: 1.5px solid rgba(var(--olive-primary-rgb), 0.2);
+  background-color: #0b0217;
+  border: 1.5px solid rgba(var(--olive-primary-rgb), 0.28);
   border-radius: 38px;
   overflow: hidden;
   transition: border-color 0.4s ease;
 }
 
 .phone-mockup:hover .phone-bezel {
-  border-color: rgba(var(--olive-signal-rgb), 0.4);
+  border-color: rgba(var(--olive-signal-rgb), 0.5);
 }
 
 .phone-screen {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #050604 0%, #070806 100%);
+  background: linear-gradient(180deg, #0b0217 0%, #120426 100%);
   color: var(--text-primary);
   font-family: var(--font-body);
   min-height: 540px;
@@ -267,9 +282,9 @@
 .app-hero-banner {
   position: relative;
   height: 105px;
-  background: linear-gradient(135deg, #050604 0%, #0f120d 50%, #080a06 100%);
+  background: linear-gradient(135deg, #0b0217 0%, #1a0734 50%, #0e031f 100%);
   border-radius: 12px;
-  border: 1px solid rgba(var(--olive-primary-rgb), 0.15);
+  border: 1px solid rgba(var(--olive-primary-rgb), 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -334,8 +349,8 @@
 }
 
 .service-pill {
-  background-color: rgba(13, 16, 11, 0.4);
-  border: 1px solid rgba(var(--olive-primary-rgb), 0.1);
+  background-color: rgba(24, 7, 48, 0.55);
+  border: 1px solid rgba(var(--olive-primary-rgb), 0.18);
   border-radius: 8px;
   padding: 0.4rem 0.2rem;
   display: flex;
@@ -351,14 +366,14 @@
 }
 
 .phone-mockup:hover .service-pill {
-  border-color: rgba(var(--olive-signal-rgb), 0.2);
+  border-color: rgba(var(--olive-signal-rgb), 0.28);
   transform: translateY(-2px);
 }
 
 .phone-mockup:hover .service-pill:hover {
   border-color: var(--olive-signal);
   color: var(--text-highlight);
-  background-color: rgba(var(--olive-signal-rgb), 0.05);
+  background-color: rgba(var(--olive-signal-rgb), 0.1);
 }
 
 .service-icon {
@@ -370,8 +385,8 @@
 
 /* Listing card (Premium glassmorphism) */
 .mock-listing-card {
-  background-color: rgba(13, 16, 11, 0.6);
-  border: 1px solid rgba(var(--olive-primary-rgb), 0.12);
+  background-color: rgba(22, 6, 44, 0.68);
+  border: 1px solid rgba(var(--olive-primary-rgb), 0.22);
   border-radius: 12px;
   padding: 0.75rem 0.85rem;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
@@ -379,10 +394,10 @@
 }
 
 .phone-mockup:hover .mock-listing-card {
-  border-color: rgba(var(--olive-signal-rgb), 0.35);
+  border-color: rgba(var(--olive-signal-rgb), 0.42);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-  background-color: rgba(13, 16, 11, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  background-color: rgba(28, 8, 54, 0.9);
 }
 
 .listing-header {
@@ -483,8 +498,8 @@
 }
 
 .stat-card {
-  background-color: rgba(13, 16, 11, 0.45);
-  border: 1px solid rgba(var(--olive-primary-rgb), 0.12);
+  background-color: rgba(22, 6, 44, 0.55);
+  border: 1px solid rgba(var(--olive-primary-rgb), 0.22);
   padding: 0.55rem 0.35rem;
   border-radius: 10px;
   text-align: center;
@@ -495,9 +510,9 @@
 }
 
 .phone-mockup:hover .stat-card {
-  border-color: rgba(var(--olive-signal-rgb), 0.25);
+  border-color: rgba(var(--olive-signal-rgb), 0.32);
   transform: translateY(-2px);
-  background-color: rgba(13, 16, 11, 0.7);
+  background-color: rgba(28, 8, 54, 0.8);
 }
 
 .stat-card.rating-card {

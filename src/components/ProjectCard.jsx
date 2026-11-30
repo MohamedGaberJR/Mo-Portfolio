@@ -5,6 +5,7 @@ import {
   FileText,
   Gamepad2,
   Globe,
+  GraduationCap,
   Images,
   Palette,
   ShoppingBag
@@ -13,6 +14,8 @@ import './ProjectCard.css';
 
 export default function ProjectCard({ project, onNavigateProject }) {
   if (!project) return null;
+
+  const hasPage = project.hasPage !== false;
 
   const renderIcon = () => {
     switch (project.id) {
@@ -32,9 +35,12 @@ export default function ProjectCard({ project, onNavigateProject }) {
   };
 
   const showcases = project.showcases || [];
+  const countShowcaseGallery = (s) =>
+    (s.gallery?.length || 0) +
+    (s.roleViews || []).reduce((rvSum, rv) => rvSum + (rv.gallery?.length || 0), 0);
   const photoCount =
     showcases.length > 0
-      ? showcases.reduce((sum, s) => sum + (s.gallery?.length || 0), 0)
+      ? showcases.reduce((sum, s) => sum + countShowcaseGallery(s), 0)
       : project.gallery?.length || 0;
   const slotCount =
     showcases.length > 0
@@ -43,16 +49,20 @@ export default function ProjectCard({ project, onNavigateProject }) {
 
   return (
     <article
-      className="project-card project-card--interactive"
-      onClick={() => onNavigateProject?.(project.id)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onNavigateProject?.(project.id);
-        }
-      }}
+      className={`project-card ${hasPage ? 'project-card--interactive' : ''}`}
+      onClick={hasPage ? () => onNavigateProject?.(project.id) : undefined}
+      role={hasPage ? 'button' : undefined}
+      tabIndex={hasPage ? 0 : undefined}
+      onKeyDown={
+        hasPage
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onNavigateProject?.(project.id);
+              }
+            }
+          : undefined
+      }
     >
       {/* Decorative PCB corner brackets */}
       <span className="card-corner corner-tl"></span>
@@ -68,10 +78,17 @@ export default function ProjectCard({ project, onNavigateProject }) {
           {renderIcon()}
           <span className="card-badge">{project.badge || project.id.toUpperCase()}</span>
         </div>
-        <span className="card-gallery-pill">
-          <Images size={12} />
-          {photoCount > 0 ? `${photoCount} PHOTO${photoCount > 1 ? 'S' : ''}` : `${slotCount} SLOTS`}
-        </span>
+        {hasPage ? (
+          <span className="card-gallery-pill">
+            <Images size={12} />
+            {photoCount > 0 ? `${photoCount} PHOTO${photoCount > 1 ? 'S' : ''}` : `${slotCount} SLOTS`}
+          </span>
+        ) : (
+          <span className="card-gallery-pill card-gallery-pill--muted">
+            <GraduationCap size={12} />
+            MADE AT UNI
+          </span>
+        )}
       </div>
 
       <div className="card-body">
@@ -109,9 +126,13 @@ export default function ProjectCard({ project, onNavigateProject }) {
         </div>
 
         <div className="card-cta-row">
-          <span className="card-cta-text">
-            Open Project Page &amp; Gallery <ArrowUpRight size={14} />
-          </span>
+          {hasPage ? (
+            <span className="card-cta-text">
+              Open Project Page &amp; Gallery <ArrowUpRight size={14} />
+            </span>
+          ) : (
+            <span className="card-static-note">University Project · Summary Card</span>
+          )}
         </div>
       </div>
     </article>

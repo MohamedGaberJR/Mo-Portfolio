@@ -158,6 +158,12 @@
   flex-shrink: 0;
 }
 
+.card-gallery-pill--muted {
+  color: var(--text-muted);
+  background: rgba(var(--olive-primary-rgb), 0.1);
+  border-color: rgba(var(--olive-primary-rgb), 0.25);
+}
+
 .project-card--interactive {
   cursor: pointer;
 }
@@ -328,6 +334,12 @@
 
 .project-card:hover .card-cta-text {
   transform: translateX(2px);
+}
+
+.card-static-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
 }
 
 /* Disable card laser pulse on reduced motion */

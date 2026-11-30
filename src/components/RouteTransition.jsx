@@ -11,24 +11,37 @@ function MatrixRainCanvas({ theme }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isCarkit = theme === 'carkit';
     const isMgTrade = theme === 'mg-trade';
     const isPdpl = theme === 'pdpl-game';
-    const bgFade = isMgTrade
-      ? 'rgba(4, 11, 24, 0.14)'
-      : isPdpl
-        ? 'rgba(4, 18, 43, 0.14)'
-        : 'rgba(2, 3, 2, 0.12)';
-    const brightColor = isMgTrade ? '#f7c95c' : isPdpl ? '#ffffff' : '#a8c24c';
-    const midColor = isMgTrade
-      ? 'rgba(229, 173, 50, 0.48)'
-      : isPdpl
-        ? 'rgba(56, 189, 248, 0.52)'
-        : 'rgba(140, 166, 58, 0.42)';
-    const accentColor = isMgTrade
-      ? 'rgba(184, 40, 53, 0.55)'
-      : isPdpl
-        ? 'rgba(26, 102, 232, 0.65)'
-        : midColor;
+    const bgFade = isCarkit
+      ? 'rgba(11, 2, 23, 0.14)'
+      : isMgTrade
+        ? 'rgba(4, 11, 24, 0.14)'
+        : isPdpl
+          ? 'rgba(4, 18, 43, 0.14)'
+          : 'rgba(2, 3, 2, 0.12)';
+    const brightColor = isCarkit
+      ? '#cd42a8'
+      : isMgTrade
+        ? '#f7c95c'
+        : isPdpl
+          ? '#7dd3fc'
+          : '#a8c24c';
+    const midColor = isCarkit
+      ? 'rgba(205, 66, 168, 0.52)'
+      : isMgTrade
+        ? 'rgba(229, 173, 50, 0.48)'
+        : isPdpl
+          ? 'rgba(56, 189, 248, 0.52)'
+          : 'rgba(140, 166, 58, 0.42)';
+    const accentColor = isCarkit
+      ? 'rgba(140, 43, 119, 0.6)'
+      : isMgTrade
+        ? 'rgba(184, 40, 53, 0.55)'
+        : isPdpl
+          ? 'rgba(26, 102, 232, 0.65)'
+          : midColor;
 
     let animationFrameId;
     let width = (canvas.width = window.innerWidth);
@@ -69,7 +82,7 @@ function MatrixRainCanvas({ theme }) {
         const roll = Math.random();
         if (roll > 0.92) {
           ctx.fillStyle = brightColor;
-        } else if ((isMgTrade || isPdpl) && roll < 0.25) {
+        } else if ((isCarkit || isMgTrade || isPdpl) && roll < 0.25) {
           ctx.fillStyle = accentColor;
         } else {
           ctx.fillStyle = midColor;
@@ -99,13 +112,16 @@ function MatrixRainCanvas({ theme }) {
 }
 
 export default function RouteTransition({ transitionState }) {
+  const isCarkit = transitionState?.theme === 'carkit';
   const isMgTrade = transitionState?.theme === 'mg-trade';
   const isPdpl = transitionState?.theme === 'pdpl-game';
-  const themeClass = isMgTrade
-    ? 'route-transition-overlay--mg-trade'
-    : isPdpl
-      ? 'route-transition-overlay--pdpl-game'
-      : '';
+  const themeClass = isCarkit
+    ? 'route-transition-overlay--carkit'
+    : isMgTrade
+      ? 'route-transition-overlay--mg-trade'
+      : isPdpl
+        ? 'route-transition-overlay--pdpl-game'
+        : '';
 
   return (
     <AnimatePresence>
@@ -124,6 +140,99 @@ export default function RouteTransition({ transitionState }) {
         >
           <MatrixRainCanvas theme={transitionState.theme} />
 
+          {isCarkit && (
+            <svg
+              className="rt-carkit-drift-layer"
+              viewBox="0 0 1200 700"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="rt-ck-skid" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#CD42A8" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#E8DDF7" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+
+              {/* Sweeping twin drift skid marks */}
+              <motion.path
+                d="M -40 620 C 160 540, 260 390, 185 240 C 130 130, 220 40, 320 -20"
+                fill="none"
+                stroke="url(#rt-ck-skid)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.55 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              />
+              <motion.path
+                d="M -18 640 C 185 560, 285 408, 210 258 C 155 148, 245 58, 345 -2"
+                fill="none"
+                stroke="url(#rt-ck-skid)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="16 10"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.42 }}
+                transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              />
+
+              <motion.path
+                d="M 1240 640 C 1030 560, 940 410, 1015 260 C 1070 150, 980 60, 880 0"
+                fill="none"
+                stroke="url(#rt-ck-skid)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.55 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              />
+              <motion.path
+                d="M 1218 660 C 1005 580, 915 428, 990 278 C 1045 168, 955 78, 855 18"
+                fill="none"
+                stroke="url(#rt-ck-skid)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="16 10"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.42 }}
+                transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              />
+
+              {/* Left diamond drift warning road sign */}
+              <g transform="translate(150, 320)" className="rt-drift-sign">
+                <rect
+                  x="0"
+                  y="0"
+                  width="36"
+                  height="36"
+                  rx="4"
+                  transform="rotate(45 18 18)"
+                  fill="rgba(11, 2, 23, 0.8)"
+                  stroke="#CD42A8"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M11 26 C15 22, 11 19, 16 16 M25 26 C21 22, 25 19, 20 16"
+                  fill="none"
+                  stroke="#E8DDF7"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+                <path d="M11 13 L15 10.5 L21 11 L24 13.5 L23 15.5 L11 15.5 Z" fill="#CD42A8" />
+              </g>
+
+              {/* Right chevron turn signs */}
+              <g className="rt-drift-chevrons" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="990" y="324" width="52" height="32" rx="5" fill="rgba(11, 2, 23, 0.8)" stroke="#CD42A8" strokeWidth="1.8" />
+                <path d="M1004 332 L1014 340 L1004 348 M1020 332 L1030 340 L1020 348" stroke="#E8DDF7" strokeWidth="2.2" />
+                <rect x="1054" y="344" width="52" height="32" rx="5" fill="rgba(11, 2, 23, 0.8)" stroke="#CD42A8" strokeWidth="1.8" />
+                <path d="M1068 352 L1078 360 L1068 368 M1084 352 L1094 360 L1084 368" stroke="#E8DDF7" strokeWidth="2.2" />
+              </g>
+            </svg>
+          )}
+
           <motion.div
             className="route-transition-center"
             initial={{ opacity: 0, y: -14 }}
@@ -134,6 +243,13 @@ export default function RouteTransition({ transitionState }) {
             <span className="rt-center-eyebrow">{transitionState.eyebrow}</span>
             <h2 className="rt-center-title">{transitionState.label}</h2>
             <span className="rt-center-sub">{transitionState.sublabel}</span>
+            {isCarkit && (
+              <div className="rt-carkit-chevrons" aria-hidden="true">
+                <span>&gt;&gt;&gt;</span>
+                <span>DRIFTING TO CARKIT</span>
+                <span>&gt;&gt;&gt;</span>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

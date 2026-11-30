@@ -141,3 +141,26 @@ html.theme-pdpl-game {
   --glass-border: rgba(56, 189, 248, 0.35);
   --gradient-section-divider: linear-gradient(90deg, transparent, #1a66e8, #38bdf8, #ffffff, #38bdf8, #1a66e8, transparent);
 }
+
+/* CarKit Brand Theme: Deep Midnight Violet + Magenta + Soft Lavender */
+html.theme-carkit {
+  --bg-base: #0b0217;
+  --bg-panel: #130526;
+  --bg-elevated: #1c0836;
+  --text-primary: #e8ddf7;
+  --text-highlight: #f7f1fc;
+  --text-muted: #ad96ca;
+  --olive-primary: #8c2b77;
+  --olive-signal: #cd42a8;
+  --olive-bright: #e8ddf7;
+  --olive-primary-rgb: 140, 43, 119;
+  --olive-signal-rgb: 205, 66, 168;
+  --olive-bright-rgb: 232, 221, 247;
+  --olive-signal-glow: rgba(205, 66, 168, 0.34);
+  --olive-bright-glow: rgba(232, 221, 247, 0.22);
+  --border-subtle: rgba(205, 66, 168, 0.3);
+  --border-active: rgba(205, 66, 168, 0.72);
+  --glass-bg: rgba(11, 2, 23, 0.92);
+  --glass-border: rgba(205, 66, 168, 0.35);
+  --gradient-section-divider: linear-gradient(90deg, transparent, #8c2b77, #cd42a8, #e8ddf7, #cd42a8, #8c2b77, transparent);
+}

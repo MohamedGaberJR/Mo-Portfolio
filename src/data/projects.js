@@ -2,44 +2,303 @@ export const projects = [
   {
     id: 'carkit',
     title: 'CarKit',
-    subtitle: 'Cross-Platform Automotive Services App',
+    subtitle: 'Cross-Platform Automotive Services App & Applied Admin Web',
     category: 'full-stack',
-    badge: 'GRADUATION PROJECT',
+    badge: 'GRADUATION PROJECT // 4-PERSON TEAM',
     period: '2025 – 2026',
     description:
-      'A cross-platform React Native mobile application for car-related services, built from scratch starting from the full system analysis plan through UI/UX design, frontend architecture, and backend authentication.',
+      'A cross-platform React Native mobile application and web platform with an applied admin panel for car-related services — made with a dedicated group of 4 people through months of hard work, late nights, and shared commitment.',
     overview:
-      'CarKit unifies fragmented automotive commerce and car-related services into one consistent mobile workflow. Built from the ground up as a graduation project, the engineering process spanned full system analysis, Figma UI/UX design, reusable React Native component systems, backend database & authentication support, and end-to-end QA testing.',
-    role: 'Frontend Developer, UI/UX & System Analyst',
+      'CarKit unifies fragmented automotive commerce and car-related services into one consistent platform. Built from scratch by a group of 4 people pouring genuine hard work into every step, the journey spans: (1) Mobile App UI/UX designed in Figma, (2) a Website featuring a real, applied Admin Panel (not static UI/UX), (3) the implemented React Native Mobile App across Customer, Provider, and Vendor roles, and (4) complete System Analysis, UML, and User Manual documentation.',
+    role: 'Frontend Developer, UI/UX & System Analyst (4-Person Team)',
     featured: true,
-    tech: ['React Native', 'JavaScript', 'Figma', 'System Analysis', 'Authentication', 'Git'],
+    tech: ['React Native', 'JavaScript', 'Figma', 'Applied Admin Panel', 'Authentication', 'System Analysis'],
     links: {
       demo: 'https://ankle-slept-59917625.figma.site/',
       demoLabel: 'View Landing Page',
-      manual: '/assets/Dark Mode User manual.pdf',
-      manualLabel: 'User Manual'
+      manual: '/assets/CK/User manual.pdf',
+      manualLabel: 'User Manual (PDF)'
     },
+    galleryTitle: 'UI/UX, Applied Admin Web & Real App',
+    galleryDescription:
+      'Made with a group consisting of 4 people with hard work, persistence, and shared passion — structured from the Mobile App UI/UX, to the Website & Applied Admin Panel (implemented, not UI/UX), to the Real Mobile App screens.',
     bullets: [
-      'Worked on the whole system analysis plan building the project from scratch.',
-      'Developed the frontend of a cross-platform mobile app for car-related services using React Native.',
-      'Designed the UI and built reusable components, keeping a consistent design system across screens.',
-      'Worked on the UX and system analysis of the app.',
-      'Contributed to backend development, supporting database work and user authentication.',
-      'Turned team requirements into working features, then tested the UI and functionality and fixed bugs.'
+      'Built from scratch alongside a dedicated 4-person team through countless hours of hard work across system analysis, UI/UX, web admin panel, mobile app, and documentation.',
+      'Designed the mobile app UI/UX and reusable component system in Figma before frontend implementation.',
+      'Delivered the CarKit website with a real, applied Admin Panel (not static UI/UX) for managing platform operations.',
+      'Developed the cross-platform React Native mobile app frontend and supported backend database and user authentication.',
+      'Turned shared team ideas into working features, tested UI and functionality end-to-end, and refined every detail together.'
     ],
-    gallery: [
+    showcases: [
       {
-        src: '/assets/carkit_mockup.png',
-        title: 'Home Discovery & Featured Listings',
-        caption: 'Dual-screen mobile UI preview showcasing vehicle discovery, quick filters, and service categories.',
-        tag: 'MOBILE UI'
+        id: 'carkit-mobile-uiux',
+        title: 'Mobile App UI/UX',
+        subtitle: 'Figma Wireframes, Design System & Mobile Prototypes',
+        badge: '01 // MOBILE UI/UX · 4-PERSON TEAM',
+        description:
+          'First stage of the CarKit project: mobile application UI/UX flows, component systems, and multi-role prototypes crafted in Figma by our 4-person team with care and hard work.',
+        note: 'MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Every screen and component here reflects long nights of designing, iterating, and building together.',
+        tech: ['Figma', 'Mobile UI/UX', 'Design System', 'Prototyping', '4-Person Team Effort'],
+        gallery: [
+          {
+            src: '/assets/CK/UI/UIUX.png',
+            title: 'Prototype Flow & Multi-Role System Sheet',
+            caption: 'Full Figma prototype overview covering Customer, Vendor, Service Provider, and Admin flows prepared by the CarKit group.',
+            tag: 'DESKTOP // FIGMA PROTOTYPE SHEET',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/CK/UI/UI1.png',
+            title: 'Orders Management UI/UX',
+            caption: 'Figma mobile screen for order tracking with status filters (All, New, Shipped, Delivered) and order summary cards.',
+            tag: 'UI/UX // ORDERS SCREEN',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/CK/UI/UI2.png',
+            title: 'Spare Part Details UI/UX',
+            caption: 'Product detail prototype for automotive parts (Performance Ceramic Brake Pad Kit) with seller rating and Add to Cart CTA.',
+            tag: 'UI/UX // PRODUCT DETAILS',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/CK/UI/UI3.png',
+            title: 'Analytics Dashboard UI/UX',
+            caption: 'Seller & provider analytics interface featuring revenue cards, order KPIs, and 30-day sales trend visualization.',
+            tag: 'UI/UX // ANALYTICS',
+            orientation: 'mobile'
+          },
+          {
+            src: '/assets/CK/UI/UI4.png',
+            title: 'Payment Gateway UI/UX',
+            caption: 'Checkout prototype supporting Credit/Debit Cards, Fawry, and Vodafone Cash tailored for the Egyptian market.',
+            tag: 'UI/UX // CHECKOUT',
+            orientation: 'mobile'
+          }
+        ],
+        photoSlots: []
+      },
+      {
+        id: 'carkit-website-admin',
+        title: 'Website & Applied Admin Panel',
+        subtitle: 'Implemented Web Portal & Applied Admin Panel (Not UI/UX)',
+        badge: '02 // APPLIED ADMIN WEB · 4-PERSON TEAM',
+        statusLabel: 'APPLIED · 4-PERSON TEAM',
+        description:
+          'The CarKit website includes a real, applied Admin Panel — not a UI/UX mockup, but an implemented, working administrative system built by our 4-person team through real hard work to manage users, listings, services, and operations.',
+        note: 'APPLIED ADMIN PANEL (NOT UI/UX) · MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Built from the ground up with real persistence and dedication.',
+        links: {
+          demo: 'https://ankle-slept-59917625.figma.site/',
+          demoLabel: 'View Landing Page'
+        },
+        tech: ['Applied Admin Panel', 'Live Web Portal', 'Backend Connected', 'User & Listing CRUD', '4-Person Team Effort'],
+        gallery: [],
+        photoSlots: []
+      },
+      {
+        id: 'carkit-real-app',
+        title: 'Real Mobile App Screenshots',
+        subtitle: 'Implemented Cross-Platform React Native Build',
+        badge: '03 // REAL APP PICS · 4-PERSON TEAM',
+        description:
+          'Real screenshots captured from the implemented React Native mobile application — engineered, wired to live authentication and databases, and tested through months of hard work by our 4-person group.',
+        note: 'MADE WITH A GROUP OF 4 PEOPLE WITH HARD WORK — Real implemented app screens across Customer, Provider, and Vendor roles.',
+        tech: ['React Native', 'JavaScript', 'Authentication', 'Database Sync', '4-Person Team Effort'],
+        gallery: [],
+        photoSlots: [],
+        roleViews: [
+          {
+            id: 'customer',
+            label: 'Customer Pages',
+            subtitle: 'Magenta & Purple Customer Experience',
+            badge: 'CUSTOMER // REAL APP',
+            boxTheme: {
+              boxBg:
+                'radial-gradient(ellipse 75% 55% at 50% 45%, rgba(168, 40, 148, 0.22), transparent 65%), linear-gradient(180deg, #1b0729 0%, #100419 100%)',
+              headerBg:
+                'linear-gradient(90deg, rgba(168, 40, 148, 0.28), rgba(123, 44, 191, 0.22), rgba(27, 7, 41, 0.95))',
+              accent: '#d946b8',
+              accentRgb: '217, 70, 184',
+              borderColor: 'rgba(217, 70, 184, 0.5)',
+              bezelBg: 'linear-gradient(155deg, #2a0c3d, #11041c)',
+              tagColor: '#f3b8ea'
+            },
+            gallery: [
+              {
+                src: '/assets/CK/Pro/Customer/IMG_3755.PNG',
+                title: 'Customer Home & 24/7 Emergency Rescue',
+                caption: 'Real React Native home screen with 24/7 Roadside Rescue alert banner, flash-sale carousel, and Featured Services.',
+                tag: 'CUSTOMER // HOME',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Customer/IMG_3756.PNG',
+                title: 'Shop Parts & Vehicle Quick-Add',
+                caption: 'Automotive parts storefront with Add Vehicle shortcut, vendor listings, and automatic free-shipping banner.',
+                tag: 'CUSTOMER // SHOP PARTS',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Customer/IMG_3757.PNG',
+                title: 'Search & Category Filter',
+                caption: 'Personalize Search flow filtering across All, Products, and Services with live product cards.',
+                tag: 'CUSTOMER // SEARCH',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Customer/IMG_3758.PNG',
+                title: 'My Cart & Checkout Summary',
+                caption: 'Live shopping cart with quantity steppers, item removal, total calculation (3,100 EGP), and Checkout action.',
+                tag: 'CUSTOMER // CART',
+                orientation: 'mobile'
+              }
+            ]
+          },
+          {
+            id: 'provider',
+            label: 'Provider Pages',
+            subtitle: 'Emerald & Mint Service Provider Suite',
+            badge: 'PROVIDER // REAL APP',
+            boxTheme: {
+              boxBg:
+                'radial-gradient(ellipse 75% 55% at 50% 45%, rgba(16, 185, 129, 0.2), transparent 65%), linear-gradient(180deg, #062119 0%, #03120e 100%)',
+              headerBg:
+                'linear-gradient(90deg, rgba(11, 110, 82, 0.36), rgba(16, 185, 129, 0.18), rgba(6, 33, 25, 0.95))',
+              accent: '#10b981',
+              accentRgb: '16, 185, 129',
+              borderColor: 'rgba(16, 185, 129, 0.5)',
+              bezelBg: 'linear-gradient(155deg, #0b3327, #04140f)',
+              tagColor: '#6ee7b7'
+            },
+            gallery: [
+              {
+                src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.49 AM.jpeg',
+                title: 'Provider Dashboard & Growth KPIs',
+                caption: 'Real provider hub tracking daily bookings, total customers, revenue, Promote Your Services, Analytics, and Manage Team.',
+                tag: 'PROVIDER // DASHBOARD',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (1).jpeg',
+                title: 'Services Catalog Management',
+                caption: 'Service catalog controls with total/enabled/disabled counts, search, sort filters, and instant enable/disable toggles.',
+                tag: 'PROVIDER // SERVICES',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (2).jpeg',
+                title: 'Service Bookings & Status Tracker',
+                caption: 'Bookings list filtering Pending, Confirmed, and In Progress jobs with scheduled time slots and customer totals.',
+                tag: 'PROVIDER // BOOKINGS',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Provider/WhatsApp Image 2026-06-01 at 12.06.50 AM (3).jpeg',
+                title: 'Emergency Team Assignment',
+                caption: 'Live emergency technician roster with Add Employee action, online status badge, and assigned service counts.',
+                tag: 'PROVIDER // EMERGENCY TEAM',
+                orientation: 'mobile'
+              }
+            ]
+          },
+          {
+            id: 'vendor',
+            label: 'Vendor Pages',
+            subtitle: 'Royal Navy & Sky Blue Vendor Storefront',
+            badge: 'VENDOR // REAL APP',
+            boxTheme: {
+              boxBg:
+                'radial-gradient(ellipse 75% 55% at 50% 45%, rgba(14, 165, 233, 0.22), transparent 65%), linear-gradient(180deg, #071936 0%, #040d1f 100%)',
+              headerBg:
+                'linear-gradient(90deg, rgba(29, 60, 138, 0.4), rgba(14, 165, 233, 0.2), rgba(7, 25, 54, 0.95))',
+              accent: '#38bdf8',
+              accentRgb: '56, 189, 248',
+              borderColor: 'rgba(56, 189, 248, 0.52)',
+              bezelBg: 'linear-gradient(155deg, #0e2859, #051026)',
+              tagColor: '#bae6fd'
+            },
+            gallery: [
+              {
+                src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.40 PM.jpeg',
+                title: 'Vendor Dashboard & Revenue Hub',
+                caption: 'Real vendor overview displaying product count, active orders, 11,230 EGP revenue, low-stock alerts, and quick actions.',
+                tag: 'VENDOR // DASHBOARD',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.40 PM (1).jpeg',
+                title: 'Inventory & Stock Stepper',
+                caption: 'Product inventory management with stock health counters, status chips, and inline stock quantity steppers.',
+                tag: 'VENDOR // INVENTORY',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.41 PM (1).jpeg',
+                title: 'Vendor Orders & Fulfillment',
+                caption: 'Order management feed filtering Pending, Processing, and Shipped orders with customer details and EGP totals.',
+                tag: 'VENDOR // ORDERS',
+                orientation: 'mobile'
+              },
+              {
+                src: '/assets/CK/Pro/Vendor/WhatsApp Image 2026-05-31 at 11.46.41 PM (2).jpeg',
+                title: 'Vendor Sales Analytics',
+                caption: 'Detailed vendor analytics with Weekly/Monthly/Yearly toggles, revenue growth, avg order value, and sales trend curve.',
+                tag: 'VENDOR // ANALYTICS',
+                orientation: 'mobile'
+              }
+            ]
+          }
+        ]
       }
     ],
-    photoSlots: [
-      { type: 'mobile', label: 'Service Booking & Search', tag: 'MOBILE // BOOKING', hint: 'Add mobile screen captures to /public/assets/' },
-      { type: 'mobile', label: 'Auth & User Profile', tag: 'MOBILE // ACCOUNT', hint: 'Add login, onboarding, or account screens' },
-      { type: 'mobile', label: 'Figma Design System', tag: 'MOBILE // FIGMA UI', hint: 'Add Figma wireframes or component sheet' }
-    ]
+    documentation: {
+      eyebrow: '03 // DOCUMENTATION & TEAM DELIVERABLES',
+      title: 'Project Documentation & Team Artifacts',
+      description:
+        'System analysis, architecture diagrams, user manual, and engineering documentation showing everything our 4-person group built together with hard work.',
+      groupNote:
+        'MADE WITH A GROUP CONSISTING OF 4 PEOPLE WITH HARD WORK — Every diagram, system plan, user manual, and line of code here carries the late nights, patience, and shared determination our 4-person team poured into bringing CarKit to life.',
+      files: [
+        {
+          title: 'CarKit User Manual (PDF)',
+          tag: 'DOCUMENTATION // PDF',
+          credit: '4-Person Team · Hard Work',
+          description:
+            'Comprehensive user manual documenting app screens, user flows, and features built by our 4-person group.',
+          href: '/assets/CK/User manual.pdf',
+          actionLabel: 'Open User Manual'
+        },
+        {
+          title: 'CarKit Web Landing Page',
+          tag: 'WEB PORTAL // LIVE',
+          credit: '4-Person Team · Hard Work',
+          description:
+            'Public product landing page showcasing the CarKit automotive services platform.',
+          href: 'https://ankle-slept-59917625.figma.site/',
+          actionLabel: 'Visit Landing Page'
+        }
+      ],
+      slots: [
+        {
+          tag: 'DOC // SYSTEM ANALYSIS',
+          credit: '4-Person Team · Hard Work',
+          title: 'System Analysis & SRS Plan',
+          hint: 'Problem definition, functional/non-functional requirements, and feasibility study crafted through teamwork and hard work by our 4-person group.'
+        },
+        {
+          tag: 'DOC // UML & ERD',
+          credit: '4-Person Team · Hard Work',
+          title: 'UML Diagrams & Database ERD',
+          hint: 'Use Case, Sequence, Activity, Class Diagrams, and Database ERD designed together by our 4-person group.'
+        },
+        {
+          tag: 'DOC // ENGINEERING & QA',
+          credit: '4-Person Team · Hard Work',
+          title: 'Backend Auth, API & Testing Docs',
+          hint: 'API workflows, authentication setup, and QA testing reports completed through shared effort by our 4-person team.'
+        }
+      ]
+    }
   },
   {
     id: 'pdpl-game',
@@ -193,78 +452,23 @@ export const projects = [
     photoSlots: []
   },
   {
-    id: 'ecommerce-php',
-    title: 'E-Commerce Website',
-    subtitle: 'PHP Full-Stack Storefront & Admin System',
-    category: 'full-stack',
-    badge: 'UNIVERSITY PROJECT',
-    period: 'University Project',
-    description:
-      'A complete e-commerce web platform featuring a customer-facing storefront and a dedicated admin panel for inventory and store management, engineered with PHP, HTML5, CSS3, and JavaScript.',
-    overview:
-      'Built as a full-stack university web engineering project with clear separation between customer shopping flows and back-office administration. Focused primarily on the PHP backend architecture, server-side validation, database persistence, and admin CRUD operations.',
-    role: 'Backend & Full-Stack Developer (PHP)',
-    featured: false,
-    tech: ['PHP', 'HTML5', 'CSS3', 'JavaScript', 'MySQL'],
-    bullets: [
-      'Built a full e-commerce website with a customer-facing storefront and an admin side for managing the store.',
-      'Developed with PHP, HTML5, CSS, and JavaScript.',
-      'Worked primarily on the PHP backend, handling database queries, authentication, and store management workflows.'
-    ],
-    gallery: [],
-    photoSlots: [
-      { type: 'desktop', label: 'Customer Storefront & Catalog', tag: 'DESKTOP // STOREFRONT', hint: 'Storefront home & product browsing layout' },
-      { type: 'desktop', label: 'Shopping Cart & Checkout Flow', tag: 'DESKTOP // CHECKOUT', hint: 'Cart summary & order placement screens' },
-      { type: 'desktop', label: 'Admin Store Management Panel', tag: 'DESKTOP // PHP ADMIN', hint: 'PHP backend admin panel for inventory & orders' },
-      { type: 'mobile', label: 'Mobile Storefront', tag: 'MOBILE // SHOP', hint: 'Responsive mobile product grid' },
-      { type: 'mobile', label: 'Product Details', tag: 'MOBILE // DETAILS', hint: 'Mobile product overview screen' },
-      { type: 'mobile', label: 'Mobile Cart Flow', tag: 'MOBILE // CART', hint: 'Mobile checkout screen' }
-    ]
-  },
-  {
-    id: 'tradelink',
-    title: 'TradeLink',
-    subtitle: 'Business Material Exchange System',
-    category: 'systems',
-    badge: 'SYSTEM ANALYSIS & DESIGN',
-    period: 'System Analysis & Design',
-    description:
-      'Co-developed the complete system analysis and architectural design for an online B2B platform giving small businesses access to resources, expert advice, and networking tools.',
-    overview:
-      'TradeLink was designed to empower small businesses with shared material exchange, mentorship, and supply-chain networking. Delivered rigorous software engineering and systems modeling documentation covering behavioral, structural, and data-flow perspectives.',
-    role: 'System Analyst & Architecture Co-Lead',
-    featured: false,
-    tech: ['System Analysis', 'Use Cases', 'User Stories', 'Class & Sequence Diagrams', 'DFDs'],
-    bullets: [
-      'Co-developed the system analysis and design for an online platform giving small businesses resources, expert advice, and networking tools.',
-      'Delivered analysis documentation covering use cases, user stories, activity diagrams, sequence diagrams, class diagrams, and DFDs.'
-    ],
-    gallery: [],
-    photoSlots: [
-      { type: 'desktop', label: 'Data Flow & Use Case Diagrams', tag: 'DIAGRAM // DFD & USE CASE', hint: 'Context DFD, Level-1 DFD, and Use Case exports' },
-      { type: 'desktop', label: 'Sequence & Activity Diagrams', tag: 'DIAGRAM // BEHAVIORAL', hint: 'UML sequence and activity workflow diagrams' },
-      { type: 'desktop', label: 'Class Diagram & System Architecture', tag: 'DIAGRAM // STRUCTURAL', hint: 'Full class diagram and system architecture documentation' }
-    ]
-  },
-  {
     id: 'uiux-portfolios',
-    title: 'UI/UX & Client Websites',
-    subtitle: 'Abshir Academy, Mohamed Ashraf, Mobile UI/UX & Canva',
+    title: 'Client Websites',
+    subtitle: 'Abshir Academy, Mohamed Ashraf & 10+ Client Builds',
     category: 'uiux',
-    badge: 'FREELANCE // MULTI-PROJECT HUB',
+    badge: 'FREELANCE // CLIENT WEBSITES',
     period: 'Freelance',
     description:
-      'A multi-project showcase covering responsive client websites (starting with Abshir Academy), Figma mobile app UI/UX prototypes, and Canva promotional brochures.',
+      'A curated showcase of custom responsive client websites — featuring Abshir Academy and selected highlights from 10+ bespoke client portfolios designed in Figma and built from scratch.',
     overview:
-      'Every client engagement follows a design-first workflow: wireframing and high-fidelity prototyping in Figma to validate layout hierarchy and mobile responsiveness before writing clean frontend code and deploying live. This hub is structured into independent project modules so each client build, mobile UI concept, and Canva brand pack has its own dedicated desktop and mobile gallery.',
+      'Every client engagement follows a design-first workflow: wireframing and high-fidelity prototyping in Figma to validate layout hierarchy and responsiveness before writing clean frontend code and deploying live. This hub brings together independent client website builds, each with its own tailored visual identity and gallery.',
     role: 'Freelance Web Developer & UI/UX Designer',
     featured: false,
-    tech: ['Figma', 'Canva', 'React', 'Wireframing', 'Prototyping', 'Responsive Web'],
+    tech: ['Figma', 'React', 'Responsive Web', 'Bilingual EN/AR', 'Custom UI', 'Deployment'],
     bullets: [
-      'Designed UI/UX for mobile applications using Figma.',
-      'Designed and built portfolio websites for Abshir Academy and individual clients.',
-      'Designed each site in Figma first, then built responsive layouts that work cleanly on mobile and desktop before deploying live.',
-      'Designed brochures and promotional materials using Canva.'
+      'Designed and built custom websites and portfolios for Abshir Academy and 10+ individual clients.',
+      'Designed each site in Figma first, then built responsive layouts that work cleanly across desktop and mobile before deploying live.',
+      'Tailored each website’s layout, visual identity, and color palette to match the client’s field and audience.'
     ],
     showcases: [
       {
@@ -360,12 +564,12 @@ export const projects = [
       {
         id: 'mohamed-ashraf-portfolio',
         title: 'Mohamed Ashraf Portfolio',
-        subtitle: 'Data Analyst & ML Portfolio — Sample Build',
-        badge: 'CLIENT 02 // SAMPLE PORTFOLIO',
+        subtitle: 'Data Analyst & Machine Learning Cartography Portfolio',
+        badge: 'CLIENT 02 // 10+ PORTFOLIOS BUILT',
         description:
-          'One of the custom portfolio websites made as a sample build — designed and developed for Data Analyst Mohamed Ashraf, pairing dark teal cartographic styling with interactive Power BI case study cards and an Inventory Map skills legend.',
-        note: 'SAMPLE PORTFOLIO SHOWCASE — One of the client portfolios created as a sample build to demonstrate tailored visual storytelling and frontend execution.',
-        tech: ['React', 'Figma', 'Custom Cartography UI', 'Dark / Light Mode', 'Sample Build'],
+          'Featured build from 10+ custom portfolio websites designed and developed for clients across different industries — crafted for Data Analyst Mohamed Ashraf with dark teal cartographic styling, interactive Power BI case study cards, and an Inventory Map skills legend.',
+        note: '10+ CLIENT PORTFOLIOS DELIVERED — One of more than 10 custom portfolio websites designed and built for individual clients.',
+        tech: ['React', 'Figma', 'Custom Cartography UI', 'Dark / Light Mode', 'Interactive Cards'],
         theme: {
           bgBase: '#0b1010',
           bgPanel: '#111919',
@@ -407,96 +611,95 @@ export const projects = [
         photoSlots: []
       },
       {
-        id: 'client-websites',
-        title: 'More Client Websites',
-        subtitle: 'Additional Responsive Web Builds',
-        badge: 'CLIENT 03 // SLOTS READY',
+        id: 'sales-ambassador-portfolio',
+        title: 'Senior Sales & Brand Ambassador Portfolio',
+        subtitle: 'Luxury Retail & Brand Identity Personal Portfolio',
+        badge: 'CLIENT 03 // 10+ PORTFOLIOS BUILT',
         description:
-          'Dedicated module for additional individual client websites — designed in Figma and deployed with responsive desktop and mobile layouts.',
-        tech: ['Figma', 'Responsive Web', 'HTML5 / CSS3', 'React'],
+          'Bespoke dark-mode portfolio built for a Senior Sales Specialist & Brand Ambassador — featuring a starlit animated splash intro, personal note & contact cards, KPI metrics (28%+ sales growth, 500+ VIP clients), featured projects, certifications, and PDF export.',
+        note: 'PRIVACY NOTICE — Personal data in this portfolio is hidden for personal reasons (one of 10+ client portfolios delivered).',
+        tech: ['React', 'Custom Splash Intro', 'PDF Export', 'Luxury Retail UI', 'Bespoke Theme'],
         theme: {
-          bgBase: '#050c12',
-          bgPanel: '#091520',
-          bgElevated: '#0f2131',
-          primary: '#1d7a96',
-          primaryRgb: '29, 122, 150',
-          signal: '#38bdf8',
-          signalRgb: '56, 189, 248',
-          bright: '#7dd3fc',
-          brightRgb: '125, 211, 252',
-          textPrimary: '#e6f3fa',
-          textHighlight: '#f8fcff',
-          textMuted: '#89aec4',
-          glassBg: 'rgba(5, 12, 18, 0.92)'
+          bgBase: '#090412',
+          bgPanel: '#110820',
+          bgElevated: '#190d2e',
+          primary: '#7e22ce',
+          primaryRgb: '126, 34, 206',
+          signal: '#d946ef',
+          signalRgb: '217, 70, 239',
+          bright: '#f472b6',
+          brightRgb: '244, 114, 182',
+          textPrimary: '#f3eaf9',
+          textHighlight: '#fcf8ff',
+          textMuted: '#a991be',
+          glassBg: 'rgba(9, 4, 18, 0.92)'
         },
-        gallery: [],
-        photoSlots: [
-          { type: 'desktop', label: 'Client Website — Desktop View 1', tag: 'DESKTOP // CLIENT WEB', hint: 'Add desktop screenshots to /public/assets/ and link them here' },
-          { type: 'desktop', label: 'Client Website — Desktop View 2', tag: 'DESKTOP // CLIENT WEB', hint: 'Add additional desktop sections or pages' },
-          { type: 'mobile', label: 'Client Mobile View 1', tag: 'MOBILE // CLIENT WEB', hint: 'Add responsive mobile captures' },
-          { type: 'mobile', label: 'Client Mobile View 2', tag: 'MOBILE // CLIENT WEB', hint: 'Add mobile navigation or section captures' }
-        ]
-      },
-      {
-        id: 'mobile-app-ui',
-        title: 'Mobile App UI/UX Concepts',
-        subtitle: 'Figma Wireframes & Interactive Prototypes',
-        badge: 'CLIENT 04 // SLOTS READY',
-        description:
-          'End-to-end mobile application interfaces, design systems, and interactive user flows crafted in Figma.',
-        tech: ['Figma', 'Mobile UI/UX', 'Design Systems', 'Prototyping'],
-        theme: {
-          bgBase: '#090612',
-          bgPanel: '#110b22',
-          bgElevated: '#1a1233',
-          primary: '#6d3fc4',
-          primaryRgb: '109, 63, 196',
-          signal: '#c084fc',
-          signalRgb: '192, 132, 252',
-          bright: '#e879f9',
-          brightRgb: '232, 121, 249',
-          textPrimary: '#f1ecfa',
-          textHighlight: '#fbf9ff',
-          textMuted: '#a694c4',
-          glassBg: 'rgba(9, 6, 18, 0.92)'
-        },
-        gallery: [],
-        photoSlots: [
-          { type: 'desktop', label: 'Figma Design System & Flow Overview', tag: 'FIGMA // COMPONENT SHEET', hint: 'Add Figma canvas or flow overview exports' },
-          { type: 'mobile', label: 'Mobile App Screen 01', tag: 'MOBILE // FIGMA UI', hint: 'Add onboarding or home screen' },
-          { type: 'mobile', label: 'Mobile App Screen 02', tag: 'MOBILE // FIGMA UI', hint: 'Add core workflow screen' },
-          { type: 'mobile', label: 'Mobile App Screen 03', tag: 'MOBILE // FIGMA PROTOTYPE', hint: 'Add interactive detail or profile screen' }
-        ]
-      },
-      {
-        id: 'canva-branding',
-        title: 'Canva Brochures & Brand Assets',
-        subtitle: 'Print & Digital Promotional Collateral',
-        badge: 'CLIENT 05 // SLOTS READY',
-        description:
-          'Brochures, flyers, and brand marketing materials designed in Canva for client launches and campaigns.',
-        tech: ['Canva', 'Brochures', 'Brand Identity', 'Print & Digital'],
-        theme: {
-          bgBase: '#120906',
-          bgPanel: '#1c0f0a',
-          bgElevated: '#28160f',
-          primary: '#b84a27',
-          primaryRgb: '184, 74, 39',
-          signal: '#fb923c',
-          signalRgb: '251, 146, 60',
-          bright: '#fdba74',
-          brightRgb: '253, 186, 116',
-          textPrimary: '#f7ede8',
-          textHighlight: '#fffaf7',
-          textMuted: '#be9f91',
-          glassBg: 'rgba(18, 9, 6, 0.92)'
-        },
-        gallery: [],
-        photoSlots: [
-          { type: 'desktop', label: 'Brochure Spread & Cover Layout', tag: 'DESIGN // CANVA BROCHURE', hint: 'Add exported brochure pages or mockups' },
-          { type: 'desktop', label: 'Promotional Flyers & Social Assets', tag: 'DESIGN // CANVA CAMPAIGN', hint: 'Add promotional graphics or brand collateral' }
-        ]
+        gallery: [
+          {
+            src: '/assets/SO/1.png',
+            title: 'Starlit Animated Splash Intro',
+            caption: 'Custom branded launch screen for Senior Sales Specialist & Brand Ambassador with glowing magenta progress bar, starfield accents, and Skip Intro control.',
+            tag: 'DESKTOP // SPLASH INTRO',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/SO/2.png',
+            title: 'Hero Profile, Personal Note & KPI Strip',
+            caption: 'Split profile layout combining About Me & Personal Note, glowing portrait ring, Contact & social links, Replay Intro / Print-to-PDF actions, and performance metrics.',
+            tag: 'DESKTOP // HERO & KPIS',
+            orientation: 'desktop'
+          },
+          {
+            src: '/assets/SO/3.png',
+            title: 'Featured Projects, Certifications & Honors',
+            caption: 'Structured showcase of retail & event initiatives (Visual Merchandising, Clienteling, Retail Strategy), Certifications, Honors & Awards, and References.',
+            tag: 'DESKTOP // PROJECTS & AWARDS',
+            orientation: 'desktop'
+          }
+        ],
+        photoSlots: []
       }
     ]
+  },
+  {
+    id: 'ecommerce-php',
+    title: 'E-Commerce Website',
+    subtitle: 'PHP Full-Stack Storefront & Admin System',
+    category: 'full-stack',
+    badge: 'MADE AT UNI // FULL-STACK',
+    period: 'University Project',
+    hasPage: false,
+    description:
+      'A full-stack e-commerce website made at university, featuring a customer-facing storefront and a dedicated admin panel for inventory and store management using PHP, HTML5, CSS3, and JavaScript.',
+    role: 'Backend & Full-Stack Developer (PHP)',
+    featured: false,
+    tech: ['PHP', 'HTML5', 'CSS3', 'JavaScript', 'MySQL'],
+    bullets: [
+      'Built at university as a complete e-commerce website with a customer-facing storefront and an admin side for managing the store.',
+      'Developed with PHP, HTML5, CSS, and JavaScript.',
+      'Worked primarily on the PHP backend, handling database queries, authentication, and store management workflows.'
+    ],
+    gallery: [],
+    photoSlots: []
+  },
+  {
+    id: 'tradelink',
+    title: 'TradeLink',
+    subtitle: 'Business Material Exchange System (University Project)',
+    category: 'systems',
+    badge: 'MADE AT UNI // SYSTEM ANALYSIS',
+    period: 'University Project',
+    hasPage: false,
+    description:
+      'Co-developed at university the complete system analysis and architectural design for an online B2B platform giving small businesses access to resources, expert advice, and networking tools.',
+    role: 'System Analyst & Architecture Co-Lead',
+    featured: false,
+    tech: ['System Analysis', 'Use Cases', 'User Stories', 'Class & Sequence Diagrams', 'DFDs'],
+    bullets: [
+      'Co-developed at university the system analysis and design for an online platform giving small businesses resources, expert advice, and networking tools.',
+      'Delivered analysis documentation covering use cases, user stories, activity diagrams, sequence diagrams, class diagrams, and DFDs.'
+    ],
+    gallery: [],
+    photoSlots: []
   }
 ];

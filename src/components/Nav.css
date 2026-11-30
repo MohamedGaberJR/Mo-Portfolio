@@ -52,6 +52,19 @@ html.theme-pdpl-game .navbar.scrolled {
     0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+html.theme-carkit .navbar {
+  background-color: rgba(11, 2, 23, 0.9);
+  border-bottom: 1px solid rgba(205, 66, 168, 0.38);
+}
+
+html.theme-carkit .navbar.scrolled {
+  background-color: rgba(11, 2, 23, 0.97);
+  border-bottom-color: rgba(205, 66, 168, 0.6);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(232, 221, 247, 0.1);
+}
+
 html.theme-dynamic-showcase .navbar,
 html.theme-dynamic-showcase .navbar.scrolled {
   background-color: var(--glass-bg);

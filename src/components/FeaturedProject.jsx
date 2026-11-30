@@ -17,7 +17,23 @@ export default function FeaturedProject({ project, onNavigateProject }) {
             {/* Ambient glow behind the phone */}
             <div className="phone-ambient-glow"></div>
 
-            <div className="phone-mockup">
+            <div
+              className={`phone-mockup ${onNavigateProject ? 'phone-mockup--interactive' : ''}`}
+              onClick={onNavigateProject ? () => onNavigateProject(project.id) : undefined}
+              role={onNavigateProject ? 'button' : undefined}
+              tabIndex={onNavigateProject ? 0 : undefined}
+              aria-label={onNavigateProject ? `Open ${project.title} project page and gallery` : undefined}
+              onKeyDown={
+                onNavigateProject
+                  ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onNavigateProject(project.id);
+                      }
+                    }
+                  : undefined
+              }
+            >
               {/* Dynamic Island */}
               <div className="phone-island">
                 <span className="island-camera"></span>
@@ -76,10 +92,10 @@ export default function FeaturedProject({ project, onNavigateProject }) {
                         {/* Car body path (Pulsing glowing line) */}
                         <path d="M 30 52 Q 38 36, 56 32 L 82 32 Q 94 22, 114 24 L 145 29 Q 167 32, 175 44 L 175 56 Q 168 60, 156 60 L 45 60 Q 34 60, 30 52 Z" fill="rgba(var(--olive-signal-rgb), 0.03)" stroke="var(--olive-signal)" strokeWidth="1.5" strokeLinejoin="round" className="car-body-pulse"/>
                         {/* Front wheels */}
-                        <circle cx="60" cy="56" r="10" fill="#060805" stroke="var(--olive-signal)" strokeWidth="1.2"/>
+                        <circle cx="60" cy="56" r="10" fill="#0b0217" stroke="var(--olive-signal)" strokeWidth="1.2"/>
                         <circle cx="60" cy="56" r="5" fill="none" stroke="var(--olive-signal)" strokeWidth="0.6" strokeDasharray="2 2"/>
                         {/* Rear wheels */}
-                        <circle cx="148" cy="56" r="10" fill="#060805" stroke="var(--olive-signal)" strokeWidth="1.2"/>
+                        <circle cx="148" cy="56" r="10" fill="#0b0217" stroke="var(--olive-signal)" strokeWidth="1.2"/>
                         <circle cx="148" cy="56" r="5" fill="none" stroke="var(--olive-signal)" strokeWidth="0.6" strokeDasharray="2 2"/>
                         {/* Headlight beam */}
                         <polygon points="170,44 195,38 195,54" fill="url(#beam-gradient)" opacity="0.15" />
@@ -137,9 +153,9 @@ export default function FeaturedProject({ project, onNavigateProject }) {
                       </div>
                       <div className="listing-price-row">
                         <span className="listing-price">EGP 920,000</span>
-                        <button className="listing-fav-btn" aria-label="Favorite listing">
+                        <span className="listing-fav-btn" aria-hidden="true">
                           <span className="fav-heart">♥</span>
-                        </button>
+                        </span>
                       </div>
                     </div>
 
@@ -249,7 +265,7 @@ export default function FeaturedProject({ project, onNavigateProject }) {
               View Landing Page <ExternalLink size={14} />
             </a>
             <a
-              href={project.links?.manual || '/assets/Dark Mode User manual.pdf'}
+              href={project.links?.manual || '/assets/CK/User manual.pdf'}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"

@@ -37,13 +37,15 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('theme-mg-trade', 'theme-pdpl-game');
-    if (projectId === 'mg-trade') {
+    root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game');
+    if (projectId === 'carkit') {
+      root.classList.add('theme-carkit');
+    } else if (projectId === 'mg-trade') {
       root.classList.add('theme-mg-trade');
     } else if (projectId === 'pdpl-game') {
       root.classList.add('theme-pdpl-game');
     }
-    return () => root.classList.remove('theme-mg-trade', 'theme-pdpl-game');
+    return () => root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game');
   }, [projectId]);
 
   useEffect(() => {
@@ -138,17 +140,19 @@ function App() {
   }, []);
 
   const navigateToProject = useCallback((id) => {
+    const proj = projects.find((p) => p.id === id);
+    if (!proj || proj.hasPage === false) return;
+
     const target = `/projects/${encodeURIComponent(id)}`;
     if (window.location.pathname === target) return;
 
-    const proj = projects.find((p) => p.id === id);
     const savedY = window.scrollY;
     runRouteTransition(
       {
         eyebrow: 'BUS_SWITCH // LOADING MODULE',
         label: proj ? proj.title : id.toUpperCase(),
         sublabel: proj ? `MOUNTING ${proj.badge || 'PROJECT GALLERY'}` : 'MOUNTING GALLERY...',
-        theme: id === 'mg-trade' || id === 'pdpl-game' ? id : null
+        theme: id === 'carkit' || id === 'mg-trade' || id === 'pdpl-game' ? id : null
       },
       () => {
         window.history.replaceState({ ...(window.history.state || {}), scrollY: savedY }, '');
