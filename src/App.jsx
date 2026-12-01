@@ -11,6 +11,7 @@ import ProjectPage from './components/ProjectPage';
 import RouteTransition from './components/RouteTransition';
 import CircuitTrace from './components/CircuitTrace';
 import SplashScreen from './components/SplashScreen';
+import ViceBackdrop from './components/ViceBackdrop';
 import { projects } from './data/projects';
 
 function parseProjectPath(pathname) {
@@ -21,6 +22,13 @@ function parseProjectPath(pathname) {
 function App() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
   const [activeSection, setActiveSection] = useState('hero');
+  const [viceMode, setViceMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('mmg_theme') === 'vice';
+    } catch {
+      return false;
+    }
+  });
   const [showSplash, setShowSplash] = useState(() => {
     if (parseProjectPath(window.location.pathname)) return false;
     try {
@@ -31,9 +39,44 @@ function App() {
   });
   const [transitionState, setTransitionState] = useState(null);
   const transitionTimersRef = useRef([]);
+  const viceTransitionTimerRef = useRef(0);
   const pendingScrollYRef = useRef(null);
 
   const projectId = parseProjectPath(currentPath);
+  const isViceActive = Boolean(viceMode && !projectId && !transitionState?.toProject);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('mmg_theme', viceMode ? 'vice' : 'default');
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [viceMode]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isViceActive) {
+      root.setAttribute('data-theme', 'vice');
+    } else {
+      root.removeAttribute('data-theme');
+      if (projectId || transitionState?.toProject) {
+        root.removeAttribute('data-vice-transitioning');
+      }
+    }
+  }, [isViceActive, projectId, transitionState]);
+
+  const handleToggleViceMode = useCallback(() => {
+    const root = document.documentElement;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      root.setAttribute('data-vice-transitioning', 'true');
+      if (viceTransitionTimerRef.current) window.clearTimeout(viceTransitionTimerRef.current);
+      viceTransitionTimerRef.current = window.setTimeout(() => {
+        root.removeAttribute('data-vice-transitioning');
+      }, 1300);
+    }
+    setViceMode((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -65,6 +108,8 @@ function App() {
 
     return () => {
       transitionTimersRef.current.forEach((t) => window.clearTimeout(t));
+      if (viceTransitionTimerRef.current) window.clearTimeout(viceTransitionTimerRef.current);
+      document.documentElement.removeAttribute('data-vice-transitioning');
       window.removeEventListener('popstate', handlePopState);
     };
   }, []);
@@ -152,6 +197,7 @@ function App() {
     const savedY = window.scrollY;
     runRouteTransition(
       {
+        toProject: true,
         eyebrow: 'BUS_SWITCH // LOADING MODULE',
         label: proj ? proj.title : id.toUpperCase(),
         sublabel: proj ? `MOUNTING ${proj.badge || 'PROJECT GALLERY'}` : 'MOUNTING GALLERY...',
@@ -254,11 +300,14 @@ function App() {
 
         {!showSplash && (
           <>
+            {!projectId && !transitionState?.toProject && <ViceBackdrop active={isViceActive} />}
             <Nav
               activeSection={activeSection}
               isProjectView={Boolean(projectId)}
               onNavigateSection={navigateToSection}
               onGoHome={() => navigateHome(false)}
+              viceMode={viceMode}
+              onToggleViceMode={handleToggleViceMode}
             />
 
             {projectId ? (

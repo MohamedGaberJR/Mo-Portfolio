@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ChipLogo from './ChipLogo';
 import './Nav.css';
 
-export default function Nav({ activeSection, isProjectView, onNavigateSection, onGoHome }) {
+export default function Nav({ activeSection, isProjectView, onNavigateSection, onGoHome, viceMode, onToggleViceMode }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -85,7 +85,7 @@ export default function Nav({ activeSection, isProjectView, onNavigateSection, o
 
   return (
     <>
-      {/* Top Header Bar — MMG logo + CV button, always at top */}
+      {/* Top Header Bar — MMG logo + Surprise theme button */}
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-container">
           <a
@@ -122,19 +122,54 @@ export default function Nav({ activeSection, isProjectView, onNavigateSection, o
             })}
           </div>
 
-          <div className="nav-actions">
-            <a
-              href="/assets/Mohamed Mohamed Gaber Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cv-btn"
-              title="Open Curriculum Vitae (PDF)"
-            >
-              <span className="pad-ring"></span>
-              <span className="pad-solder"></span>
-              <span className="cv-btn-text">CV</span>
-            </a>
-          </div>
+          {!isProjectView && (
+            <div className="nav-actions">
+              <button
+                type="button"
+                className={`vice-mode-btn ${viceMode ? 'is-active' : ''}`}
+                onClick={onToggleViceMode}
+                aria-pressed={Boolean(viceMode)}
+                aria-label={viceMode ? 'Return to default theme' : 'Activate surprise theme'}
+                title={viceMode ? 'Return to default theme' : 'Click for a surprise'}
+              >
+                {viceMode ? (
+                  <svg
+                    className="vice-palm-icon"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="15" cy="9" r="3" />
+                    <path d="M12 9c0-2.76-2.46-5-5.5-5C4.29 4 2.4 5.18 1.5 7c2.3 0 4.2.9 5.5 2.5" />
+                    <path d="M12 9c2.2-1.8 5.2-2.2 7.8-.7-1.6-1.9-4.1-3.3-6.8-3.3" />
+                    <path d="M12 9c-.6 4.4-.2 8.2 1.2 12" />
+                  </svg>
+                ) : (
+                  <svg
+                    className="vice-palm-icon"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z" />
+                  </svg>
+                )}
+                <span>{viceMode ? 'Default' : 'Surprise'}</span>
+              </button>
+            </div>
+          )}
         </div>
       </nav>
 

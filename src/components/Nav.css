@@ -164,66 +164,63 @@ html.theme-dynamic-showcase .navbar.scrolled {
   box-shadow: 0 0 6px var(--olive-signal-glow);
 }
 
-/* ===== CV Button ===== */
+/* ===== Actions + Theme Toggle Button ===== */
 .nav-actions {
   display: flex;
   align-items: center;
 }
 
-.cv-btn {
-  position: relative;
-  display: flex;
+.vice-mode-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  transition: all var(--transition-fast);
-}
-
-.pad-ring {
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--olive-primary);
-  border-radius: 50%;
-  transition: all var(--transition-fast);
-}
-
-.pad-solder {
-  position: absolute;
-  inset: 6px;
-  background-color: var(--bg-panel);
-  border: 1px dashed var(--olive-primary);
-  border-radius: 50%;
-  transition: all var(--transition-fast);
-}
-
-.cv-btn-text {
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--text-primary);
-  z-index: 1;
-  transition: color var(--transition-fast);
+  letter-spacing: 0.06em;
+  color: #FFE9D6;
+  background: rgba(18, 10, 36, 0.72);
+  border: 1px solid rgba(25, 227, 208, 0.4);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 250ms ease, box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.8s ease, background 0.8s ease, color 0.8s ease;
 }
 
-.cv-btn:hover {
-  transform: scale(1.08);
+.vice-mode-btn:hover {
+  color: #FFFFFF;
+  border-color: #FF2E88;
+  background: linear-gradient(90deg, rgba(255, 46, 136, 0.28), rgba(255, 122, 61, 0.24));
+  box-shadow: 0 0 18px rgba(255, 46, 136, 0.45);
+  transform: translateY(-2px);
 }
 
-.cv-btn:hover .pad-ring {
-  border-color: var(--olive-signal);
-  box-shadow: 0 0 16px var(--olive-signal-glow), 0 0 32px var(--olive-bright-glow);
+.vice-mode-btn.is-active {
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #FF2E88, #FF7A3D);
+  border-color: transparent;
+  text-shadow: 0 1px 3px rgba(18, 10, 36, 0.55);
+  box-shadow: 0 0 22px rgba(255, 46, 136, 0.65), 0 0 12px rgba(255, 122, 61, 0.4);
 }
 
-.cv-btn:hover .pad-solder {
-  background-color: var(--olive-signal);
-  border-style: solid;
-  border-color: var(--olive-signal);
+.vice-mode-btn:focus-visible {
+  outline: 2px solid #19E3D0;
+  outline-offset: 3px;
 }
 
-.cv-btn:hover .cv-btn-text {
-  color: var(--bg-base);
+.vice-palm-icon {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .vice-mode-btn {
+    height: 30px;
+    padding: 0 0.68rem;
+    font-size: 0.62rem;
+    gap: 0.32rem;
+  }
 }
 
 /* ============================================
@@ -250,7 +247,7 @@ html.theme-dynamic-showcase .navbar.scrolled {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  /* Scale down the top header MMG logo and CV button */
+  /* Scale down the top header MMG logo */
   .navbar .chip-package {
     width: 44px;
     height: 28px;
@@ -271,17 +268,6 @@ html.theme-dynamic-showcase .navbar.scrolled {
   .navbar .pin-right-1 { right: -4px; top: 4px; }
   .navbar .pin-right-2 { right: -4px; top: 11px; }
   .navbar .pin-right-3 { right: -4px; top: 18px; }
-
-  .cv-btn {
-    width: 32px;
-    height: 32px;
-  }
-  .pad-solder {
-    inset: 4px;
-  }
-  .cv-btn-text {
-    font-size: 0.6rem;
-  }
 }
 
 /* Each tab button */
