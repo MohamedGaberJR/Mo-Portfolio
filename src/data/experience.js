@@ -1,27 +1,29 @@
 export const experienceData = [
   {
     id: 'mg-trade',
-    role: 'IT & Operations Specialist',
-    company: 'M.G Trade',
+    role: 'IT & Digital Solutions Coordinator',
+    company: 'M.G Trade · Fresh Fruits & Vegetables Import/Export',
     period: 'Oct 2024 – Nov 2026',
-    type: 'IN-COMPANY // IT & OPERATIONS',
+    type: 'IN-COMPANY // IT & DIGITAL SOLUTIONS',
     projectId: 'mg-trade',
     summary:
-      'Combined web development and company-wide IT infrastructure management with accounting and HR operations support.',
+      'IT, digital systems, accounting, and HR support for a fresh fruits and vegetables import/export company — alongside building the company website.',
     highlights: [
       'Built a company portfolio website that attracted thousands of visitors.',
       'Set up, maintained, and troubleshot company computers, network, and printers.',
-      'Organized company data and managed regular file backups.',
+      'Organized company data and managed file backups.',
+      'Digitized company records and paperwork and built spreadsheet-based tracking systems for daily operations.',
+      'Set up online tools for the team.',
       'Handled accounting tasks: recorded invoices and payments, tracked shipment costs and balances, and prepared export paperwork.',
-      'Supported HR operations including hiring, onboarding, employee records, and staff scheduling and coordination.'
+      'Supported HR: hiring and onboarding, employee records, and staff scheduling and coordination.'
     ],
-    tags: ['Web Development', 'IT Support', 'Networking', 'Operations', 'Export Docs']
+    tags: ['Web Development', 'Digital Solutions', 'IT Support', 'Networking', 'Export Docs']
   },
   {
     id: 'gb-corp',
     role: 'Freelance Web Developer',
     company: 'GB Corp',
-    period: 'In Progress · Demo Preview',
+    period: 'Nov 2026 – Dec 2026',
     type: 'FREELANCE // FULL-STACK (WIP)',
     projectId: 'pdpl-game',
     summary:
@@ -37,7 +39,7 @@ export const experienceData = [
     id: 'freelance-portfolios',
     role: 'Freelance Web Development & UI/UX Design',
     company: 'Abshir Academy & Individual Clients',
-    period: 'Freelance',
+    period: 'Jan 2026 – Present',
     type: 'FREELANCE // UI/UX & WEB',
     projectId: 'uiux-portfolios',
     summary:

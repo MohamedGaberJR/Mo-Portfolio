@@ -1,64 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, ArrowDown } from 'lucide-react';
+import { smoothScrollTo } from '../utils/smoothScroll';
 import './Hero.css';
 
 export default function Hero() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const avatarRef = useRef(null);
-  const slideRafRef = useRef(0);
+  const cancelSlideRef = useRef(() => {});
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setPrefersReducedMotion(mediaQuery.matches);
-    return () => {
-      if (slideRafRef.current) window.cancelAnimationFrame(slideRafRef.current);
-    };
+    return () => cancelSlideRef.current();
   }, []);
 
   const handleSlowSlideTo = (e, sectionId, duration = 1400) => {
     e.preventDefault();
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
-    if (prefersReducedMotion) {
-      window.scrollTo({ top: targetY, behavior: 'auto' });
-      return;
-    }
-
-    if (slideRafRef.current) window.cancelAnimationFrame(slideRafRef.current);
-
-    const startY = window.scrollY;
-    const distance = targetY - startY;
-    const startTime = performance.now();
-
-    const stopSlide = () => {
-      if (slideRafRef.current) {
-        window.cancelAnimationFrame(slideRafRef.current);
-        slideRafRef.current = 0;
-      }
-      window.removeEventListener('wheel', stopSlide);
-      window.removeEventListener('touchstart', stopSlide);
-    };
-
-    window.addEventListener('wheel', stopSlide, { passive: true, once: true });
-    window.addEventListener('touchstart', stopSlide, { passive: true, once: true });
-
-    const step = (now) => {
-      const elapsed = now - startTime;
-      const t = Math.min(elapsed / duration, 1);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      window.scrollTo({ top: startY + distance * eased, behavior: 'auto' });
-
-      if (t < 1) {
-        slideRafRef.current = window.requestAnimationFrame(step);
-      } else {
-        stopSlide();
-      }
-    };
-
-    slideRafRef.current = window.requestAnimationFrame(step);
+    cancelSlideRef.current();
+    cancelSlideRef.current = smoothScrollTo(sectionId, duration);
   };
 
   const handleMouseMove = (e) => {
@@ -70,11 +30,15 @@ export default function Hero() {
     const y = e.clientY - rect.top - rect.height / 2;
     const normX = x / (rect.width / 2);
     const normY = y / (rect.height / 2);
-    const tiltX = -normY * 12;
-    const tiltY = normX * 12;
+    const tiltX = -normY * 8;
+    const tiltY = normX * 8;
+    const glowX = 50 + normX * 35;
+    const glowY = 50 + normY * 35;
 
     el.style.setProperty('--tilt-x', `${tiltX}deg`);
     el.style.setProperty('--tilt-y', `${tiltY}deg`);
+    el.style.setProperty('--glow-x', `${glowX}%`);
+    el.style.setProperty('--glow-y', `${glowY}%`);
   };
 
   const handleMouseLeave = () => {
@@ -82,6 +46,8 @@ export default function Hero() {
     if (!el) return;
     el.style.setProperty('--tilt-x', '0deg');
     el.style.setProperty('--tilt-y', '0deg');
+    el.style.setProperty('--glow-x', '50%');
+    el.style.setProperty('--glow-y', '18%');
   };
 
   return (
@@ -115,7 +81,7 @@ export default function Hero() {
             <p className="hero-subtitle">
               BIS graduate (GPA 3.89/4.0) from AAST Cairo, designing interfaces in{' '}
               <span className="highlight-signal">Figma</span> and building full-stack products with{' '}
-              <span className="highlight-crimson">React, Node.js, PHP &amp; Python</span>.
+              <span className="highlight-crimson">React, React Native, Node.js &amp; PHP</span>.
             </p>
 
             <div className="hero-actions">
@@ -126,26 +92,48 @@ export default function Hero() {
               >
                 View Work
               </a>
-              <a href="/assets/Mohamed Gaber CV.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
+              <a href="/assets/Mohamed Mohamed Gaber Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
             </div>
           </div>
 
-          {/* Right: Large circular profile image */}
+          {/* Right: Luminous Ring Circular Portrait */}
           <div className="hero-profile">
             <div
               className="hero-avatar-wrapper"
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
             >
-              <div className="avatar-orbit-ring"></div>
-              <div className="hero-avatar-bezel" ref={avatarRef}>
-                <img src="/assets/profile.jpeg" alt="Mohamed Mohamed Gaber" className="hero-avatar-img" />
-                <div className="hero-avatar-hud"></div>
+              <div className="hero-avatar-glow" aria-hidden="true"></div>
+              <div className="hero-portrait-tilt" ref={avatarRef}>
+                <svg className="hero-circle-arcs" viewBox="0 0 380 380" aria-hidden="true">
+                  <path
+                    className="hero-arc-primary"
+                    d="M 28 190 A 162 162 0 0 1 190 28"
+                    fill="none"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    className="hero-arc-secondary"
+                    d="M 352 190 A 162 162 0 0 1 190 352"
+                    fill="none"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+
+                <div className="hero-circle-outer">
+                  <div className="hero-circle-frame">
+                    <img
+                      src="/assets/profile.jpeg"
+                      alt="Mohamed Mohamed Gaber"
+                      className="hero-avatar-img"
+                    />
+                    <div className="hero-circle-sheen" aria-hidden="true"></div>
+                    <div className="hero-circle-glint" aria-hidden="true"></div>
+                  </div>
+                </div>
               </div>
-              <span className="avatar-node node-top"></span>
-              <span className="avatar-node node-right"></span>
-              <span className="avatar-node node-bottom"></span>
-              <span className="avatar-node node-left"></span>
             </div>
           </div>
         </motion.div>

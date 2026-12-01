@@ -253,13 +253,13 @@ section {
 
 .pcb-corner {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--olive-primary);
+  width: 16px;
+  height: 16px;
+  border-color: rgba(var(--olive-signal-rgb), 0.55);
   border-style: solid;
   pointer-events: none;
-  opacity: 0.55;
-  transition: border-color var(--transition-normal), opacity var(--transition-normal);
+  opacity: 0.75;
+  transition: border-color var(--transition-normal), opacity var(--transition-normal), filter var(--transition-normal);
   z-index: 5;
 }
 
@@ -267,33 +267,34 @@ section {
   top: 0;
   left: 0;
   border-width: 1.5px 0 0 1.5px;
-  border-top-left-radius: var(--border-radius-md);
+  border-top-left-radius: 11px;
 }
 
 .pcb-corner-tr {
   top: 0;
   right: 0;
   border-width: 1.5px 1.5px 0 0;
-  border-top-right-radius: var(--border-radius-md);
+  border-top-right-radius: 11px;
 }
 
 .pcb-corner-bl {
   bottom: 0;
   left: 0;
   border-width: 0 0 1.5px 1.5px;
-  border-bottom-left-radius: var(--border-radius-md);
+  border-bottom-left-radius: 11px;
 }
 
 .pcb-corner-br {
   bottom: 0;
   right: 0;
   border-width: 0 1.5px 1.5px 0;
-  border-bottom-right-radius: var(--border-radius-md);
+  border-bottom-right-radius: 11px;
 }
 
 .pcb-corners:hover .pcb-corner {
   border-color: var(--olive-signal);
-  opacity: 0.9;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--olive-signal-glow));
 }
 
 /* Reduced Motion Override */

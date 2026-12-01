@@ -21,7 +21,7 @@ import './About.css';
                 Recent <strong>Business Information Systems (BIS)</strong> graduate (GPA 3.89/4.0) from the Arab Academy for Science, Technology &amp; Maritime Transport (AAST Cairo), seeking an entry-level role in <strong>full-stack development</strong> or <strong>UI/UX design</strong>.
               </p>
               <p className="bio-paragraph">
-                I design interfaces in <strong>Figma</strong> and <strong>Canva</strong>, then build them end to end with <strong>React</strong>, <strong>React Native</strong>, <strong>Node.js</strong>, <strong>PHP</strong>, <strong>Python</strong>, and <strong>SQL/MySQL</strong> — backed by hands-on experience from UX and system analysis through to working features, freelance client launches, and in-company IT operations.
+                I design interfaces in <strong>Figma</strong> and <strong>Canva</strong>, then build them end to end with <strong>React</strong>, <strong>React Native</strong>, <strong>Node.js</strong>, <strong>PHP</strong>, and <strong>SQL/MySQL</strong> — backed by hands-on experience from UX and system analysis through to working features, freelance client launches, and in-company IT &amp; digital solutions work.
               </p>
 
               <div className="about-credentials">

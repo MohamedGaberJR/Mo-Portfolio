@@ -1,9 +1,337 @@
-import React from 'react';
-import { CheckSquare, ExternalLink, FileText, Smartphone, Star, MapPin, Calendar, Compass, Search, PlusCircle, User, Car, Wrench, Key, Shield, Images } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import {
+  Activity,
+  ArrowUpRight,
+  BarChart3,
+  Calendar,
+  Car,
+  CheckSquare,
+  Compass,
+  ExternalLink,
+  FileText,
+  Images,
+  Package,
+  ShieldCheck,
+  ShoppingCart,
+  Sparkles,
+  TrendingUp,
+  User,
+  Wrench
+} from 'lucide-react';
 import './FeaturedProject.css';
 
+const ROLE_PHONES = [
+  {
+    id: 'customer',
+    label: 'Customer',
+    title: 'CarKit',
+    subtitle: 'CUSTOMER VIEW',
+    status: '24/7 LIVE',
+    footerTag: 'CUSTOMER VIEW',
+    caption: 'Parts, Rescue & Upgrades',
+    accent: '#d946b8',
+    accentRgb: '217, 70, 184',
+    bezelBg: 'linear-gradient(160deg, #270b38 0%, #0d0318 65%, #070110 100%)',
+    screenBg: 'linear-gradient(180deg, #130424 0%, #090212 100%)',
+    cardBg: 'rgba(34, 9, 58, 0.72)'
+  },
+  {
+    id: 'provider',
+    label: 'Provider',
+    title: 'CarKit',
+    subtitle: 'PROVIDER VIEW',
+    status: 'ONLINE',
+    footerTag: 'PROVIDER VIEW',
+    caption: 'Bookings, Teams & KPIs',
+    accent: '#10b981',
+    accentRgb: '16, 185, 129',
+    bezelBg: 'linear-gradient(160deg, #0b3327 0%, #041611 65%, #020b08 100%)',
+    screenBg: 'linear-gradient(180deg, #062119 0%, #03110d 100%)',
+    cardBg: 'rgba(10, 44, 34, 0.72)'
+  },
+  {
+    id: 'vendor',
+    label: 'Vendor',
+    title: 'CarKit',
+    subtitle: 'VENDOR VIEW',
+    status: 'SYNCED',
+    footerTag: 'VENDOR VIEW',
+    caption: 'Inventory, Orders & Sales',
+    accent: '#38bdf8',
+    accentRgb: '56, 189, 248',
+    bezelBg: 'linear-gradient(160deg, #0d2552 0%, #051128 65%, #020814 100%)',
+    screenBg: 'linear-gradient(180deg, #071936 0%, #040d1f 100%)',
+    cardBg: 'rgba(13, 35, 74, 0.72)'
+  }
+];
+
+const PIPELINE_STEPS = [
+  { num: '01', label: '50+ UI/UX' },
+  { num: '02', label: 'Applied Admin Web' },
+  { num: '03', label: '1 App · 3 Role Views' },
+  { num: '04', label: 'Team Docs' }
+];
+
+function RoleMockupScreen({ role }) {
+  if (role.id === 'customer') {
+    return (
+      <div className="ck-mock-body">
+        <div className="ck-mock-banner">
+          <div className="ck-mock-banner-top">
+            <span className="ck-mock-eyebrow">ROADSIDE RESCUE</span>
+            <span className="ck-mock-pill">24/7</span>
+          </div>
+          <svg viewBox="0 0 180 54" className="ck-mock-car-svg" aria-hidden="true">
+            <line x1="8" y1="46" x2="172" y2="46" stroke="rgba(217, 70, 184, 0.25)" strokeWidth="1" strokeDasharray="5 3" />
+            <path
+              d="M 24 37 Q 31 24, 48 21 L 74 20 Q 86 11, 108 13 L 136 18 Q 154 21, 160 32 L 160 40 Q 152 43, 140 43 L 38 43 Q 27 43, 24 37 Z"
+              fill="rgba(217, 70, 184, 0.14)"
+              stroke="#d946b8"
+              strokeWidth="1.5"
+            />
+            <circle cx="52" cy="41" r="7.5" fill="#0d0318" stroke="#e8ddf7" strokeWidth="1.2" />
+            <circle cx="134" cy="41" r="7.5" fill="#0d0318" stroke="#e8ddf7" strokeWidth="1.2" />
+          </svg>
+        </div>
+
+        <div className="ck-mock-quick-row">
+          <div className="ck-mock-quick-btn">
+            <Car size={11} />
+            <span>Parts</span>
+          </div>
+          <div className="ck-mock-quick-btn">
+            <Wrench size={11} />
+            <span>Service</span>
+          </div>
+          <div className="ck-mock-quick-btn">
+            <Sparkles size={11} />
+            <span>Upgrade</span>
+          </div>
+        </div>
+
+        <div className="ck-mock-card">
+          <div className="ck-mock-card-row">
+            <span className="ck-mock-card-title">Ceramic Brake Kit</span>
+            <span className="ck-mock-badge">OEM</span>
+          </div>
+          <div className="ck-mock-card-sub">
+            <span>EGP 3,100</span>
+            <ShoppingCart size={10} />
+          </div>
+        </div>
+
+        <div className="ck-mock-nav">
+          <Compass size={11} className="is-lit" />
+          <Wrench size={11} />
+          <ShoppingCart size={11} />
+          <User size={11} />
+        </div>
+      </div>
+    );
+  }
+
+  if (role.id === 'provider') {
+    return (
+      <div className="ck-mock-body">
+        <div className="ck-mock-banner">
+          <div className="ck-mock-banner-top">
+            <span className="ck-mock-eyebrow">BOOKING GROWTH</span>
+            <span className="ck-mock-pill">+34%</span>
+          </div>
+          <svg viewBox="0 0 180 54" className="ck-mock-chart-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ck-prov-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 10 44 C 35 42, 48 28, 72 30 C 96 32, 112 16, 136 18 C 150 19, 162 10, 172 8 L 172 50 L 10 50 Z"
+              fill="url(#ck-prov-area)"
+            />
+            <path
+              d="M 10 44 C 35 42, 48 28, 72 30 C 96 32, 112 16, 136 18 C 150 19, 162 10, 172 8"
+              fill="none"
+              stroke="#10b981"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="172" cy="8" r="3" fill="#6ee7b7" />
+          </svg>
+        </div>
+
+        <div className="ck-mock-kpi-row">
+          <div className="ck-mock-kpi">
+            <strong>28</strong>
+            <span>Jobs</span>
+          </div>
+          <div className="ck-mock-kpi">
+            <strong>4.9</strong>
+            <span>Rating</span>
+          </div>
+          <div className="ck-mock-kpi">
+            <strong>6</strong>
+            <span>Crew</span>
+          </div>
+        </div>
+
+        <div className="ck-mock-card">
+          <div className="ck-mock-card-row">
+            <span className="ck-mock-card-title">Roadside Oil &amp; Tire</span>
+            <span className="ck-mock-badge">ACTIVE</span>
+          </div>
+          <div className="ck-mock-card-sub">
+            <span>Crew #04 Dispatched</span>
+            <Activity size={10} />
+          </div>
+        </div>
+
+        <div className="ck-mock-nav">
+          <Activity size={11} className="is-lit" />
+          <Wrench size={11} />
+          <Calendar size={11} />
+          <ShieldCheck size={11} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ck-mock-body">
+      <div className="ck-mock-banner">
+        <div className="ck-mock-banner-top">
+          <span className="ck-mock-eyebrow">MONTHLY REVENUE</span>
+          <span className="ck-mock-pill">+22%</span>
+        </div>
+        <div className="ck-mock-revenue">EGP 11,230</div>
+        <div className="ck-mock-bars" aria-hidden="true">
+          <span style={{ height: '42%' }} />
+          <span style={{ height: '65%' }} />
+          <span style={{ height: '54%' }} />
+          <span style={{ height: '82%' }} />
+          <span style={{ height: '70%' }} />
+          <span className="is-peak" style={{ height: '96%' }} />
+        </div>
+      </div>
+
+      <div className="ck-mock-card">
+        <div className="ck-mock-card-row">
+          <span className="ck-mock-card-title">Air Filter Pro</span>
+          <span className="ck-mock-badge">IN STOCK</span>
+        </div>
+        <div className="ck-mock-card-sub">
+          <span>24 Units · Auto Sync</span>
+          <Package size={10} />
+        </div>
+      </div>
+
+      <div className="ck-mock-card">
+        <div className="ck-mock-card-row">
+          <span className="ck-mock-card-title">Order #CK-408</span>
+          <span className="ck-mock-badge">SHIPPED</span>
+        </div>
+        <div className="ck-mock-card-sub">
+          <span>EGP 2,450</span>
+          <TrendingUp size={10} />
+        </div>
+      </div>
+
+      <div className="ck-mock-nav">
+        <BarChart3 size={11} className="is-lit" />
+        <Package size={11} />
+        <ShoppingCart size={11} />
+        <User size={11} />
+      </div>
+    </div>
+  );
+}
+
 export default function FeaturedProject({ project, onNavigateProject }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStateRef = useRef({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    dx: 0,
+    didDrag: false
+  });
+
   if (!project) return null;
+
+  const activeRole = ROLE_PHONES[activeIndex];
+
+  const getSlotClass = (idx) => {
+    const diff = (idx - activeIndex + ROLE_PHONES.length) % ROLE_PHONES.length;
+    if (diff === 0) return 'is-front';
+    if (diff === 1) return 'is-right';
+    return 'is-left';
+  };
+
+  const handleStagePointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      dx: 0,
+      didDrag: false
+    };
+  };
+
+  const handleStagePointerMove = (e) => {
+    const state = dragStateRef.current;
+    if (!state.active || state.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - state.startX;
+    const dy = e.clientY - state.startY;
+    state.dx = dx;
+
+    if (!state.didDrag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      state.didDrag = true;
+      setIsDragging(true);
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+
+    if (state.didDrag) {
+      const clamped = Math.max(-44, Math.min(44, dx * 0.45));
+      setDragOffsetX(clamped);
+    }
+  };
+
+  const handleStagePointerEnd = (e) => {
+    const state = dragStateRef.current;
+    if (!state.active || state.pointerId !== e.pointerId) return;
+
+    const { dx, didDrag } = state;
+    state.active = false;
+    state.pointerId = null;
+    setIsDragging(false);
+    setDragOffsetX(0);
+
+    if (didDrag) {
+      if (dx <= -32) {
+        setActiveIndex((prev) => (prev + 1) % ROLE_PHONES.length);
+      } else if (dx >= 32) {
+        setActiveIndex((prev) => (prev - 1 + ROLE_PHONES.length) % ROLE_PHONES.length);
+      }
+      window.setTimeout(() => {
+        dragStateRef.current.didDrag = false;
+      }, 60);
+    }
+  };
+
+  const handlePhoneClick = (idx) => {
+    if (dragStateRef.current.didDrag) return;
+    if (idx === activeIndex) {
+      onNavigateProject?.(project.id);
+    } else {
+      setActiveIndex(idx);
+    }
+  };
 
   return (
     <div className="featured-project-container">
@@ -11,214 +339,115 @@ export default function FeaturedProject({ project, onNavigateProject }) {
       <div className="trace-anchor" data-id="work" id="anchor-work"></div>
 
       <div className="featured-grid">
-        {/* Visual Mockup — Premium iPhone-style phone frame */}
-        <div className="featured-visual">
-          <div className="phone-wrapper">
-            {/* Ambient glow behind the phone */}
-            <div className="phone-ambient-glow"></div>
+        {/* Left: Interactive 3D Fanned Tri-Phone Mockup Stage */}
+        <div
+          className="featured-visual"
+          style={{
+            '--ck-active-accent': activeRole.accent,
+            '--ck-active-rgb': activeRole.accentRgb,
+            '--ck-drag-x': `${dragOffsetX}px`
+          }}
+        >
+          <div
+            className={`ck-fan-stage ${isDragging ? 'is-dragging' : ''}`}
+            onPointerDown={handleStagePointerDown}
+            onPointerMove={handleStagePointerMove}
+            onPointerUp={handleStagePointerEnd}
+            onPointerCancel={handleStagePointerEnd}
+          >
+            <div className="ck-stage-spotlight" aria-hidden="true" />
 
-            <div
-              className={`phone-mockup ${onNavigateProject ? 'phone-mockup--interactive' : ''}`}
-              onClick={onNavigateProject ? () => onNavigateProject(project.id) : undefined}
-              role={onNavigateProject ? 'button' : undefined}
-              tabIndex={onNavigateProject ? 0 : undefined}
-              aria-label={onNavigateProject ? `Open ${project.title} project page and gallery` : undefined}
-              onKeyDown={
-                onNavigateProject
-                  ? (e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onNavigateProject(project.id);
-                      }
-                    }
-                  : undefined
-              }
-            >
-              {/* Dynamic Island */}
-              <div className="phone-island">
-                <span className="island-camera"></span>
-              </div>
+            {ROLE_PHONES.map((role, idx) => {
+              const slotClass = getSlotClass(idx);
+              const isFront = slotClass === 'is-front';
 
-              <div className="phone-bezel">
-                <div className="phone-screen">
-                  {/* Status bar */}
-                  <div className="screen-statusbar">
-                    <span className="statusbar-time">9:41</span>
-                    <div className="statusbar-icons">
-                      <svg width="15" height="10" viewBox="0 0 15 10" fill="none">
-                        <rect x="0" y="6" width="3" height="4" rx="0.5" fill="var(--olive-signal)" opacity="0.4" />
-                        <rect x="4" y="4" width="3" height="6" rx="0.5" fill="var(--olive-signal)" opacity="0.6" />
-                        <rect x="8" y="2" width="3" height="8" rx="0.5" fill="var(--olive-signal)" opacity="0.8" />
-                        <rect x="12" y="0" width="3" height="10" rx="0.5" fill="var(--olive-signal)" />
-                      </svg>
-                      <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
-                        <rect x="0.5" y="0.5" width="16" height="9" rx="2" stroke="var(--olive-signal)" strokeWidth="0.8" />
-                        <rect x="17" y="3" width="2" height="4" rx="0.5" fill="var(--olive-signal)" opacity="0.4" />
-                        <rect x="2" y="2" width="12" height="6" rx="1" fill="var(--olive-signal)" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* App navigation header */}
-                  <div className="screen-app-header">
-                    <div className="app-header-left">
-                      <Smartphone size={14} className="app-icon" strokeWidth={2.5} />
-                      <div className="app-title-group">
-                        <span className="app-title">CarKit</span>
-                        <span className="app-subtitle">EGYPT MARKET</span>
-                      </div>
-                    </div>
-                    <div className="app-header-right">
-                      <span className="app-badge">
-                        <span className="badge-glow-dot" /> LIVE
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Screen content */}
-                  <div className="screen-content">
-                    {/* Search bar widget */}
-                    <div className="mock-search-bar">
-                      <Search size={10} className="search-icon" />
-                      <span className="search-placeholder">Search cars, services...</span>
+              return (
+                <button
+                  key={role.id}
+                  type="button"
+                  className={`ck-fan-phone ${slotClass}`}
+                  style={{
+                    '--phone-accent': role.accent,
+                    '--phone-rgb': role.accentRgb,
+                    '--phone-bezel': role.bezelBg,
+                    '--phone-screen': role.screenBg,
+                    '--phone-card': role.cardBg,
+                    '--float-delay': `${idx * -1.4}s`
+                  }}
+                  onClick={() => handlePhoneClick(idx)}
+                  aria-label={
+                    isFront
+                      ? `Open ${project.title} project page and gallery`
+                      : `Preview ${role.label} app view`
+                  }
+                >
+                  <div className="ck-fan-float">
+                    <div className="ck-fan-island">
+                      <span className="ck-fan-camera" />
                     </div>
 
-                    {/* Car Showcase with Cyber grid background */}
-                    <div className="app-hero-banner">
-                      <div className="banner-grid-overlay" />
-                      <svg viewBox="0 0 200 80" className="car-svg-hero">
-                        {/* Road line */}
-                        <line x1="0" y1="68" x2="200" y2="68" stroke="rgba(var(--olive-signal-rgb), 0.25)" strokeWidth="1" strokeDasharray="6 3"/>
-                        {/* Car body path (Pulsing glowing line) */}
-                        <path d="M 30 52 Q 38 36, 56 32 L 82 32 Q 94 22, 114 24 L 145 29 Q 167 32, 175 44 L 175 56 Q 168 60, 156 60 L 45 60 Q 34 60, 30 52 Z" fill="rgba(var(--olive-signal-rgb), 0.03)" stroke="var(--olive-signal)" strokeWidth="1.5" strokeLinejoin="round" className="car-body-pulse"/>
-                        {/* Front wheels */}
-                        <circle cx="60" cy="56" r="10" fill="#0b0217" stroke="var(--olive-signal)" strokeWidth="1.2"/>
-                        <circle cx="60" cy="56" r="5" fill="none" stroke="var(--olive-signal)" strokeWidth="0.6" strokeDasharray="2 2"/>
-                        {/* Rear wheels */}
-                        <circle cx="148" cy="56" r="10" fill="#0b0217" stroke="var(--olive-signal)" strokeWidth="1.2"/>
-                        <circle cx="148" cy="56" r="5" fill="none" stroke="var(--olive-signal)" strokeWidth="0.6" strokeDasharray="2 2"/>
-                        {/* Headlight beam */}
-                        <polygon points="170,44 195,38 195,54" fill="url(#beam-gradient)" opacity="0.15" />
-                        <ellipse cx="170" cy="46" rx="3" ry="2" fill="var(--olive-bright)" />
-                        {/* Tail light */}
-                        <ellipse cx="35" cy="48" rx="2" ry="1.5" fill="var(--crimson-accent)" />
-                        
-                        {/* SVG Gradients */}
-                        <defs>
-                          <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="var(--olive-signal)" />
-                            <stop offset="100%" stopColor="transparent" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                      <div className="banner-overlay">
-                        <span className="banner-tag">FEATURED ENGINE</span>
-                      </div>
-                    </div>
-
-                    {/* Quick services row */}
-                    <div className="mock-services-grid">
-                      <div className="service-pill">
-                        <span className="service-icon"><Car size={10} /></span>
-                        <span>Buy</span>
-                      </div>
-                      <div className="service-pill">
-                        <span className="service-icon"><Wrench size={10} /></span>
-                        <span>Repair</span>
-                      </div>
-                      <div className="service-pill">
-                        <span className="service-icon"><Key size={10} /></span>
-                        <span>Rent</span>
-                      </div>
-                      <div className="service-pill">
-                        <span className="service-icon"><Shield size={10} /></span>
-                        <span>Secure</span>
-                      </div>
-                    </div>
-
-                    {/* Car details card (Premium glassmorphic look) */}
-                    <div className="mock-listing-card">
-                      <div className="listing-header">
-                        <div>
-                          <div className="listing-title">Hyundai Elantra AD</div>
-                          <div className="listing-meta">
-                            <span className="meta-pill"><MapPin size={8} /> Cairo</span>
-                            <span className="meta-pill"><Calendar size={8} /> 2021</span>
-                            <span className="meta-pill">85k km</span>
-                          </div>
-                        </div>
-                        <span className="listing-status">
-                          <span className="status-pulse-dot" /> Active
+                    <div className="ck-fan-bezel">
+                      <div className="ck-mock-statusbar">
+                        <span>9:41</span>
+                        <span className="ck-mock-signal-bars">
+                          <i /><i /><i />
                         </span>
                       </div>
-                      <div className="listing-price-row">
-                        <span className="listing-price">EGP 920,000</span>
-                        <span className="listing-fav-btn" aria-hidden="true">
-                          <span className="fav-heart">♥</span>
-                        </span>
-                      </div>
-                    </div>
 
-                    {/* Quick stats (Glassmorphic stats with visual gauges) */}
-                    <div className="mock-stats-grid">
-                      <div className="stat-card">
-                        <span className="stat-value">98%</span>
-                        <span className="stat-name">UI Sync</span>
-                        <div className="stat-progress-bar">
-                          <div className="stat-progress-fill" style={{ width: '98%' }} />
+                      <div className="ck-mock-apphead">
+                        <div className="ck-mock-app-titles">
+                          <strong>{role.title}</strong>
+                          <span>{role.subtitle}</span>
                         </div>
+                        <span className="ck-mock-live">{role.status}</span>
                       </div>
-                      <div className="stat-card">
-                        <span className="stat-value">32+</span>
-                        <span className="stat-name">Screens</span>
-                        <div className="stat-indicator-ticks">
-                          <span className="tick active" /><span className="tick active" /><span className="tick active" /><span className="tick" />
-                        </div>
-                      </div>
-                      <div className="stat-card rating-card">
-                        <span className="stat-value"><Star size={10} className="star-icon-inline" fill="var(--crimson-accent)" /> 4.8</span>
-                        <span className="stat-name">Rating</span>
-                        <div className="stat-progress-bar rating-bar">
-                          <div className="stat-progress-fill rating-fill" style={{ width: '96%' }} />
-                        </div>
-                      </div>
-                    </div>
 
-                    {/* Bottom tab bar (Premium styling with Lucide icons) */}
-                    <div className="mock-tab-bar">
-                      <div className="tab-item active">
-                        <Compass size={13} />
-                        <span>Discover</span>
-                      </div>
-                      <div className="tab-item">
-                        <Search size={13} />
-                        <span>Search</span>
-                      </div>
-                      <div className="tab-item">
-                        <PlusCircle size={13} />
-                        <span>List Car</span>
-                      </div>
-                      <div className="tab-item">
-                        <User size={13} />
-                        <span>Account</span>
-                      </div>
+                      <RoleMockupScreen role={role} />
+
+                      {isFront && (
+                        <div className="ck-fan-footer-bar">
+                          <span className="ck-fan-caption">{role.caption}</span>
+                          <span className="ck-fan-open-chip">
+                            <ArrowUpRight size={11} />
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
+                </button>
+              );
+            })}
+          </div>
 
-                  {/* Home indicator */}
-                  <div className="home-indicator-bar">
-                    <div className="home-indicator"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Glass reflection */}
-              <div className="phone-reflection"></div>
+          {/* Minimalist Interactive Control Strip */}
+          <div className="ck-stage-controls">
+            <div className="ck-role-switcher" role="tablist" aria-label="Select CarKit mobile app role">
+              {ROLE_PHONES.map((role, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`ck-role-tab ${isSelected ? 'is-active' : ''}`}
+                    style={{
+                      '--tab-accent': role.accent,
+                      '--tab-rgb': role.accentRgb
+                    }}
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    <span className="ck-role-dot" />
+                    <span>{role.label}</span>
+                  </button>
+                );
+              })}
             </div>
+            <span className="ck-stage-hint">Swipe or drag screens to slide between views · Tap front phone for gallery</span>
           </div>
         </div>
 
-        {/* Project details card */}
+        {/* Right: Clean Editorial Story + 4-Stage Pipeline */}
         <div className="featured-info">
           <div className="featured-header-row">
             <span className="eyebrow-featured">FEATURED SYSTEM CHIP</span>
@@ -229,8 +458,22 @@ export default function FeaturedProject({ project, onNavigateProject }) {
               </span>
             )}
           </div>
+
           <h3 className="project-title">{project.title}</h3>
           <h4 className="project-subtitle">{project.subtitle}</h4>
+
+          {/* Sleek Minimal 4-Stage Build Pipeline */}
+          <div className="ck-pipeline-strip" aria-label="CarKit build stages">
+            {PIPELINE_STEPS.map((step, i) => (
+              <React.Fragment key={step.num}>
+                <div className="ck-pipeline-node">
+                  <span className="ck-pipe-num">{step.num}</span>
+                  <span className="ck-pipe-label">{step.label}</span>
+                </div>
+                {i < PIPELINE_STEPS.length - 1 && <span className="ck-pipe-line" aria-hidden="true" />}
+              </React.Fragment>
+            ))}
+          </div>
 
           <div className="role-badge">
             <span className="role-label">ROLE:</span>
@@ -270,7 +513,7 @@ export default function FeaturedProject({ project, onNavigateProject }) {
               rel="noopener noreferrer"
               className="btn btn-secondary"
             >
-              View Landing Page <ExternalLink size={14} />
+              Public Landing Site <ExternalLink size={14} />
             </a>
             <a
               href={project.links?.manual || '/assets/CK/User manual.pdf'}

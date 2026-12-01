@@ -65,18 +65,35 @@
 
 .exp-card {
   position: relative;
-  background-color: var(--bg-panel);
+  background: linear-gradient(180deg, var(--bg-panel), rgba(5, 7, 4, 0.85));
   border: 1px solid rgba(223, 35, 44, 0.22);
-  border-radius: var(--border-radius-md);
-  padding: 1.5rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: var(--panel-shadow);
   transition: border-color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
 }
 
 .exp-card:hover {
   border-color: rgba(223, 35, 44, 0.5);
-  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.45), 0 0 24px rgba(223, 35, 44, 0.1);
+  box-shadow: var(--panel-shadow-lg), 0 0 24px rgba(223, 35, 44, 0.1);
   transform: translateY(-2px);
+}
+
+.exp-frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background-color: rgba(223, 35, 44, 0.08);
+  border-bottom: 1px solid rgba(223, 35, 44, 0.2);
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+.exp-card-body {
+  padding: 1.25rem 1.5rem 1.45rem;
 }
 
 .exp-node-marker {

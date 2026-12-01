@@ -14,7 +14,7 @@ export default function Experience({ onNavigateProject }) {
           <span className="eyebrow-crimson">02 // EXPERIENCE LOGS</span>
           <h2 className="section-title title-crimson">Experience &amp; Training</h2>
           <p className="experience-intro">
-            Hands-on roles spanning in-company IT &amp; operations, end-to-end freelance full-stack builds, Figma-first client web design, and structured banking training.
+            Hands-on roles spanning in-company IT &amp; digital solutions, end-to-end freelance full-stack builds, Figma-first client web design, and structured banking training.
           </p>
         </ScrollReveal>
 
@@ -26,51 +26,53 @@ export default function Experience({ onNavigateProject }) {
                   <span className="exp-node-dot" />
                 </div>
 
-                <div className="exp-card-header">
-                  <div className="exp-header-meta">
-                    <span className="exp-type-badge">{exp.type}</span>
-                    <span className="exp-period">
-                      <Calendar size={12} />
-                      {exp.period}
-                    </span>
-                  </div>
-
-                  <h3 className="exp-role">{exp.role}</h3>
-                  <div className="exp-company">
-                    <Building2 size={14} />
-                    <span>{exp.company}</span>
-                  </div>
+                <div className="exp-frame-bar">
+                  <span className="exp-type-badge">{exp.type}</span>
+                  <span className="exp-period">
+                    <Calendar size={12} />
+                    {exp.period}
+                  </span>
                 </div>
 
-                <p className="exp-summary">{exp.summary}</p>
-
-                <ul className="exp-highlights">
-                  {exp.highlights.map((item, hIdx) => (
-                    <li key={hIdx} className="exp-highlight-item">
-                      <CheckCircle2 size={14} className="exp-check-icon" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="exp-footer">
-                  <div className="exp-tags">
-                    {exp.tags.map((tag) => (
-                      <span key={tag} className="exp-tag">{tag}</span>
-                    ))}
+                <div className="exp-card-body">
+                  <div className="exp-card-header">
+                    <h3 className="exp-role">{exp.role}</h3>
+                    <div className="exp-company">
+                      <Building2 size={14} />
+                      <span>{exp.company}</span>
+                    </div>
                   </div>
 
-                  {exp.projectId && onNavigateProject && (
-                    <button
-                      type="button"
-                      className="exp-project-link"
-                      onClick={() => onNavigateProject(exp.projectId)}
-                    >
-                      <Briefcase size={13} />
-                      <span>{exp.projectLinkLabel || 'Inspect Project & Photos'}</span>
-                      <ArrowUpRight size={14} />
-                    </button>
-                  )}
+                  <p className="exp-summary">{exp.summary}</p>
+
+                  <ul className="exp-highlights">
+                    {exp.highlights.map((item, hIdx) => (
+                      <li key={hIdx} className="exp-highlight-item">
+                        <CheckCircle2 size={14} className="exp-check-icon" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="exp-footer">
+                    <div className="exp-tags">
+                      {exp.tags.map((tag) => (
+                        <span key={tag} className="exp-tag">{tag}</span>
+                      ))}
+                    </div>
+
+                    {exp.projectId && onNavigateProject && (
+                      <button
+                        type="button"
+                        className="exp-project-link"
+                        onClick={() => onNavigateProject(exp.projectId)}
+                      >
+                        <Briefcase size={13} />
+                        <span>{exp.projectLinkLabel || 'Inspect Project & Photos'}</span>
+                        <ArrowUpRight size={14} />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </article>
             </ScrollReveal>

@@ -186,7 +186,7 @@
   flex-wrap: wrap;
 }
 
-/* ===== Large Profile Image (Right Column) ===== */
+/* ===== Luminous Halo Circular Portrait (Right Column) ===== */
 .hero-profile {
   display: flex;
   justify-content: center;
@@ -205,80 +205,134 @@
 
 .hero-avatar-wrapper {
   position: relative;
-  width: 220px;
-  height: 220px;
-  perspective: 1000px;
+  width: 268px;
+  height: 268px;
+  perspective: 1100px;
 }
 
 @media (min-width: 768px) {
-  .hero-avatar-wrapper {
-    width: 300px;
-    height: 300px;
-  }
-}
-
-@media (min-width: 1200px) {
   .hero-avatar-wrapper {
     width: 340px;
     height: 340px;
   }
 }
 
-/* Outer decorative orbit ring */
-.avatar-orbit-ring {
-  position: absolute;
-  inset: -16px;
-  border-radius: 50%;
-  border: 1px dashed rgba(var(--olive-signal-rgb), 0.3);
-  animation: orbit-spin 40s linear infinite;
-}
-
-/* Second orbit ring for depth */
-.avatar-orbit-ring::after {
-  content: '';
-  position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--olive-signal-rgb), 0.08);
-  animation: orbit-spin 60s linear infinite reverse;
-}
-
-@keyframes orbit-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
+@media (min-width: 1200px) {
+  .hero-avatar-wrapper {
+    width: 405px;
+    height: 405px;
   }
 }
 
-.hero-avatar-bezel {
+.hero-avatar-glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(var(--olive-signal-rgb), 0.28), transparent 55%),
+    radial-gradient(circle at 72% 72%, rgba(223, 35, 44, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(var(--olive-bright-rgb), 0.12), transparent 68%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.hero-avatar-wrapper:hover .hero-avatar-glow {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.hero-portrait-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Twin sculpted corner arcs matching portfolio olive + crimson palette */
+.hero-circle-arcs {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+  z-index: 3;
+  transition: transform var(--transition-normal), filter var(--transition-normal);
+}
+
+.hero-arc-primary {
+  stroke: var(--olive-signal);
+  opacity: 0.78;
+  filter: drop-shadow(0 0 8px var(--olive-signal-glow));
+  transition: opacity var(--transition-normal), stroke-width var(--transition-fast);
+}
+
+.hero-arc-secondary {
+  stroke: var(--crimson-accent);
+  opacity: 0.72;
+  filter: drop-shadow(0 0 8px var(--crimson-accent-glow));
+  transition: opacity var(--transition-normal), stroke-width var(--transition-fast);
+}
+
+.hero-avatar-wrapper:hover .hero-circle-arcs {
+  transform: scale(1.025);
+}
+
+.hero-avatar-wrapper:hover .hero-arc-primary,
+.hero-avatar-wrapper:hover .hero-arc-secondary {
+  opacity: 1;
+}
+
+/* Sculpted obsidian outer recessed bezel */
+.hero-circle-outer {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 3px solid var(--olive-primary);
-  padding: 6px;
-  background-color: var(--bg-panel);
-  overflow: hidden;
+  padding: 9px;
+  background: linear-gradient(
+    145deg,
+    rgba(var(--olive-signal-rgb), 0.24) 0%,
+    rgba(12, 14, 11, 0.96) 45%,
+    rgba(223, 35, 44, 0.2) 100%
+  );
+  border: 1px solid rgba(var(--olive-signal-rgb), 0.28);
   box-shadow:
-    0 0 50px rgba(0, 0, 0, 0.6),
-    0 0 0 1px var(--border-subtle),
-    0 0 30px rgba(var(--olive-signal-rgb), 0.04),
-    inset 0 0 20px rgba(var(--olive-signal-rgb), 0.04);
-  transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), border-color var(--transition-normal), box-shadow var(--transition-normal);
+    0 26px 60px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(var(--olive-signal-rgb), 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.hero-avatar-bezel:hover {
-  border-color: var(--olive-signal);
+.hero-avatar-wrapper:hover .hero-circle-outer {
+  border-color: rgba(var(--olive-signal-rgb), 0.55);
   box-shadow:
-    0 0 40px var(--olive-signal-glow),
-    0 0 80px rgba(var(--olive-signal-rgb), 0.06),
-    0 0 0 1px rgba(var(--olive-signal-rgb), 0.3);
-  transform: scale(1.03) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    0 30px 68px rgba(0, 0, 0, 0.85),
+    0 0 38px rgba(var(--olive-signal-rgb), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.hero-circle-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #040604;
+  border: 1.5px solid rgba(var(--olive-bright-rgb), 0.28);
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.55),
+    0 0 0 3px rgba(4, 6, 4, 0.92);
+  transition: border-color var(--transition-normal);
+}
+
+.hero-avatar-wrapper:hover .hero-circle-frame {
+  border-color: rgba(var(--olive-bright-rgb), 0.52);
 }
 
 .hero-avatar-img {
@@ -286,65 +340,51 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 50% 42%;
+  transform-origin: 50% 48%;
   display: block;
-  filter: grayscale(15%) contrast(108%);
-  transform: scale(1.2);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), filter var(--transition-normal);
+  filter: contrast(105%) saturate(108%);
+  transform: scale(1.56);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter var(--transition-normal);
 }
 
-.hero-avatar-bezel:hover .hero-avatar-img {
-  filter: grayscale(0%) contrast(115%) brightness(105%);
-  transform: scale(1.28);
+.hero-avatar-wrapper:hover .hero-avatar-img {
+  filter: contrast(108%) brightness(104%) saturate(112%);
+  transform: scale(1.62);
 }
 
-/* Subtle scan overlay */
-.hero-avatar-hud {
+/* Optical rim warmth + subtle cursor sheen */
+.hero-circle-sheen {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: repeating-linear-gradient(0deg,
-      rgba(var(--olive-signal-rgb), 0.03) 0px,
-      rgba(var(--olive-signal-rgb), 0.03) 1px,
-      transparent 1px,
-      transparent 3px);
+  background:
+    radial-gradient(circle 140px at var(--glow-x, 50%) var(--glow-y, 18%), rgba(255, 248, 225, 0.15), transparent 72%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(2, 3, 2, 0.55) 100%);
   pointer-events: none;
   z-index: 2;
 }
 
-/* Contact nodes at 4 cardinal points */
-.avatar-node {
+/* Subtle diagonal glass glint on hover */
+.hero-circle-glint {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  inset: 0;
   border-radius: 50%;
-  background-color: var(--olive-signal);
-  border: 2px solid var(--bg-base);
-  box-shadow: 0 0 8px var(--olive-signal), 0 0 16px var(--olive-signal-glow);
-  z-index: 5;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(var(--olive-bright-rgb), 0.12) 52%,
+    transparent 64%
+  );
+  transform: translateX(-125%) rotate(8deg);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
 }
 
-.node-top {
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.node-right {
-  right: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.node-bottom {
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.node-left {
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
+.hero-avatar-wrapper:hover .hero-circle-glint {
+  transform: translateX(125%) rotate(8deg);
 }
 
 /* Trace Anchor node */
@@ -506,15 +546,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-orbit-ring {
-    animation: none;
-  }
-
-  .avatar-orbit-ring::after {
-    animation: none;
-  }
-
-  .hero-avatar-bezel:hover {
-    transform: none;
+  .hero-portrait-tilt,
+  .hero-circle-arcs,
+  .hero-avatar-img,
+  .hero-circle-glint {
+    transform: none !important;
   }
 }

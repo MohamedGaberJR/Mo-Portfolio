@@ -124,7 +124,7 @@ export default function Nav({ activeSection, isProjectView, onNavigateSection, o
 
           <div className="nav-actions">
             <a
-              href="/assets/Mohamed Gaber CV.pdf"
+              href="/assets/Mohamed Mohamed Gaber Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="cv-btn"

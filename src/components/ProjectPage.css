@@ -75,7 +75,7 @@
 .project-hero-card {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 2rem;
   box-shadow: var(--panel-shadow);
 }
@@ -280,7 +280,7 @@
 .browser-showcase {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--panel-shadow);
   margin-bottom: 1.35rem;
@@ -585,7 +585,7 @@
     radial-gradient(ellipse 70% 50% at 50% 50%, rgba(var(--olive-signal-rgb), 0.06), transparent 70%),
     var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--panel-shadow);
   margin-bottom: 1.35rem;
@@ -731,7 +731,7 @@
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--olive-signal);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 1.25rem;
   box-shadow: var(--panel-shadow);
@@ -1132,7 +1132,7 @@
 .deliverables-panel {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 1.75rem;
   box-shadow: var(--panel-shadow);
 }
@@ -1177,13 +1177,14 @@
 .pager-card {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 1.25rem;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  box-shadow: var(--panel-shadow);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -1225,7 +1226,7 @@
 .project-not-found {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 3rem 2rem;
   text-align: center;
   display: flex;
@@ -1251,7 +1252,7 @@
   max-width: 1020px;
   background: var(--bg-panel);
   border: 1px solid var(--border-active);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--panel-shadow-lg), var(--panel-glow);
 }
@@ -1581,17 +1582,13 @@
 
 /* CarKit Brand Accent Refinements (#0B0217 + #CD42A8 + #E8DDF7) */
 .project-page--carkit .project-circuit-bg {
-  opacity: 0.72;
+  opacity: 0.82;
 }
 
-.project-page--carkit .pcb-trace-primary {
-  stroke: #8c2b77;
-  opacity: 0.62;
-}
-
-.project-page--carkit .pcb-trace-signal {
-  stroke: #e8ddf7;
-  opacity: 0.26;
+.project-page--carkit .pcb-trace-primary,
+.project-page--carkit .pcb-trace-signal,
+.project-page--carkit .pcb-solder-nodes {
+  opacity: 0.14;
 }
 
 .project-page--carkit .pcb-trace-active {
@@ -1697,71 +1694,56 @@
   background: #041129;
 }
 
-/* CarKit Drift Background Marks */
-.carkit-bg-skid {
-  stroke-width: 4.5px;
-  opacity: 0.42;
-}
-
-.carkit-bg-skid--alt {
-  stroke-width: 3px;
-  opacity: 0.28;
-}
-
-.carkit-bg-tread {
-  stroke: rgba(232, 221, 247, 0.28);
-  stroke-width: 2.2px;
-  stroke-dasharray: 4 14;
-  animation: ck-bg-tread-flow 6s linear infinite;
-}
-
-.carkit-bg-curb {
-  stroke: #cd42a8;
-  stroke-width: 4px;
-  opacity: 0.48;
-}
-
-.carkit-bg-curb--light {
-  stroke: #e8ddf7;
-  opacity: 0.34;
-}
-
+/* CarKit Drift Background Marks & Luxury Motorsport Signage */
 .carkit-bg-sign {
-  opacity: 0.56;
-  filter: drop-shadow(0 0 10px rgba(205, 66, 168, 0.28));
+  opacity: 0.76;
+  filter: drop-shadow(0 0 12px rgba(205, 66, 168, 0.3));
 }
 
-.carkit-bg-chevron {
-  stroke: #e8ddf7;
-  stroke-width: 2.6px;
-  opacity: 0.45;
-  animation: ck-bg-chevron-chase 1.8s ease-in-out infinite;
+.ck-telemetry-dial {
+  opacity: 0.6;
+  filter: drop-shadow(0 0 10px rgba(205, 66, 168, 0.22));
 }
 
-.carkit-bg-chevron--2 {
-  stroke: #cd42a8;
-  animation-delay: 0.25s;
+/* ==========================================
+   FULL BOX FRAME HOVER LIGHTING (ALL PROJECT PAGES)
+   ========================================== */
+.project-hero-card,
+.idea-pillar-card,
+.idea-matrix-row,
+.showcase-module-header,
+.browser-showcase,
+.mobile-showcase-box,
+.deliverables-panel,
+.doc-card,
+.doc-slot-card,
+.project-not-found {
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-.carkit-bg-chevron--3 {
-  animation-delay: 0.5s;
+.project-hero-card:hover,
+.idea-pillar-card:hover,
+.idea-matrix-row:hover,
+.showcase-module-header:hover,
+.browser-showcase:hover,
+.mobile-showcase-box:hover,
+.deliverables-panel:hover,
+.doc-card:hover,
+.doc-slot-card:hover,
+.pager-card:hover,
+.project-not-found:hover {
+  border-color: var(--border-active);
+  box-shadow:
+    var(--panel-shadow-lg),
+    0 0 24px rgba(var(--olive-signal-rgb), 0.22),
+    0 0 0 1px rgba(var(--olive-signal-rgb), 0.28);
 }
 
-@keyframes ck-bg-tread-flow {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -72; }
-}
-
-@keyframes ck-bg-chevron-chase {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.95; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carkit-bg-tread,
-  .carkit-bg-chevron {
-    animation: none;
-  }
+.showcase-module-header:hover {
+  border-left-color: var(--olive-signal);
 }
 
 /* ==========================================
@@ -1829,8 +1811,18 @@ html.theme-dynamic-showcase body {
     box-shadow 0.45s ease;
 }
 
-.mobile-showcase-box--role-themed .pcb-corner {
+.mobile-showcase-box--role-themed:hover {
+  border-color: var(--role-accent, var(--border-active));
+  box-shadow:
+    var(--panel-shadow-lg),
+    0 0 30px rgba(var(--role-accent-rgb, 205, 66, 168), 0.28),
+    0 0 0 1px rgba(var(--role-accent-rgb, 205, 66, 168), 0.34);
+}
+
+.mobile-showcase-box--role-themed .pcb-corner,
+.mobile-showcase-box--role-themed.pcb-corners:hover .pcb-corner {
   border-color: var(--role-accent, var(--olive-signal));
+  filter: drop-shadow(0 0 5px rgba(var(--role-accent-rgb, 205, 66, 168), 0.35));
 }
 
 .mobile-showcase-box--role-themed .mobile-showcase-header {
@@ -1950,7 +1942,7 @@ html.theme-dynamic-showcase body {
 .doc-card {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   padding: 1.35rem 1.4rem;
   box-shadow: var(--panel-shadow);
   display: flex;
@@ -2017,7 +2009,7 @@ html.theme-dynamic-showcase body {
 .doc-slot-card {
   background: rgba(var(--olive-primary-rgb), 0.06);
   border: 1px dashed rgba(var(--olive-signal-rgb), 0.35);
-  border-radius: var(--border-radius-md);
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

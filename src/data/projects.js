@@ -423,8 +423,8 @@ export const projects = [
     description:
       'Built a production bilingual (EN / AR RTL) company portfolio website for M.G Trade that attracted thousands of visitors, featuring dark/light themes, an interactive global export network, and a 6-stage Farm-to-Port operations showcase.',
     overview:
-      'Created for M.G Trade alongside hands-on IT and operations responsibilities. The web platform serves as the company’s international digital storefront for agricultural export buyers, featuring full English/Arabic (RTL) localization, light/dark mode support, an interactive regional export network selector, a 6-phase Farm-to-Port process timeline, and responsive mobile layouts.',
-    role: 'Web Developer & IT Specialist',
+      'Created for M.G Trade (a fresh fruits and vegetables import/export company) alongside hands-on IT, digital systems, accounting, and HR support responsibilities. The web platform serves as the company’s international digital storefront for agricultural export buyers, featuring full English/Arabic (RTL) localization, light/dark mode support, an interactive regional export network selector, a 6-phase Farm-to-Port process timeline, and responsive mobile layouts.',
+    role: 'IT & Digital Solutions Coordinator',
     featured: false,
     tech: ['React', 'JavaScript', 'CSS3', 'Bilingual EN/AR (RTL)', 'Dark / Light Mode', 'Responsive UI'],
     bullets: [
@@ -485,7 +485,7 @@ export const projects = [
     subtitle: 'Abshir Academy, Mohamed Ashraf & 10+ Client Builds',
     category: 'uiux',
     badge: 'FREELANCE // CLIENT WEBSITES',
-    period: 'Jan – Mar 2026',
+    period: 'Jan 2026 – Present',
     description:
       'A curated showcase of custom responsive client websites — featuring Abshir Academy and selected highlights from 10+ bespoke client portfolios designed in Figma and built from scratch.',
     overview:

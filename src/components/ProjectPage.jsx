@@ -20,6 +20,13 @@ import {
   X
 } from 'lucide-react';
 import { projects } from '../data/projects';
+import { buildChevronTireTrack } from '../utils/carkitDriftGeometry';
+import {
+  TireTreadTrack,
+  DriftDiamondSign,
+  ApexChevronBoard,
+  ApexTelemetryDial
+} from './CarKitDriftArtwork';
 import './ProjectPage.css';
 
 const THEME_VAR_MAP = {
@@ -223,7 +230,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
     updateThemeFromScroll();
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize);
-    return () => {
+  return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
@@ -264,7 +271,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
       `linear-gradient(90deg, transparent, ${activeTheme.primary}, ${activeTheme.signal}, ${activeTheme.primary}, transparent)`
     );
 
-    return () => {
+  return () => {
       root.classList.remove('theme-dynamic-showcase');
       DYNAMIC_THEME_PROPS.forEach((prop) => root.style.removeProperty(prop));
     };
@@ -290,7 +297,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
       if (e.key === 'ArrowRight') showNextImage();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+  return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIndex, closeLightbox, showPrevImage, showNextImage]);
 
   const setShowcaseDesktopIdx = useCallback((showcaseId, nextOrUpdater, slideCount) => {
@@ -301,6 +308,36 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
       return { ...prev, [showcaseId]: next };
     });
   }, []);
+
+  const carkitBgTracks = useMemo(() => {
+    if (project?.id !== 'carkit') return null;
+    return {
+      leftMain: buildChevronTireTrack({
+        p0: { x: -35, y: 880 },
+        p1: { x: 105, y: 745 },
+        p2: { x: 195, y: 545 },
+        p3: { x: 240, y: 100 },
+        steps: 24,
+        halfWidth: 22,
+        centerGap: 3.4,
+        lugLength: 23,
+        chevronSweep: 13,
+        peakOpacity: 0.45
+      }),
+      rightMain: buildChevronTireTrack({
+        p0: { x: 1235, y: 950 },
+        p1: { x: 1090, y: 810 },
+        p2: { x: 1000, y: 600 },
+        p3: { x: 948, y: 165 },
+        steps: 24,
+        halfWidth: 22,
+        centerGap: 3.4,
+        lugLength: 23,
+        chevronSweep: 13,
+        peakOpacity: 0.45
+      })
+    };
+  }, [project?.id]);
 
   if (!project) {
     return (
@@ -362,127 +399,31 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
             <circle cx="900" cy="190" r="4" className="pcb-node-core" />
             <circle cx="1120" cy="720" r="5" className="pcb-node-ring" />
           </g>
-          {project.id === 'carkit' && (
-            <g className="carkit-bg-drift" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {project.id === 'carkit' && carkitBgTracks && (
+            <g className="carkit-bg-drift">
               <defs>
-                <linearGradient id="ck-bg-skid-l" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
-                  <stop offset="35%" stopColor="#CD42A8" stopOpacity="0.65" />
-                  <stop offset="75%" stopColor="#E8DDF7" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="ck-bg-skid-r" x1="100%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0" />
-                  <stop offset="35%" stopColor="#CD42A8" stopOpacity="0.65" />
-                  <stop offset="75%" stopColor="#E8DDF7" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#CD42A8" stopOpacity="0" />
-                </linearGradient>
                 <radialGradient id="ck-bg-smoke" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0.24" />
-                  <stop offset="60%" stopColor="#E8DDF7" stopOpacity="0.08" />
+                  <stop offset="0%" stopColor="#CD42A8" stopOpacity="0.22" />
+                  <stop offset="60%" stopColor="#E8DDF7" stopOpacity="0.06" />
                   <stop offset="100%" stopColor="#0B0217" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
-              {/* Soft tire-smoke aura pockets along outer slip apexes */}
-              <circle cx="148" cy="485" r="88" fill="url(#ck-bg-smoke)" />
-              <circle cx="1055" cy="540" r="95" fill="url(#ck-bg-smoke)" />
+              {/* Soft ambient tire-smoke auras along outer apexes */}
+              <circle cx="135" cy="485" r="105" fill="url(#ck-bg-smoke)" />
+              <circle cx="1065" cy="545" r="110" fill="url(#ck-bg-smoke)" />
 
-              {/* Left sweeping dual-tire drift lines + inner tread marks */}
-              <path
-                d="M -20 820 C 110 735, 215 585, 140 435 C 88 332, 168 205, 275 135"
-                stroke="url(#ck-bg-skid-l)"
-                className="carkit-bg-skid"
-              />
-              <path
-                d="M 4 838 C 134 753, 239 603, 164 453 C 112 350, 192 223, 299 153"
-                stroke="url(#ck-bg-skid-l)"
-                className="carkit-bg-skid carkit-bg-skid--alt"
-              />
-              <path
-                d="M -8 829 C 122 744, 227 594, 152 444 C 100 341, 180 214, 287 144"
-                className="carkit-bg-tread"
-              />
+              {/* Sweeping V-chevron performance tire tread trails */}
+              <TireTreadTrack lugs={carkitBgTracks.leftMain} color="#CD42A8" />
+              <TireTreadTrack lugs={carkitBgTracks.rightMain} color="#CD42A8" />
 
-              {/* Right sweeping dual-tire drift lines + inner tread marks */}
-              <path
-                d="M 1220 910 C 1085 815, 990 660, 1062 505 C 1114 395, 1028 275, 920 200"
-                stroke="url(#ck-bg-skid-r)"
-                className="carkit-bg-skid"
-              />
-              <path
-                d="M 1196 928 C 1061 833, 966 678, 1038 523 C 1090 413, 1004 293, 896 218"
-                stroke="url(#ck-bg-skid-r)"
-                className="carkit-bg-skid carkit-bg-skid--alt"
-              />
-              <path
-                d="M 1208 919 C 1073 824, 978 669, 1050 514 C 1102 404, 1016 284, 908 209"
-                className="carkit-bg-tread"
-              />
+              {/* Left luxury Diamond GT Drift Warning Sign & Telemetry Gauge */}
+              <DriftDiamondSign x={26} y={248} scale={0.78} className="carkit-bg-sign" />
+              <ApexTelemetryDial x={32} y={592} scale={0.85} label="SLIP // APEX" angleLabel="38°" />
 
-              {/* Apex rumble curbs on left & right bends */}
-              <g className="carkit-bg-curbs">
-                <path d="M 184 522 L 196 512 M 176 492 L 188 482 M 164 462 L 176 452 M 148 432 L 161 424" className="carkit-bg-curb" />
-                <path d="M 180 507 L 192 497 M 170 477 L 182 467 M 156 447 L 169 438" className="carkit-bg-curb carkit-bg-curb--light" />
-
-                <path d="M 1018 598 L 1005 588 M 1028 566 L 1015 556 M 1040 534 L 1027 525 M 1054 502 L 1041 495" className="carkit-bg-curb" />
-                <path d="M 1023 582 L 1010 572 M 1034 550 L 1021 540 M 1047 518 L 1034 510" className="carkit-bg-curb carkit-bg-curb--light" />
-              </g>
-
-              {/* Left detailed diamond Drift Warning Sign */}
-              <g transform="translate(46, 268)" className="carkit-bg-sign">
-                <rect
-                  x="8"
-                  y="8"
-                  width="54"
-                  height="54"
-                  rx="7"
-                  transform="rotate(45 35 35)"
-                  fill="rgba(11, 2, 23, 0.72)"
-                  stroke="#CD42A8"
-                  strokeWidth="1.8"
-                />
-                <rect
-                  x="13"
-                  y="13"
-                  width="44"
-                  height="44"
-                  rx="4"
-                  transform="rotate(45 35 35)"
-                  stroke="rgba(232, 221, 247, 0.25)"
-                  strokeWidth="1"
-                />
-                {/* Sleek coupe silhouette angled into drift */}
-                <g transform="translate(17, 17) rotate(-8 18 10)">
-                  <path
-                    d="M 4 13 Q 6 8.5, 12 7.5 L 18 5.2 Q 24 5.2, 28 8 L 32 9.5 Q 34.5 10.5, 34 13.5 L 4 13.5 Z"
-                    fill="#CD42A8"
-                    opacity="0.88"
-                  />
-                  <path d="M 14 7.8 L 18.5 5.9 L 23.5 6 L 26.5 8 Z" fill="#0B0217" />
-                  <circle cx="10.5" cy="13.8" r="2.4" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.1" />
-                  <circle cx="27.5" cy="13.8" r="2.4" fill="#0B0217" stroke="#E8DDF7" strokeWidth="1.1" />
-                </g>
-                {/* Intertwined S-curved drift skid marks */}
-                <path d="M 24 52 C 30 46, 23 40, 32 35 M 44 52 C 38 46, 45 40, 36 35" stroke="#E8DDF7" strokeWidth="1.8" opacity="0.82" />
-              </g>
-
-              {/* Right framed apex chevron corner boards */}
-              <g transform="translate(1078, 250)" className="carkit-bg-sign">
-                <rect x="0" y="0" width="66" height="36" rx="5" fill="rgba(11, 2, 23, 0.72)" stroke="#CD42A8" strokeWidth="1.6" />
-                <path d="M 14 9 L 25 18 L 14 27" className="carkit-bg-chevron carkit-bg-chevron--1" />
-                <path d="M 28 9 L 39 18 L 28 27" className="carkit-bg-chevron carkit-bg-chevron--2" />
-                <path d="M 42 9 L 53 18 L 42 27" className="carkit-bg-chevron carkit-bg-chevron--3" />
-                <line x1="33" y1="36" x2="33" y2="62" stroke="rgba(232, 221, 247, 0.25)" strokeWidth="1.5" />
-              </g>
-
-              <g transform="translate(1042, 650)" className="carkit-bg-sign">
-                <rect x="0" y="0" width="62" height="34" rx="5" fill="rgba(11, 2, 23, 0.72)" stroke="#CD42A8" strokeWidth="1.5" />
-                <path d="M 47 9 L 37 17 L 47 25" className="carkit-bg-chevron carkit-bg-chevron--1" />
-                <path d="M 33 9 L 23 17 L 33 25" className="carkit-bg-chevron carkit-bg-chevron--2" />
-                <path d="M 19 9 L 9 17 L 19 25" className="carkit-bg-chevron carkit-bg-chevron--3" />
-                <line x1="31" y1="34" x2="31" y2="56" stroke="rgba(232, 221, 247, 0.25)" strokeWidth="1.5" />
-              </g>
+              {/* Right Night-Circuit LED Apex Chevron Boards */}
+              <ApexChevronBoard x={1064} y={230} direction="right" scale={0.82} className="carkit-bg-sign" />
+              <ApexChevronBoard x={1048} y={628} direction="left" scale={0.82} className="carkit-bg-sign" />
             </g>
           )}
         </motion.svg>
@@ -694,7 +635,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
 
               const isThemeActive = isMultiShowcase && resolvedThemeShowcaseId === showcase.id;
 
-              return (
+  return (
                 <div
                   key={showcase.id}
                   ref={(el) => {
@@ -955,7 +896,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                         <div className="role-switcher-bar" role="tablist" aria-label="Select app role screens">
                           {roleViews.map((rv) => {
                             const isSelected = rv.id === activeRole.id;
-                            return (
+  return (
                               <button
                                 key={rv.id}
                                 type="button"
@@ -981,7 +922,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
                       <div className={`mobile-triptych-stage ${mobileGridClass}`}>
                         {mobileSlides.map(({ item, galleryIndex, isSlot }, mIdx) => {
                           const isCenter = mobileSlides.length === 3 && mIdx === 1;
-                          return (
+  return (
                             <div
                               key={mIdx}
                               className={`showcase-phone-item ${isCenter ? 'is-center' : ''} ${isSlot ? 'is-slot' : ''}`}

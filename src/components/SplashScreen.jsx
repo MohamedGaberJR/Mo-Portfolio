@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ChipLogo from './ChipLogo';
 import './SplashScreen.css';
@@ -128,10 +128,10 @@ export default function SplashScreen({ onComplete }) {
     }
   }, [logs]);
 
-  const finish = () => {
+  const finish = useCallback(() => {
     if (isExiting) return;
     setIsExiting(true);
-  };
+  }, [isExiting]);
 
   useEffect(() => {
     const handleSkip = () => finish();
@@ -143,7 +143,7 @@ export default function SplashScreen({ onComplete }) {
       window.removeEventListener('keydown', handleSkip);
       window.removeEventListener('pointerdown', handleSkip);
     };
-  }, [isExiting]);
+  }, [finish]);
 
   useEffect(() => {
     if (isExiting) return;
@@ -167,10 +167,9 @@ export default function SplashScreen({ onComplete }) {
     ];
 
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [prefersReducedMotion, isExiting]);
+  }, [prefersReducedMotion, isExiting, finish]);
 
   const showLogo = phase !== 'trace';
-  const showLog = phase === 'log';
 
   return (
     <motion.div

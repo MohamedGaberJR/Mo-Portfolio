@@ -32,9 +32,9 @@ export const skillsData = [
     category: 'Tools',
     skills: [
       { name: 'VS Code & PyCharm', level: '92%' },
-      { name: 'Antigravity', level: '90%' },
       { name: 'Git', level: '88%' },
       { name: 'Postman', level: '85%' },
+      { name: 'Canva', level: '90%' },
       { name: 'Microsoft Office', level: '90%' }
     ]
   }
