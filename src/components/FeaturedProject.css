@@ -34,13 +34,12 @@
   position: relative;
   width: 100%;
   max-width: 470px;
-  height: 505px;
+  height: 530px;
   perspective: 1200px;
   transform-style: preserve-3d;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
-  overflow: hidden;
 }
 
 .ck-fan-stage.is-dragging {
@@ -722,7 +721,7 @@
 
 @media (max-width: 639px) {
   .ck-fan-stage {
-    height: 368px;
+    height: 390px;
   }
 
   .ck-fan-phone {

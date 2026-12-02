@@ -100,7 +100,6 @@ a {
   padding: 0 1rem;
   position: relative;
   z-index: 2;
-  overflow-x: clip;
 }
 
 @media (min-width: 768px) {

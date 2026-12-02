@@ -9,7 +9,8 @@ const CONTACT_BOXES = [
     id: 'email',
     tag: 'EMAIL',
     value: 'mohammadgaber06@gmail.com',
-    href: 'mailto:mohammadgaber06@gmail.com',
+    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=mohammadgaber06@gmail.com',
+    external: true,
     icon: <Mail size={16} />,
   },
   {
@@ -70,8 +71,9 @@ export default function Contact() {
           <span className="eyebrow">05 // SHUTDOWN TERMINAL</span>
           <h2 className="section-title contact-title">Thanks for Visiting</h2>
           <p className="contact-intro">
-            Thank you for making it to the end — I&apos;m genuinely happy you viewed my whole website.
-            Based in Al Shorouk City, Cairo, and open to Full-Stack Developer, UI/UX Designer, and freelance opportunities.
+            I&apos;m genuinely glad you explored my whole portfolio. Open to{' '}
+            <span className="contact-role-accent">Full-Stack Developer</span>,{' '}
+            <span className="contact-role-accent">UI/UX Designer</span>, and freelance opportunities — let&apos;s connect.
           </p>
 
           <div className="contact-links-grid">

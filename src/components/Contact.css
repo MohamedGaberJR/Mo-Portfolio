@@ -47,10 +47,16 @@
 
 .contact-intro {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 1.02rem;
   line-height: 1.7;
-  max-width: 600px;
+  max-width: 620px;
   margin: 0 auto 2rem auto;
+  text-wrap: balance;
+}
+
+.contact-role-accent {
+  color: var(--olive-signal);
+  font-weight: 500;
 }
 
 /* ── Single-Row Compact Contact Boxes ── */

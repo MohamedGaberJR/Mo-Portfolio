@@ -219,8 +219,8 @@
 
 @media (min-width: 768px) {
   .hero-avatar-wrapper {
-    width: 340px;
-    height: 340px;
+    width: clamp(250px, 30vw, 340px);
+    height: clamp(250px, 30vw, 340px);
   }
 }
 
@@ -440,6 +440,7 @@
     left: 50%;
     top: 0;
   }
+}
 
 @media (max-width: 767px) {
   .hero-section {
