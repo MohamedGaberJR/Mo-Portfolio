@@ -10,9 +10,9 @@
   z-index: 1;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .circuit-trace-container {
-    opacity: 0.8;
+    display: none;
   }
 }
 

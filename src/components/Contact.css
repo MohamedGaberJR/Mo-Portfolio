@@ -56,14 +56,14 @@
 /* ── Single-Row Compact Contact Boxes ── */
 .contact-links-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   text-align: left;
 }
 
 @media (min-width: 600px) {
   .contact-links-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -86,10 +86,17 @@
   overflow: hidden;
   text-decoration: none;
   min-width: 0;
+  max-width: 100%;
   transition:
     border-color var(--transition-fast),
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
+}
+
+@media (hover: none) {
+  .contact-link-card:hover {
+    transform: none;
+  }
 }
 
 .contact-link-card:hover {

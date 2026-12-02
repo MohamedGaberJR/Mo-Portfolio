@@ -5,14 +5,14 @@
 
 .featured-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-md);
   align-items: center;
 }
 
 @media (min-width: 992px) {
   .featured-grid {
-    grid-template-columns: 1fr 1.08fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     gap: var(--spacing-lg);
   }
 }
@@ -26,6 +26,8 @@
   position: relative;
   z-index: 2;
   padding-bottom: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ck-fan-stage {
@@ -38,6 +40,7 @@
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
+  overflow: hidden;
 }
 
 .ck-fan-stage.is-dragging {
@@ -550,6 +553,8 @@
 /* ===== Info Column ===== */
 .featured-info {
   z-index: 2;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .featured-header-row {
@@ -717,33 +722,39 @@
 
 @media (max-width: 639px) {
   .ck-fan-stage {
-    height: 425px;
+    height: 368px;
   }
 
   .ck-fan-phone {
-    width: 194px;
+    width: 162px;
   }
 
   .ck-fan-float {
-    border-radius: 32px;
+    border-radius: 28px;
+    padding: 6px;
   }
 
   .ck-fan-bezel {
-    border-radius: 25px;
-    padding: 1.85rem 0.5rem 0.5rem;
-    gap: 0.35rem;
+    border-radius: 22px;
+    padding: 1.7rem 0.45rem 0.45rem;
+    gap: 0.3rem;
   }
 
   .ck-fan-phone.is-left {
-    transform: translate3d(calc(-50% - 76px + var(--ck-drag-x, 0px) * 0.55), 24px, -65px) rotateY(18deg) rotateZ(-4deg) scale(0.8);
+    transform: translate3d(calc(-50% - 58px + var(--ck-drag-x, 0px) * 0.55), 20px, -65px) rotateY(16deg) rotateZ(-3deg) scale(0.76);
   }
 
   .ck-fan-phone.is-right {
-    transform: translate3d(calc(-50% + 76px + var(--ck-drag-x, 0px) * 0.55), 24px, -65px) rotateY(-18deg) rotateZ(4deg) scale(0.8);
+    transform: translate3d(calc(-50% + 58px + var(--ck-drag-x, 0px) * 0.55), 20px, -65px) rotateY(-16deg) rotateZ(3deg) scale(0.76);
   }
 
   .project-title {
-    font-size: 1.85rem;
+    font-size: 1.72rem;
+  }
+
+  .project-links .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 

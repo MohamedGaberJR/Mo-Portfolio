@@ -22,13 +22,7 @@ function parseProjectPath(pathname) {
 function App() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
   const [activeSection, setActiveSection] = useState('hero');
-  const [viceMode, setViceMode] = useState(() => {
-    try {
-      return window.localStorage.getItem('mmg_theme') === 'vice';
-    } catch {
-      return false;
-    }
-  });
+  const [viceMode, setViceMode] = useState(false);
   const [showSplash, setShowSplash] = useState(() => {
     if (parseProjectPath(window.location.pathname)) return false;
     try {
@@ -47,11 +41,11 @@ function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('mmg_theme', viceMode ? 'vice' : 'default');
+      window.localStorage.removeItem('mmg_theme');
     } catch {
       // ignore storage restrictions
     }
-  }, [viceMode]);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -317,7 +311,7 @@ function App() {
                 onNavigateProject={navigateToProject}
               />
             ) : (
-              <div className="pcb-board-wrapper" style={{ position: 'relative', width: '100%' }}>
+              <div className="pcb-board-wrapper" style={{ position: 'relative', width: '100%', overflowX: 'clip' }}>
                 <CircuitTrace activeSection={activeSection} />
                 <Hero />
                 <About onNavigateProject={navigateToProject} />

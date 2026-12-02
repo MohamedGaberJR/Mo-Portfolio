@@ -32,6 +32,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (max-width: 991px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 767px) {
   body {
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
@@ -91,9 +97,10 @@ a {
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 var(--spacing-sm);
+  padding: 0 1rem;
   position: relative;
   z-index: 2;
+  overflow-x: clip;
 }
 
 @media (min-width: 768px) {
@@ -104,7 +111,7 @@ a {
 
 /* Layout section spacing */
 section {
-  padding: 3rem 0;
+  padding: 2.75rem 0;
   position: relative;
 }
 
@@ -125,12 +132,20 @@ section {
 }
 
 .section-title {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-md);
+  font-size: 1.7rem;
+  margin-bottom: 1.35rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: 0.75rem;
   position: relative;
+}
+
+@media (hover: none) {
+  .pcb-corners:hover .pcb-corner {
+    opacity: 0.75;
+    filter: none;
+  }
 }
 
 .section-title::after {

@@ -24,7 +24,10 @@ export default function ViceBackdrop({ active }) {
     const el = backdropRef.current;
     if (!el || !active) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(max-width: 767px)').matches
+    ) {
       el.style.setProperty('--vice-scroll', '0');
       return;
     }

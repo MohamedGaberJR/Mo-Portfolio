@@ -22,7 +22,7 @@ export default function Hero() {
   };
 
   const handleMouseMove = (e) => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || window.innerWidth < 768) return;
     const el = avatarRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

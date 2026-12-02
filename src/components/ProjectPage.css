@@ -22,6 +22,19 @@
   gap: 1.75rem;
 }
 
+.project-page-container > *,
+.browser-showcase,
+.mobile-showcase-box,
+.deliverables-panel,
+.doc-card,
+.doc-slot-card,
+.pager-card,
+.project-hero-card,
+.showcase-module-header {
+  min-width: 0;
+  max-width: 100%;
+}
+
 /* Topbar */
 .project-topbar {
   display: flex;
@@ -82,7 +95,15 @@
 
 @media (max-width: 600px) {
   .project-hero-card {
-    padding: 1.35rem;
+    padding: 1.15rem;
+  }
+
+  .deliverables-panel {
+    padding: 1.15rem;
+  }
+
+  .showcase-module-header {
+    padding: 1rem;
   }
 }
 

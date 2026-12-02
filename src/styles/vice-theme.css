@@ -356,6 +356,22 @@ html[data-vice-transitioning="true"] .pcb-trace-pulse {
   opacity: 0.88;
 }
 
+@media (max-width: 767px) {
+  html[data-vice-transitioning="true"] body,
+  html[data-vice-transitioning="true"] .navbar,
+  html[data-vice-transitioning="true"] .mobile-tab-bar,
+  html[data-vice-transitioning="true"] .spec-card,
+  html[data-vice-transitioning="true"] .exp-card,
+  html[data-vice-transitioning="true"] .project-card,
+  html[data-vice-transitioning="true"] .skills-category-card,
+  html[data-vice-transitioning="true"] .contact-link-card {
+    transition:
+      background-color 0.65s ease,
+      color 0.65s ease,
+      border-color 0.65s ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-vice-transitioning="true"] * {
     transition-duration: 0.01ms !important;

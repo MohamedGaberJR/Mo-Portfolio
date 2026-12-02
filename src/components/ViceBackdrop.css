@@ -254,26 +254,41 @@
 }
 
 @media (max-width: 767px) {
+  .vice-grain-overlay {
+    display: none;
+  }
+
+  .vice-sun-parallax {
+    filter: none;
+    transform: none;
+  }
+
   .vice-palm-cluster {
-    width: 170px;
-    height: 295px;
-    bottom: -36px;
+    width: 155px;
+    height: 265px;
+    bottom: -24px;
   }
 
   .vice-backdrop--active .vice-palm-cluster--left,
   .vice-backdrop--active .vice-palm-cluster--right {
-    opacity: 0.72;
+    opacity: 0.65;
+  }
+
+  .vice-palm-sway-1,
+  .vice-palm-sway-2,
+  .vice-palm-sway-3 {
+    animation: none;
   }
 
   .vice-birds {
     left: 16%;
     top: 12%;
-    width: 160px;
+    width: 150px;
   }
 
   .vice-horizon-scene {
-    bottom: -44px;
-    height: 220px;
+    bottom: -24px;
+    height: 195px;
   }
 }
 
