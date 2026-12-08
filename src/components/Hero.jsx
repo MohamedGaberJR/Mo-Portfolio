@@ -92,7 +92,7 @@ export default function Hero() {
               >
                 View Work
               </a>
-              <a href="/assets/Mohamed Mohamed Gaber Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
+              <a href="/assets/Mohamed Mohamed Gaber.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Get Resume</a>
             </div>
           </div>
 

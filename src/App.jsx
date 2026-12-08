@@ -74,18 +74,16 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game', 'theme-cib-certificate');
+    root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-cib-certificate');
     if (projectId === 'carkit') {
       root.classList.add('theme-carkit');
     } else if (projectId === 'mg-trade') {
       root.classList.add('theme-mg-trade');
-    } else if (projectId === 'pdpl-game') {
-      root.classList.add('theme-pdpl-game');
     } else if (projectId === 'cib-certificate') {
       root.classList.add('theme-cib-certificate');
     }
     return () =>
-      root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-pdpl-game', 'theme-cib-certificate');
+      root.classList.remove('theme-carkit', 'theme-mg-trade', 'theme-cib-certificate');
   }, [projectId]);
 
   useEffect(() => {
@@ -196,7 +194,7 @@ function App() {
         label: proj ? proj.title : id.toUpperCase(),
         sublabel: proj ? `MOUNTING ${proj.badge || 'PROJECT GALLERY'}` : 'MOUNTING GALLERY...',
         theme:
-          id === 'carkit' || id === 'mg-trade' || id === 'pdpl-game' || id === 'cib-certificate'
+          id === 'carkit' || id === 'mg-trade' || id === 'cib-certificate'
             ? id
             : null
       },

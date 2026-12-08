@@ -20,22 +20,6 @@ export const experienceData = [
     tags: ['Web Development', 'Digital Solutions', 'IT Support', 'Networking', 'Export Docs']
   },
   {
-    id: 'gb-corp',
-    role: 'Freelance Web Developer',
-    company: 'GB Corp',
-    period: 'Nov 2026 – Dec 2026',
-    type: 'FREELANCE // FULL-STACK (WIP)',
-    projectId: 'pdpl-game',
-    summary:
-      'Designing and building an interactive data protection (PDPL) awareness game platform for GB Corp employees — currently in active development with larger updates underway (previews use synthetic demo data only).',
-    highlights: [
-      'Building PDPL Game with the HR internal communications team to turn a data protection campaign into interactive timed challenges.',
-      'Structuring the platform around a 12-topic awareness plan covering how employees recognize, handle, use, protect, and report personal data.',
-      'Engineering the player pages, admin compliance portal, and certificate flow using React and Node.js (currently in progress; screenshots show mock demo data only, not real user data).'
-    ],
-    tags: ['React', 'Node.js', 'Admin Panel', 'Demo Preview', 'In Progress']
-  },
-  {
     id: 'freelance-portfolios',
     role: 'Freelance Web Development & UI/UX Design',
     company: 'Abshir Academy & Individual Clients',

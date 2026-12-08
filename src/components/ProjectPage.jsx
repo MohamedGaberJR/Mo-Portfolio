@@ -365,9 +365,7 @@ export default function ProjectPage({ projectId, onBack, onNavigateProject }) {
       ? 'project-page--carkit'
       : project.id === 'mg-trade'
         ? 'project-page--mg-trade'
-        : project.id === 'pdpl-game'
-          ? 'project-page--pdpl-game'
-          : project.id === 'cib-certificate'
+        : project.id === 'cib-certificate'
     ? 'project-page--cib-certificate'
     : isMultiShowcase
       ? 'project-page--dynamic-theme'

@@ -130,29 +130,6 @@ html.theme-mg-trade {
   --gradient-section-divider: linear-gradient(90deg, transparent, #9e212d, #e5ad32, #9e212d, transparent);
 }
 
-/* GB Corp PDPL Game Brand Theme: Blue + Light Blue + White */
-html.theme-pdpl-game {
-  --bg-base: #04122b;
-  --bg-panel: #071d42;
-  --bg-elevated: #0b295c;
-  --text-primary: #f1f6ff;
-  --text-highlight: #ffffff;
-  --text-muted: #9ec0ea;
-  --olive-primary: #1a66e8;
-  --olive-signal: #38bdf8;
-  --olive-bright: #ffffff;
-  --olive-primary-rgb: 26, 102, 232;
-  --olive-signal-rgb: 56, 189, 248;
-  --olive-bright-rgb: 255, 255, 255;
-  --olive-signal-glow: rgba(56, 189, 248, 0.32);
-  --olive-bright-glow: rgba(255, 255, 255, 0.22);
-  --border-subtle: rgba(26, 102, 232, 0.42);
-  --border-active: rgba(56, 189, 248, 0.72);
-  --glass-bg: rgba(4, 18, 43, 0.92);
-  --glass-border: rgba(56, 189, 248, 0.35);
-  --gradient-section-divider: linear-gradient(90deg, transparent, #1a66e8, #38bdf8, #ffffff, #38bdf8, #1a66e8, transparent);
-}
-
 /* CarKit Brand Theme: Deep Midnight Violet + Magenta + Soft Lavender */
 html.theme-carkit {
   --bg-base: #0b0217;

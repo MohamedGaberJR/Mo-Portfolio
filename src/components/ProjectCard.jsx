@@ -20,8 +20,6 @@ export default function ProjectCard({ project, onNavigateProject }) {
 
   const renderIcon = () => {
     switch (project.id) {
-      case 'pdpl-game':
-        return <Gamepad2 size={20} className="card-header-icon" />;
       case 'mg-trade':
         return <Globe size={20} className="card-header-icon" />;
       case 'ecommerce-php':

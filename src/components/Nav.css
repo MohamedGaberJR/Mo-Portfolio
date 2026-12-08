@@ -39,19 +39,6 @@ html.theme-mg-trade .navbar.scrolled {
     0 1px 0 rgba(158, 33, 45, 0.35);
 }
 
-html.theme-pdpl-game .navbar {
-  background-color: rgba(4, 18, 43, 0.9);
-  border-bottom: 1px solid rgba(26, 102, 232, 0.5);
-}
-
-html.theme-pdpl-game .navbar.scrolled {
-  background-color: rgba(4, 18, 43, 0.97);
-  border-bottom-color: rgba(56, 189, 248, 0.55);
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.45),
-    0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
 html.theme-carkit .navbar {
   background-color: rgba(11, 2, 23, 0.9);
   border-bottom: 1px solid rgba(205, 66, 168, 0.38);
@@ -348,10 +335,5 @@ html.theme-dynamic-showcase .navbar.scrolled {
   html.theme-mg-trade .mobile-tab-bar {
     background-color: rgba(4, 11, 24, 0.96);
     border-top-color: rgba(158, 33, 45, 0.5);
-  }
-
-  html.theme-pdpl-game .mobile-tab-bar {
-    background-color: rgba(4, 18, 43, 0.96);
-    border-top-color: rgba(56, 189, 248, 0.45);
   }
 }
